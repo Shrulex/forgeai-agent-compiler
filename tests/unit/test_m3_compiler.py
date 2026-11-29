@@ -143,6 +143,7 @@ def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
         "calculator",
     }
 
+
 def test_compiler_rejects_eval_set_with_fewer_than_24_cases(tmp_path: Path) -> None:
     ingestion, profile, requirements, groundability = _corpus(tmp_path)
     suite = generate_eval_set(
