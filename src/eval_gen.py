@@ -202,9 +202,16 @@ def _facts_by_document(
     grouped: dict[str, list[tuple[str, str]]] = defaultdict(list)
     seen: set[tuple[str, str]] = set()
     for chunk in chunks:
-        if chunk.metadata.get("file_type") == "csv":
-            continue
-        for fact in _extract_facts(chunk.text):
+        is_csv = (
+            chunk.metadata.get("file_type") == "csv"
+            or chunk.source_path.lower().endswith(".csv")
+        )
+        facts = (
+            [f"{field} is {value}." for field, value in _parse_csv_row(chunk.text)]
+            if is_csv
+            else _extract_facts(chunk.text)
+        )
+        for fact in facts:
             key = (chunk.doc_id, fact.casefold())
             if key not in seen:
                 grouped[chunk.doc_id].append((fact, chunk.chunk_id))
@@ -230,17 +237,18 @@ def _build_single_drafts(
     used: set[tuple[str, str]] = set()
     for doc_id in sorted(by_document):
         facts = by_document[doc_id]
-        for first, second in zip(facts, facts[1:], strict=False):
+        for first, second in combinations(facts, 2):
             pair = (first[0], second[0])
             if pair in used:
                 continue
             used.add(pair)
             topic = _anchor(first[0])
+            second_topic = _anchor(second[0])
             drafts.append(
                 _Draft(
                     draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                     category="single_doc_factual",
-                    question=f"What does the source state about {topic}?",
+                    question=f"What does the source state about {topic} and {second_topic}?",
                     facts=(first[0], second[0]),
                     source_ids=(doc_id,),
                     chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
@@ -398,11 +406,11 @@ def _build_tool_drafts(
             if len(calculator_drafts) == 4:
                 break
 
-    if csv_drafts and calculator_drafts:
+    if len(csv_drafts) >= 2 and len(calculator_drafts) >= 2:
         return [*csv_drafts[:2], *calculator_drafts[:2]]
-    if csv_drafts:
+    if len(csv_drafts) >= 4:
         return csv_drafts[:4]
-    if calculator_drafts:
+    if len(calculator_drafts) >= 4:
         return calculator_drafts[:4]
     return []
 

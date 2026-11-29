@@ -103,6 +103,50 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert "<refusal_protocol>" in spec.system_prompt
 
 
+
+
+def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
+    (tmp_path / "inventory.csv").write_text(
+        "part_id,quantity,unit_price\n"
+        "A-100,3,19.5\n"
+        "A-200,4,21.0\n"
+        "A-300,5,22.0\n"
+        "A-400,6,23.0\n",
+        encoding="utf-8",
+    )
+    ingestion = ingest_folder(tmp_path)
+    profile = profile_folder(tmp_path, ingestion=ingestion)
+    requirements = IntakeRequirements(
+        brief="Build an inventory assistant for stock records.",
+        agent_role="Inventory assistant",
+        supported_scope=["CSV lookup for inventory rows", "calculate numeric totals"],
+        must_answer_topics=["inventory CSV records"],
+        must_refuse_topics=["live external market prices"],
+        requested_tools=["csv_lookup", "calculator"],
+    )
+    groundability = check_groundability(requirements, profile, ingestion)
+
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    assert len(suite.cases) == 24
+    assert suite.category_counts == {
+        "near_miss_refusal": 6,
+        "single_doc_factual": 14,
+        "tool_triggering": 4,
+    }
+    factual = [case for case in suite.cases if case.category == "single_doc_factual"]
+    assert all(case.expected_sources == [ingestion.documents[0].doc_id] for case in factual)
+    assert all(len(case.source_chunk_ids) == 1 for case in factual)
+    assert {case.expected_tool for case in suite.cases if case.expected_tool} == {
+        "csv_lookup",
+        "calculator",
+    }
+
 def test_compiler_rejects_eval_set_with_fewer_than_24_cases(tmp_path: Path) -> None:
     ingestion, profile, requirements, groundability = _corpus(tmp_path)
     suite = generate_eval_set(
