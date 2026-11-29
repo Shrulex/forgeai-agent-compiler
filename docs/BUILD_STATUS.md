@@ -6,8 +6,8 @@ This file is the source of truth for milestone completion. Status changes only a
 
 | Milestone | Status | Required exit evidence |
 |---|---|---|
-| M0 — Repository, CI and LLM gateway | Ready for review | Python 3.12 clean install, Ruff format/lint, and all 10 pytest checks pass on commit `dc283129` |
-| M1 — Ingestion, SQLite and RAG | Not started | Parser, DB, vector and retrieval tests |
+| M0 — Repository, CI and LLM gateway | Complete (merged) | Merged to main; Python 3.12 clean install, Ruff format/lint, and 10 pytest checks passed |
+| M1 — Ingestion, database, hybrid retrieval and tools | In progress | PDF/CSV/TXT/MD parser, SQLite constraints/aggregates, CPU FastEmbed + Qdrant + BM25 RRF, four tool tests |
 | M2 — Profiler, intake and groundability | Not started | Corpus-aware intake (maximum five questions), coverage matrix and unsupported-capability tests |
 | M3 — Evaluation generator and agent compiler | Not started | At least 20 document-grounded cases generated before agent definition; schema/tool-hygiene tests |
 | M4 — Generic runtime and CLI | Not started | A generated definition loads and runs through the generic CLI |
@@ -16,27 +16,29 @@ This file is the source of truth for milestone completion. Status changes only a
 | M7 — Demonstrations | Not started | Two required complete demo artifacts plus a separate third-domain generalisation run |
 | M8 — Hosting | Not started | Live health, demo, fresh-upload and boundary smoke tests |
 
-## M0 scope
+## M0 verification
 
-- [x] Repository created with public visibility and MIT license.
-- [x] Existing default branch and files inspected before edits.
-- [x] Work isolated on m0-foundation; main remains unchanged.
-- [x] Python 3.12 selected.
-- [x] Secret-safe environment template and ignore rules.
-- [x] CI workflow added for formatting, lint and pytest.
-- [x] Provider-neutral HTTP gateway added for Ollama, Groq and OpenRouter.
-- [x] Unit tests written for rate-limit retry, fallback, non-retryable auth failure, usage accounting and pacing.
-- [x] CI workflow observed passing on GitHub (run 46291528767).
-- [x] Dependency installation verified on a clean Python 3.12 runner.
-- [ ] M0 changes reviewed and merged to main.
+- [x] Public repository and MIT license inspected.
+- [x] Python 3.12 dependency installation passed on GitHub Actions.
+- [x] Ruff formatting and lint checks passed.
+- [x] 10 M0 unit/hygiene tests passed.
+- [x] M0 PR #2 merged to main (merge commit `eb4de51`).
 
-## Known M0 implementation notes
+## M1 scope
 
-- Provider calls use the OpenAI-compatible chat-completions interface over HTTPX.
-- Groq pacing uses a conservative 8,000-token/minute bucket plus a 7.5-second minimum spacing by default. Actual organization limits may be lower; adjust environment settings to the account's current limits.
-- OpenRouter fallback is optional. Free-tier request ceilings can be too low for a full evaluation loop; do not treat it as unlimited.
-- The M0 gateway expects text-only assistant responses. Tool execution and structured response contracts belong to later milestones.
-- Dependency ranges are bounded in the initial manifest. Exact lockfile generation and clean-install verification remain M0 exit criteria.
+- [x] M1 implementation branch created from the M0 main commit.
+- [ ] Multi-format PDF/CSV/TXT/Markdown ingestion and empty/scanned-PDF handling.
+- [ ] SQLite schema for runs, test results, iteration diffs, chats and document counts.
+- [ ] Hybrid Qdrant + FastEmbed CPU vectors and BM25 RRF retrieval.
+- [ ] Four isolated tools: CSV lookup, safe calculator, Open-Meteo weather and current date.
+- [ ] T-BE-02, T-DB-01, T-DB-02 and tool unit tests pass on CI.
+
+## Known implementation boundaries
+
+- Ingestion does not perform OCR. Scanned/image-only PDFs are explicitly flagged so ForgeAI does not invent their contents.
+- The Open-Meteo tool calls the public keyless current-conditions endpoint and reports the source/attribution. Network behavior is tested with an injected HTTP client.
+- CSV tool paths can be confined to the uploaded document root by the runtime.
+- FastEmbed uses the CPU ONNX model `BAAI/bge-small-en-v1.5`; no PyTorch dependency is included.
 
 ## Milestone closeout protocol
 

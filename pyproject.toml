@@ -13,6 +13,9 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra"
 pythonpath = ["."]
+markers = [
+  "integration: integration tests that exercise local vector indexing and may download model weights",
+]
 
 [tool.ruff]
 target-version = "py312"
