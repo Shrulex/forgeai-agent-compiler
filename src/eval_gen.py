@@ -117,6 +117,7 @@ def generate_eval_set(
     groundability: GroundabilityReport | None = None,
     llm: Any | None = None,
     prompt_path: str | Path | None = None,
+    output_path: str | Path | None = None,
 ) -> EvalSet:
     """Generate 24 cases from source evidence; do this before compiling an agent.
 
@@ -189,11 +190,16 @@ def generate_eval_set(
         )
 
     counts = dict(sorted(Counter(case.category for case in cases).items()))
-    return EvalSet(
+    eval_set = EvalSet(
         generation_method=generation_method,
         category_counts=counts,
         cases=cases,
     )
+    if output_path is not None:
+        destination = Path(output_path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(eval_set.model_dump_json(indent=2) + "\\n", encoding="utf-8")
+    return eval_set
 
 
 def _facts_by_document(
