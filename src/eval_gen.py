@@ -198,7 +198,7 @@ def generate_eval_set(
     if output_path is not None:
         destination = Path(output_path)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(eval_set.model_dump_json(indent=2) + "\\n", encoding="utf-8")
+        destination.write_text(eval_set.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return eval_set
 
 

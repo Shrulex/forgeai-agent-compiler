@@ -169,8 +169,15 @@ def test_eval_generator_writes_a_versioned_json_artifact(tmp_path: Path) -> None
 
 def test_hr_tool_binding_excludes_weather_and_csv_lookup(tmp_path: Path) -> None:
     (tmp_path / "employee_policy.txt").write_text(
-        "Annual leave requires manager approval. Employees submit leave requests "
-        "through the company portal. Current leave dates are recorded by HR.",
+        "Annual leave requires manager approval. Employees submit leave requests through the company portal. "
+        "HR records the approved start date and return date for each leave request. "
+        "Annual leave balances are updated after approved leave is taken. "
+        "The employee handbook describes the annual leave eligibility period. "
+        "Managers review leave requests before HR records the final decision. "
+        "Employees can review their recorded leave balance through the HR portal. "
+        "Unpaid leave is tracked separately from annual leave. "
+        "The policy requires employees to submit leave requests before the planned absence. "
+        "HR retains the approved leave record for audit purposes.",
         encoding="utf-8",
     )
     ingestion = ingest_folder(tmp_path)
