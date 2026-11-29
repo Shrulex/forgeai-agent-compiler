@@ -6,10 +6,23 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCANNED_SUFFIXES = {".py", ".toml", ".yml", ".yaml", ".json"}
+SCANNED_SUFFIXES = {
+    ".py",
+    ".toml",
+    ".yml",
+    ".yaml",
+    ".json",
+    ".md",
+    ".txt",
+    ".cfg",
+    ".ini",
+    ".rst",
+}
 SECRET_PATTERNS = (
     re.compile(r"gsk_[A-Za-z0-9]{20,}"),
     re.compile(r"sk-or-v1-[A-Za-z0-9]{20,}"),
+    re.compile(r"AIza[0-9A-Za-z_-]{35}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
 )
 
 
@@ -22,7 +35,7 @@ def test_secret_files_are_ignored() -> None:
 
 def test_no_provider_secrets_are_committed_in_source_files() -> None:
     for path in ROOT.rglob("*"):
-        if not path.is_file() or path.suffix not in SCANNED_SUFFIXES:
+        if not path.is_file() or path.suffix.lower() not in SCANNED_SUFFIXES:
             continue
         if any(part in {".git", ".venv", "__pycache__"} for part in path.parts):
             continue

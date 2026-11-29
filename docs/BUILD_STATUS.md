@@ -7,7 +7,7 @@ This file is the source of truth for milestone completion. Status changes only a
 | Milestone | Status | Required exit evidence |
 |---|---|---|
 | M0 — Repository, CI and LLM gateway | Complete (merged) | Merged to main; Python 3.12 clean install, Ruff format/lint, and 10 pytest checks passed |
-| M1 — Ingestion, database, hybrid retrieval and tools | Ready for review | Python 3.12 CI green; 31 parser, DB, tool and FastEmbed/Qdrant retrieval tests passed |
+| M1 — Ingestion, database, hybrid retrieval and tools | Complete (merged) | Python 3.12 CI green; 31 parser, DB, tool and FastEmbed/Qdrant retrieval tests passed |
 | M2 — Profiler, intake and groundability | Not started | Corpus-aware intake (maximum five questions), coverage matrix and unsupported-capability tests |
 | M3 — Evaluation generator and agent compiler | Not started | At least 20 document-grounded cases generated before agent definition; schema/tool-hygiene tests |
 | M4 — Generic runtime and CLI | Not started | A generated definition loads and runs through the generic CLI |
@@ -24,14 +24,15 @@ This file is the source of truth for milestone completion. Status changes only a
 - [x] 10 M0 unit/hygiene tests passed.
 - [x] M0 PR #2 merged to main (merge commit `eb4de51`).
 
-## M1 scope
+## M1 verification
 
 - [x] M1 implementation branch created from the M0 main commit.
 - [x] Multi-format PDF/CSV/TXT/Markdown ingestion and empty/scanned-PDF handling.
 - [x] SQLite schema for runs, test results, iteration diffs, chats and document counts.
 - [x] Hybrid Qdrant + FastEmbed CPU vectors and BM25 RRF retrieval.
 - [x] Four isolated tools: CSV lookup, safe calculator, Open-Meteo weather and current date.
-- [x] T-BE-02, T-DB-01, T-DB-02 and tool unit tests pass on CI (31 passed; run 46293223895).
+- [x] 31 parser, database, tool and retrieval tests passed in GitHub Actions run 46293223895.
+- [x] M1 PR #3 merged to main.
 
 ## Known implementation boundaries
 
