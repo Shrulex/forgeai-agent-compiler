@@ -7,7 +7,7 @@ This file is the source of truth for milestone completion. Status changes only a
 | Milestone | Status | Required exit evidence |
 |---|---|---|
 | M0 — Repository, CI and LLM gateway | Complete (merged) | Merged to main; Python 3.12 clean install, Ruff format/lint, and 10 pytest checks passed |
-| M1 — Ingestion, database, hybrid retrieval and tools | In progress | PDF/CSV/TXT/MD parser, SQLite constraints/aggregates, CPU FastEmbed + Qdrant + BM25 RRF, four tool tests |
+| M1 — Ingestion, database, hybrid retrieval and tools | Ready for review | Python 3.12 CI green; 31 parser, DB, tool and FastEmbed/Qdrant retrieval tests passed |
 | M2 — Profiler, intake and groundability | Not started | Corpus-aware intake (maximum five questions), coverage matrix and unsupported-capability tests |
 | M3 — Evaluation generator and agent compiler | Not started | At least 20 document-grounded cases generated before agent definition; schema/tool-hygiene tests |
 | M4 — Generic runtime and CLI | Not started | A generated definition loads and runs through the generic CLI |
@@ -27,11 +27,11 @@ This file is the source of truth for milestone completion. Status changes only a
 ## M1 scope
 
 - [x] M1 implementation branch created from the M0 main commit.
-- [ ] Multi-format PDF/CSV/TXT/Markdown ingestion and empty/scanned-PDF handling.
-- [ ] SQLite schema for runs, test results, iteration diffs, chats and document counts.
-- [ ] Hybrid Qdrant + FastEmbed CPU vectors and BM25 RRF retrieval.
-- [ ] Four isolated tools: CSV lookup, safe calculator, Open-Meteo weather and current date.
-- [ ] T-BE-02, T-DB-01, T-DB-02 and tool unit tests pass on CI.
+- [x] Multi-format PDF/CSV/TXT/Markdown ingestion and empty/scanned-PDF handling.
+- [x] SQLite schema for runs, test results, iteration diffs, chats and document counts.
+- [x] Hybrid Qdrant + FastEmbed CPU vectors and BM25 RRF retrieval.
+- [x] Four isolated tools: CSV lookup, safe calculator, Open-Meteo weather and current date.
+- [x] T-BE-02, T-DB-01, T-DB-02 and tool unit tests pass on CI (31 passed; run 46293223895).
 
 ## Known implementation boundaries
 
