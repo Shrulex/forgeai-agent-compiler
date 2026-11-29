@@ -4,7 +4,7 @@ M3 implements the test-first synthesis stage and declarative agent-definition co
 
 ## Evaluation generation
 
-`src/eval_gen.py` generates exactly 24 evaluation cases before an agent specification can be compiled. The standard stratification is:
+`src/eval_gen.py` generates exactly 24 evaluation cases before an agent specification can be compiled and can write the versioned `eval_set.json` artifact to disk. The standard stratification is:
 
 - 10 single-document factual questions
 - 4 multi-document synthesis questions
