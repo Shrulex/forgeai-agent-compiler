@@ -41,7 +41,7 @@ class OptimizerConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     max_iterations: int = Field(default=3, ge=0, le=3)
-    min_improvement: float = Field(default=0.02, ge=0.0, le=1.0)
+    min_improvement: float = Field(default=0.02, ge=0.02, le=1.0)
     token_budget: int = Field(default=32_000, ge=1)
     top_k_step: int = Field(default=2, ge=1, le=10)
 
@@ -52,6 +52,7 @@ class PatchPlan(BaseModel):
     before_value: str
     after_value: str
     rationale: str
+    tokens_used: int = Field(default=0, ge=0)
 
 
 class ParetoPoint(BaseModel):
@@ -153,7 +154,7 @@ def build_targeted_patch(
     block_name = target.rsplit(".", 1)[1]
     before = getattr(spec.system_prompt_blocks, block_name)
     default_rule, default_rationale = _default_rule(failure_type)
-    rule, rationale = _critic_rule(
+    rule, rationale, tokens_used = _critic_rule(
         llm,
         failure_type,
         block_name,
@@ -169,6 +170,7 @@ def build_targeted_patch(
         before_value=before,
         after_value=after,
         rationale=rationale,
+        tokens_used=tokens_used,
     )
 
 
@@ -271,13 +273,22 @@ def optimize_agent(
             llm=llm,
             top_k_step=selected_config.top_k_step,
         )
+        total_tokens += patch.tokens_used
+        if total_tokens >= selected_config.token_budget:
+            stopped_reason = "token_budget_reached"
+            break
         candidate = apply_targeted_patch(best_spec, patch)
         diff_patch = unified_spec_diff(best_spec, candidate)
         candidate_report = evaluator(candidate, iteration)
         total_tokens += candidate_report.total_tokens
 
         accepted = candidate_report.pass_rate >= best_report.pass_rate
-        candidate_point = _pareto_point(iteration, candidate, candidate_report)
+        candidate_point = _pareto_point(
+            iteration,
+            candidate,
+            candidate_report,
+            total_tokens=total_tokens,
+        )
         pareto_best = accepted and not any(_dominates(point, candidate_point) for point in frontier)
         if pareto_best:
             frontier = [point for point in frontier if not _dominates(candidate_point, point)]
@@ -291,6 +302,7 @@ def optimize_agent(
             pareto_best=pareto_best,
             diff_patch=diff_patch,
             rationale=patch.rationale,
+            total_tokens=candidate_report.total_tokens + patch.tokens_used,
         )
         history.append(record)
         _persist_results(database, run_id, iteration, candidate_report)
@@ -377,9 +389,10 @@ def _critic_rule(
     failures: Sequence[Mapping[str, Any]],
     default_rule: str,
     default_rationale: str,
-) -> tuple[str, str]:
+) -> tuple[str, str, int]:
     if llm is None:
-        return default_rule, default_rationale
+        return default_rule, default_rationale, 0
+    tokens_used = 0
     payload = {
         "failure_type": failure_type,
         "target_block": block_name,
@@ -406,6 +419,7 @@ def _critic_rule(
             temperature=0.0,
             max_tokens=240,
         )
+        tokens_used = max(0, int(getattr(response, "total_tokens", 0) or 0))
         content = str(getattr(response, "content", ""))
         match = re.search(r"\{.*\}", content, flags=re.DOTALL)
         if match:
@@ -413,10 +427,10 @@ def _critic_rule(
             rule = str(value.get("rule", "")).strip()
             rationale = str(value.get("rationale", "")).strip()
             if 20 <= len(rule) <= 360 and not re.search(r"<\s*/?\s*[a-z][^>]*>", rule):
-                return rule, rationale[:400] or default_rationale
+                return rule, rationale[:400] or default_rationale, tokens_used
     except Exception:
         pass
-    return default_rule, default_rationale
+    return default_rule, default_rationale, tokens_used
 
 
 def _record_from_report(
@@ -428,6 +442,7 @@ def _record_from_report(
     pareto_best: bool,
     diff_patch: str = "",
     rationale: str = "",
+    total_tokens: int | None = None,
 ) -> IterationRecord:
     failures = [
         {
@@ -446,7 +461,7 @@ def _record_from_report(
         deterministic_pass_rate=report.deterministic_pass_rate,
         passed_count=report.passed_count,
         test_count=report.test_count,
-        total_tokens=report.total_tokens,
+        total_tokens=report.total_tokens if total_tokens is None else total_tokens,
         average_latency_ms=report.average_latency_ms,
         accepted=accepted,
         pareto_best=pareto_best,
@@ -461,13 +476,15 @@ def _pareto_point(
     iteration: int,
     spec: AgentSpec,
     report: JudgeSuiteResult,
+    *,
+    total_tokens: int | None = None,
 ) -> ParetoPoint:
     return ParetoPoint(
         iteration=iteration,
         agent_version=spec.version,
         pass_rate=report.pass_rate,
         deterministic_pass_rate=report.deterministic_pass_rate,
-        total_tokens=report.total_tokens,
+        total_tokens=report.total_tokens if total_tokens is None else total_tokens,
         average_latency_ms=report.average_latency_ms,
     )
 
