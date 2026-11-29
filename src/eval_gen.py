@@ -406,6 +406,7 @@ def _build_tool_drafts(
         return calculator_drafts[:4]
     return []
 
+
 def _parse_csv_row(text: str) -> list[tuple[str, str]]:
     pairs = re.findall(r"([^|:]+):\s*([^|]+)", text)
     return [(key.strip(), value.strip()) for key, value in pairs if key.strip()]
