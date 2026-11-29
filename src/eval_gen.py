@@ -233,34 +233,48 @@ def _build_single_drafts(
     count: int,
 ) -> list[_Draft]:
     drafts: list[_Draft] = []
-    used: set[tuple[str, str]] = set()
+    used: set[tuple[str, str, str]] = set()
     for doc_id in sorted(by_document):
         facts = by_document[doc_id]
-        for first, second in combinations(facts, 2):
-            pair = (first[0], second[0])
-            if pair in used:
-                continue
-            used.add(pair)
-            topic = _anchor(first[0])
-            second_topic = _anchor(second[0])
-            drafts.append(
-                _Draft(
-                    draft_id=f"SINGLE-{len(drafts) + 1:03d}",
-                    category="single_doc_factual",
-                    question=f"What does the source state about {topic} and {second_topic}?",
-                    facts=(first[0], second[0]),
-                    source_ids=(doc_id,),
-                    chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
-                    topic=topic,
+        csv_rows: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        narrative_facts: list[tuple[str, str]] = []
+        for fact, chunk_id in facts:
+            if "-row-" in chunk_id:
+                row_key = chunk_id.rsplit("-part-", 1)[0]
+                csv_rows[row_key].append((fact, chunk_id))
+            else:
+                narrative_facts.append((fact, chunk_id))
+
+        groups = list(csv_rows.values())
+        if narrative_facts:
+            groups.append(narrative_facts)
+        for group in groups:
+            for first, second in combinations(group, 2):
+                pair = (doc_id, first[0], second[0])
+                if pair in used:
+                    continue
+                used.add(pair)
+                topic = _anchor(first[0])
+                second_topic = _anchor(second[0])
+                drafts.append(
+                    _Draft(
+                        draft_id=f"SINGLE-{len(drafts) + 1:03d}",
+                        category="single_doc_factual",
+                        question=(
+                            f"What does the source state about {topic} and {second_topic}?"
+                        ),
+                        facts=(first[0], second[0]),
+                        source_ids=(doc_id,),
+                        chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
+                        topic=f"{topic}; {second_topic}",
+                    )
                 )
-            )
-            if len(drafts) == count:
-                return drafts
+                if len(drafts) == count:
+                    return drafts
     raise EvaluationGenerationError(
         f"Only {len(drafts)} distinct single-document fact pairs are available; "
         f"{count} are required."
     )
-
 
 def _build_multi_drafts(
     by_document: Mapping[str, list[tuple[str, str]]],
