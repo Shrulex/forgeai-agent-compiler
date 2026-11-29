@@ -6,9 +6,10 @@ import math
 import os
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from collections.abc import Callable, Mapping, Sequence
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any
 
 import httpx
 
@@ -352,8 +353,8 @@ def _retry_delay(response: httpx.Response, attempt: int) -> float:
             try:
                 retry_at = parsedate_to_datetime(value)
                 if retry_at.tzinfo is None:
-                    retry_at = retry_at.replace(tzinfo=timezone.utc)
-                delay = (retry_at - datetime.now(timezone.utc)).total_seconds()
+                    retry_at = retry_at.replace(tzinfo=UTC)
+                delay = (retry_at - datetime.now(UTC)).total_seconds()
                 return min(60.0, max(0.0, delay))
             except (TypeError, ValueError, OverflowError):
                 pass
