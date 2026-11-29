@@ -147,7 +147,6 @@ def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
     }
 
 
-
 def test_eval_generator_writes_a_versioned_json_artifact(tmp_path: Path) -> None:
     ingestion, profile, requirements, groundability = _corpus(tmp_path)
     destination = tmp_path / "artifacts" / "eval_set.json"
@@ -203,6 +202,7 @@ def test_hr_tool_binding_excludes_weather_and_csv_lookup(tmp_path: Path) -> None
     assert "open_meteo_weather" not in enabled
     assert "csv_lookup" not in enabled
     assert all(tool.justification for tool in spec.enabled_tools)
+
 
 def test_compiler_rejects_eval_set_with_fewer_than_24_cases(tmp_path: Path) -> None:
     ingestion, profile, requirements, groundability = _corpus(tmp_path)
