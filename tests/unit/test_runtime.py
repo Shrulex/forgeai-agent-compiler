@@ -287,10 +287,7 @@ def test_three_turn_cli_chat_persists_structured_responses_in_sqlite(
 
     assert result == 0
     with Database(db_path) as database:
-        run_ids = [
-            row["run_id"]
-            for row in database.connection.execute("SELECT run_id FROM runs")
-        ]
+        run_ids = [row["run_id"] for row in database.connection.execute("SELECT run_id FROM runs")]
         rows = database.get_chat_logs(run_ids[0])
     assert len(rows) == 3
     assert all(row["response"]["status"] == "ANSWERED" for row in rows)
