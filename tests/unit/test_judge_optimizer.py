@@ -18,7 +18,6 @@ from src.generator import (
 )
 from src.ingest import DocumentChunk
 from src.judge import (
-    AtomicFactResult,
     HybridJudge,
     JudgeResult,
     JudgeSuiteResult,
@@ -52,6 +51,7 @@ def _case(
     *,
     expected_status: str = "ANSWERED",
     expected_tool: str | None = None,
+    expected_tool_arguments: dict[str, Any] | None = None,
 ) -> EvalCase:
     if expected_status == "UNSUPPORTED":
         return EvalCase(
@@ -71,6 +71,7 @@ def _case(
             "Employees submit requests through the HR portal.",
         ],
         expected_tool=expected_tool,
+        expected_tool_arguments=expected_tool_arguments or {},
         source_chunk_ids=["chunk-1"],
     )
 
@@ -277,7 +278,10 @@ def test_hybrid_judge_classifies_bad_citation_and_unexpected_tool() -> None:
 
 
 def test_hybrid_judge_checks_expected_tool_execution_name_and_count() -> None:
-    case = _case(expected_tool="calculator")
+    case = _case(
+        expected_tool="calculator",
+        expected_tool_arguments={"expression": "2 + 2"},
+    )
     correct = _response(
         tools=[
             {
@@ -296,6 +300,29 @@ def test_hybrid_judge_checks_expected_tool_execution_name_and_count() -> None:
     assert passed.passed is True
     assert failed.failure_type == "tool_misuse"
 
+
+
+
+def test_hybrid_judge_rejects_wrong_tool_arguments() -> None:
+    case = _case(
+        expected_tool="calculator",
+        expected_tool_arguments={"expression": "2 + 2"},
+    )
+    response = _response(
+        tools=[
+            {
+                "name": "calculator",
+                "arguments": {"expression": "100 + 100"},
+                "result": 200,
+            }
+        ]
+    )
+
+    result = HybridJudge().judge_case(case, response, context_chunks=[_chunk()])
+
+    assert result.passed is False
+    assert result.failure_type == "tool_misuse"
+    assert "arguments" in result.details["reason"]
 
 def test_failure_classifier_groups_only_failed_test_results() -> None:
     report = _report(2, total=4, failure_type="retrieval_miss")

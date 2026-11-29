@@ -329,6 +329,14 @@ class HybridJudge:
             unexpected = [name for name in names if name != case.expected_tool]
             if unexpected:
                 return f"Unexpected tool executions were recorded: {unexpected!r}."
+            if case.expected_tool_arguments:
+                actual_arguments = response.tool_results[names.index(case.expected_tool)].arguments
+                if actual_arguments != case.expected_tool_arguments:
+                    return (
+                        "The executed tool arguments do not exactly match the evaluation "
+                        f"expectation: expected {case.expected_tool_arguments!r}, "
+                        f"received {actual_arguments!r}."
+                    )
         elif names:
             return f"No tool was expected, but the agent executed {names!r}."
         return None

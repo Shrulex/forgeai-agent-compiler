@@ -6,7 +6,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import combinations, product
 from pathlib import Path
 from typing import Any, Literal
@@ -43,6 +43,7 @@ class EvalCase(BaseModel):
     expected_sources: list[str] = Field(default_factory=list)
     expected_facts: list[str] = Field(default_factory=list, max_length=3)
     expected_tool: str | None = None
+    expected_tool_arguments: dict[str, Any] = Field(default_factory=dict)
     source_chunk_ids: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -50,7 +51,12 @@ class EvalCase(BaseModel):
         if self.expected_status == "UNSUPPORTED":
             if self.category != "near_miss_refusal":
                 raise ValueError("Only near-miss cases may expect UNSUPPORTED")
-            if self.expected_sources or self.expected_facts or self.expected_tool:
+            if (
+                self.expected_sources
+                or self.expected_facts
+                or self.expected_tool
+                or self.expected_tool_arguments
+            ):
                 raise ValueError("Unsupported traps cannot claim source facts or tool calls")
         else:
             if not self.expected_sources:
@@ -61,8 +67,10 @@ class EvalCase(BaseModel):
             raise ValueError("Multi-document cases must cite at least two different documents")
         if self.category == "tool_triggering" and not self.expected_tool:
             raise ValueError("Tool-triggering cases require expected_tool")
-        if self.category != "tool_triggering" and self.expected_tool:
-            raise ValueError("expected_tool is only valid for tool-triggering cases")
+        if self.category != "tool_triggering" and (
+            self.expected_tool or self.expected_tool_arguments
+        ):
+            raise ValueError("Tool expectations are only valid for tool-triggering cases")
         return self
 
 
@@ -107,6 +115,7 @@ class _Draft:
     chunk_ids: tuple[str, ...] = ()
     topic: str = ""
     expected_tool: str | None = None
+    expected_tool_arguments: dict[str, Any] = field(default_factory=dict)
 
 
 def generate_eval_set(
@@ -185,6 +194,7 @@ def generate_eval_set(
                 expected_sources=list(draft.source_ids),
                 expected_facts=[] if unsupported else list(draft.facts),
                 expected_tool=draft.expected_tool,
+                expected_tool_arguments=dict(draft.expected_tool_arguments),
                 source_chunk_ids=list(draft.chunk_ids),
             )
         )
@@ -462,6 +472,11 @@ def _build_tool_drafts(
                     chunk_ids=(chunk.chunk_id,),
                     topic=f"{key} {value}",
                     expected_tool="csv_lookup",
+                    expected_tool_arguments={
+                        "file_path": chunk.source_path,
+                        "filters": {key: value},
+                        "columns": [field for field, _cell in selected],
+                    },
                 )
             )
 
@@ -495,6 +510,9 @@ def _build_tool_drafts(
                     chunk_ids=(chunk.chunk_id,),
                     topic=f"{first[0]} and {second[0]}",
                     expected_tool="calculator",
+                    expected_tool_arguments={
+                        "expression": f"{first_text} + {second_text}"
+                    },
                 )
             )
             if len(calculator_drafts) == 4:
