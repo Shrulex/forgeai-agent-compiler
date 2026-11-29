@@ -160,9 +160,7 @@ def generate_eval_set(
         )
 
     question_map: dict[str, str] = {}
-    generation_method: Literal["llm_questions", "deterministic_fallback"] = (
-        "deterministic_fallback"
-    )
+    generation_method: Literal["llm_questions", "deterministic_fallback"] = "deterministic_fallback"
     if llm is not None:
         generated = _generate_questions_with_llm(
             llm,
@@ -276,8 +274,7 @@ def _build_multi_drafts(
                     draft_id=f"MULTI-{len(drafts) + 1:03d}",
                     category="multi_doc_synthesis",
                     question=(
-                        f"Compare what the two sources state about {left_topic} "
-                        f"and {right_topic}."
+                        f"Compare what the two sources state about {left_topic} and {right_topic}."
                     ),
                     facts=(left_fact, right_fact),
                     source_ids=(first_doc, second_doc),
@@ -370,9 +367,7 @@ def _build_tool_drafts(
     if "calculator" in allowed_tools and rows:
         for index, (chunk, values) in enumerate(rows):
             numeric = [
-                (field, _number(cell))
-                for field, cell in values
-                if _number(cell) is not None
+                (field, _number(cell)) for field, cell in values if _number(cell) is not None
             ]
             if len(numeric) < 2:
                 continue
@@ -445,9 +440,32 @@ def _justified_tools(
 
 def _anchor(fact: str, limit: int = 7) -> str:
     stop_words = {
-        "about", "after", "also", "and", "are", "as", "at", "by", "for", "from",
-        "has", "have", "in", "is", "it", "of", "on", "or", "that", "the", "their",
-        "this", "to", "was", "were", "with",
+        "about",
+        "after",
+        "also",
+        "and",
+        "are",
+        "as",
+        "at",
+        "by",
+        "for",
+        "from",
+        "has",
+        "have",
+        "in",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "this",
+        "to",
+        "was",
+        "were",
+        "with",
     }
     words = [
         word
@@ -466,11 +484,7 @@ def _generate_questions_with_llm(
     template_path = (
         Path(prompt_path)
         if prompt_path
-        else Path(__file__).resolve().parents[1]
-        / "prompts"
-        / "eval_gen"
-        / "1"
-        / "generate.md"
+        else Path(__file__).resolve().parents[1] / "prompts" / "eval_gen" / "1" / "generate.md"
     )
     try:
         template = template_path.read_text(encoding="utf-8")
@@ -551,8 +565,4 @@ def _extract_json(content: str) -> dict[str, Any]:
 
 
 def _tokens(value: str) -> list[str]:
-    return [
-        token
-        for token in re.findall(r"[a-z0-9]+", value.casefold())
-        if len(token) > 2
-    ]
+    return [token for token in re.findall(r"[a-z0-9]+", value.casefold()) if len(token) > 2]
