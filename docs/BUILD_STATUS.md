@@ -65,11 +65,11 @@ This file is the source of truth for milestone completion. Status changes only a
 
 ## M5 validation
 
-- [ ] Deterministic response-schema, status, retrieval, citation and tool checks.
+- [ ] Deterministic response-schema, status, retrieval, citation, exact tool-name/count/argument checks.
 - [ ] Binary entailment checks for each atomic expected fact, with presentation order swapped.
 - [ ] Failure classification: retrieval_miss, hallucination, wrong_refusal, tool_misuse and format_defect.
 - [ ] Critic maps failure classes to one retrieval setting or one XML prompt block.
-- [ ] Maximum three candidate optimization rounds, unified JSON diffs and fixed EvalSet across all rounds.
+- [ ] Maximum three candidate optimization rounds, unified JSON diffs, critic-token budgeting and fixed EvalSet across all rounds.
 - [ ] Aggregate pass-rate regression guard and Pareto frontier.
 - [ ] Early stop for full pass, token budget or improvement below 2%.
 - [ ] iteration_logs.json, agent_best.json and final_report.md include scorecards, costs, diffs and unresolved-case root causes.
