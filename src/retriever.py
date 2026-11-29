@@ -174,10 +174,14 @@ class HybridRetriever:
                 range(len(scores)),
                 key=lambda index: (-float(scores[index]), index),
             )
+            query_token_set = set(_tokenize(query))
             rank = 0
             for index in ranked_indices:
-                if scores[index] <= 0:
-                    break
+                # BM25 IDF can be negative for tiny corpora (especially one document).
+                # Token overlap is the retrieval eligibility check; BM25 still ranks
+                # the matching candidates, including those with negative scores.
+                if not query_token_set.intersection(self._tokens[index]):
+                    continue
                 rank += 1
                 if rank > candidate_count:
                     break
