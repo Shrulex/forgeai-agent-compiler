@@ -399,7 +399,7 @@ def _response_content(response: Any) -> str:
 
 def _parse_answer(content: str) -> ModelAnswer | None:
     text = content.strip()
-    fenced = re.search(r"\x60{3}(?:json)?\s*(\{.*?\})\s*\x60{3}", text, flags=re.DOTALL)
+    fenced = re.search(r"\x60{3}(?:json)?\s*(.*?)\s*\x60{3}", text, flags=re.DOTALL)
     candidate = fenced.group(1) if fenced else None
     if candidate is None:
         start = text.find("{")

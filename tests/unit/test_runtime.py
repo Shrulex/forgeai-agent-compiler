@@ -49,6 +49,12 @@ class FakeLLM:
             latency_ms=1.0,
         )
 
+    def __enter__(self) -> FakeLLM:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
     def close(self) -> None:
         return None
 
@@ -98,13 +104,14 @@ def _model_answer(
     status: str = "ANSWERED",
     answer: str = "Manager approval is required.",
     quote: str = "Annual leave requires manager approval.",
+    doc_id: str = "doc-1",
     tool_calls: list[dict[str, Any]] | None = None,
 ) -> str:
     return json.dumps(
         {
             "status": status,
             "answer": answer,
-            "citations": [{"doc_id": "doc-1", "quote": quote}] if quote else [],
+            "citations": [{"doc_id": doc_id, "quote": quote}] if quote else [],
             "tool_calls": tool_calls or [],
         }
     )
@@ -218,7 +225,8 @@ def test_three_turn_cli_chat_persists_structured_responses_in_sqlite(
         "Managers review requests before HR records approved leave."
     )
     (documents / "policy.txt").write_text(source_text, encoding="utf-8")
-    ingest_folder(documents)
+    source = ingest_folder(documents)
+    source_doc_id = source.documents[0].doc_id
     quote = "Annual leave requires manager approval."
 
     spec = _spec(tmp_path)
@@ -235,9 +243,21 @@ def test_three_turn_cli_chat_persists_structured_responses_in_sqlite(
     )
     fake_llm = FakeLLM(
         [
-            _model_answer(answer="Manager approval is required.", quote=quote),
-            _model_answer(answer="Manager approval is required.", quote=quote),
-            _model_answer(answer="Manager approval is required.", quote=quote),
+            _model_answer(
+                answer="Manager approval is required.",
+                quote=quote,
+                doc_id=source_doc_id,
+            ),
+            _model_answer(
+                answer="Manager approval is required.",
+                quote=quote,
+                doc_id=source_doc_id,
+            ),
+            _model_answer(
+                answer="Manager approval is required.",
+                quote=quote,
+                doc_id=source_doc_id,
+            ),
         ]
     )
 
