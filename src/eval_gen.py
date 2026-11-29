@@ -202,9 +202,8 @@ def _facts_by_document(
     grouped: dict[str, list[tuple[str, str]]] = defaultdict(list)
     seen: set[tuple[str, str]] = set()
     for chunk in chunks:
-        is_csv = (
-            chunk.metadata.get("file_type") == "csv"
-            or chunk.source_path.lower().endswith(".csv")
+        is_csv = chunk.metadata.get("file_type") == "csv" or chunk.source_path.lower().endswith(
+            ".csv"
         )
         facts = (
             [f"{field} is {value}." for field, value in _parse_csv_row(chunk.text)]
