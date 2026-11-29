@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import combinations, product
 from pathlib import Path
@@ -344,8 +344,9 @@ def _build_tool_drafts(
     rows = [(chunk, values) for chunk, values in rows if len(values) >= 2]
     drafts: list[_Draft] = []
 
+    csv_case_count = 2 if "calculator" in allowed_tools else 4
     if "csv_lookup" in allowed_tools and rows:
-        for index in range(4):
+        for index in range(csv_case_count):
             chunk, values = rows[index % len(rows)]
             key, value = values[0]
             selected = values[1:3]

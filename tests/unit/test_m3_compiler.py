@@ -93,7 +93,7 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
 
     enabled = {tool.name for tool in spec.enabled_tools}
     assert enabled == set(spec.tool_justifications)
-    assert enabled.issubset({"csv_lookup", "calculator"})
+    assert enabled == {"csv_lookup", "calculator"}
     assert "open_meteo_weather" not in enabled
     assert "current_date" not in enabled
     assert spec.version == 0
