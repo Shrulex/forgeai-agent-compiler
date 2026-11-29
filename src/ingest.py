@@ -306,7 +306,9 @@ def _extract_pdf(path: Path) -> tuple[list[tuple[int, str]], int, int, list[str]
                 for page_number, page in enumerate(reader.pages, start=1)
             ]
         except Exception as exc:
-            raise ValueError(f"PDF could not be read by pdfplumber or pypdf ({type(exc).__name__})") from exc
+            raise ValueError(
+                f"PDF could not be read by pdfplumber or pypdf ({type(exc).__name__})"
+            ) from exc
 
     if not any(text.strip() for _, text in page_texts):
         warnings.append("No text was extracted from the PDF")
