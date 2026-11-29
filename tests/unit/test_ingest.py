@@ -71,7 +71,7 @@ def test_ingests_csv_text_markdown_and_multipage_pdf(tmp_path: Path) -> None:
     csv_doc = next(document for document in result.documents if document.file_type == "csv")
     assert csv_doc.row_count == 2
     assert csv_doc.columns == {
-        "part_id": "object",
+        "part_id": "str",
         "quantity": "int64",
         "unit_price": "float64",
     }
