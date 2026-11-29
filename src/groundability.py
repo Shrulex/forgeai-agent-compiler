@@ -51,8 +51,9 @@ def check_groundability(
     matrix: list[CoverageEntry] = []
     unsupported: list[str] = []
     supported: list[str] = []
-    for requirement in _unique([*requirements.must_answer_topics, *requirements.supported_scope]):
-        terms = _terms(requirement)
+    requested = _unique([*requirements.must_answer_topics, *requirements.supported_scope])
+    for requirement in requested:
+        terms = set(_terms(requirement))
         matches: list[tuple[int, str]] = []
         for doc_id, document in documents.items():
             text_terms = set(_terms(document.extracted_text))
@@ -61,34 +62,48 @@ def check_groundability(
                 matches.append((len(overlap), doc_id))
         matches.sort(key=lambda item: (-item[0], item[1]))
         tool_matches = [
-            name for name in requirements.requested_tools
+            name
+            for name in requirements.requested_tools
             if name in schemas and _tool_relevant(name, requirement)
         ]
         doc_ids = [doc_id for _count, doc_id in matches]
-        evidence_terms = sorted(
-            set().union(*[
-                terms & set(_terms(documents[doc_id].extracted_text))
-                for doc_id in doc_ids
-            ]) if doc_ids else set()
+        evidence_terms = (
+            sorted(
+                set().union(
+                    *[
+                        terms & set(_terms(documents[doc_id].extracted_text))
+                        for doc_id in doc_ids
+                    ]
+                )
+            )
+            if doc_ids
+            else []
         )
         if doc_ids or tool_matches:
             supported.append(requirement)
-            matrix.append(CoverageEntry(
-                requirement=requirement,
-                status="supported",
-                evidence_doc_ids=doc_ids,
-                evidence_paths=[documents[doc_id].source_path for doc_id in doc_ids],
-                evidence_terms=evidence_terms,
-                supporting_tools=tool_matches,
-                rationale="Matched corpus terms or an explicitly requested registered tool.",
-            ))
+            matrix.append(
+                CoverageEntry(
+                    requirement=requirement,
+                    status="supported",
+                    evidence_doc_ids=doc_ids,
+                    evidence_paths=[documents[doc_id].source_path for doc_id in doc_ids],
+                    evidence_terms=evidence_terms,
+                    supporting_tools=tool_matches,
+                    rationale="Matched corpus terms or an explicitly requested registered tool.",
+                )
+            )
         else:
             unsupported.append(requirement)
-            matrix.append(CoverageEntry(
-                requirement=requirement,
-                status="unsupported",
-                rationale="No lexical evidence was found in extracted documents and no relevant requested tool is registered.",
-            ))
+            matrix.append(
+                CoverageEntry(
+                    requirement=requirement,
+                    status="unsupported",
+                    rationale=(
+                        "No lexical evidence was found in extracted documents and no relevant "
+                        "requested tool is registered."
+                    ),
+                )
+            )
     flagged = _unique([*requirements.flagged_unsupported, *unsupported])
     refuse = _unique([*requirements.must_refuse_topics, *unsupported])
     return GroundabilityReport(
@@ -105,10 +120,16 @@ def apply_groundability(
 ) -> IntakeRequirements:
     """Return a copied requirements object with unsupported topics moved to refusal scope."""
 
-    return requirements.model_copy(update={
-        "flagged_unsupported": _unique([*requirements.flagged_unsupported, *report.flagged_unsupported]),
-        "must_refuse_topics": _unique([*requirements.must_refuse_topics, *report.must_refuse_topics]),
-    })
+    return requirements.model_copy(
+        update={
+            "flagged_unsupported": _unique(
+                [*requirements.flagged_unsupported, *report.flagged_unsupported]
+            ),
+            "must_refuse_topics": _unique(
+                [*requirements.must_refuse_topics, *report.must_refuse_topics]
+            ),
+        }
+    )
 
 
 def _terms(value: str) -> list[str]:
@@ -123,7 +144,16 @@ def _tool_relevant(name: str, requirement: str) -> bool:
     terms = set(_terms(requirement))
     mapping = {
         "csv_lookup": {"csv", "table", "tabular", "row", "column", "record", "lookup"},
-        "calculator": {"calculate", "calculation", "numeric", "number", "arithmetic", "total", "average", "sum"},
+        "calculator": {
+            "calculate",
+            "calculation",
+            "numeric",
+            "number",
+            "arithmetic",
+            "total",
+            "average",
+            "sum",
+        },
         "open_meteo_weather": {"weather", "temperature", "forecast"},
         "current_date": {"date", "time", "today", "current"},
     }

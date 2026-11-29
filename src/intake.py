@@ -83,34 +83,45 @@ def conduct_intake(
 def _questions_from_profile(profile: CorpusProfile) -> list[IntakeQuestion]:
     questions: list[IntakeQuestion] = []
     if profile.file_count == 0:
-        questions.append(IntakeQuestion(
-            id="corpus", question="Which documents should this agent use?",
-            reason="No supported documents were found in the supplied folder.",
-        ))
+        questions.append(
+            IntakeQuestion(
+                id="corpus",
+                question="Which documents should this agent use?",
+                reason="No supported documents were found in the supplied folder.",
+            )
+        )
     if any(doc.status != "extracted" for doc in profile.documents):
-        questions.append(IntakeQuestion(
-            id="empty_docs",
-            question="Should documents with no extractable text be excluded, or will you provide readable replacements?",
-            reason="Some supplied files contain no indexed text.",
-        ))
+        questions.append(
+            IntakeQuestion(
+                id="empty_docs",
+                question="Should documents with no extractable text be excluded, or will you provide readable replacements?",
+                reason="Some supplied files contain no indexed text.",
+            )
+        )
     if any(doc.file_type == "csv" for doc in profile.documents):
-        questions.append(IntakeQuestion(
-            id="tabular_scope",
-            question="Should the agent answer only descriptive questions about the tables, or also calculate values from numeric columns?",
-            reason="The corpus contains structured CSV data.",
-        ))
+        questions.append(
+            IntakeQuestion(
+                id="tabular_scope",
+                question="Should the agent answer only descriptive questions about the tables, or also calculate values from numeric columns?",
+                reason="The corpus contains structured CSV data.",
+            )
+        )
     if len(profile.documents) > 1:
-        questions.append(IntakeQuestion(
-            id="cross_document",
-            question="Should answers combine evidence across documents when a question requires it?",
-            reason="Multiple documents are available for synthesis.",
-        ))
+        questions.append(
+            IntakeQuestion(
+                id="cross_document",
+                question="Should answers combine evidence across documents when a question requires it?",
+                reason="Multiple documents are available for synthesis.",
+            )
+        )
     if profile.warnings:
-        questions.append(IntakeQuestion(
-            id="extraction_warnings",
-            question="Can you clarify or replace files listed with extraction warnings before relying on them?",
-            reason="The profiler detected ingestion or extraction warnings.",
-        ))
+        questions.append(
+            IntakeQuestion(
+                id="extraction_warnings",
+                question="Can you clarify or replace files listed with extraction warnings before relying on them?",
+                reason="The profiler detected ingestion or extraction warnings.",
+            )
+        )
     return questions[:5]
 
 
@@ -124,8 +135,8 @@ def _llm_questions(
         "brief": brief,
         "corpus_profile": profile.model_dump(mode="json"),
         "instruction": (
-            "Return JSON only: {\"questions\":[{\"id\":\"...\",\"question\":\"...\","
-            "\"reason\":\"...\"}]}. Ask no more than five targeted questions. "
+            'Return JSON only: {"questions":[{"id":"...","question":"...",'
+            '"reason":"..."}]}. Ask no more than five targeted questions. '
             "Every question must resolve an ambiguity visible in the supplied profile. "
             "Do not invent document contents or ask generic style questions."
         ),
@@ -133,7 +144,10 @@ def _llm_questions(
     try:
         response = llm.generate(
             [
-                {"role": "system", "content": "You are a strict requirements interviewer. Return valid JSON."},
+                {
+                    "role": "system",
+                    "content": "You are a strict requirements interviewer. Return valid JSON.",
+                },
                 {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
             ],
             temperature=0.0,
