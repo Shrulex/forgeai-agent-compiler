@@ -70,10 +70,7 @@ def check_groundability(
         evidence_terms = (
             sorted(
                 set().union(
-                    *[
-                        terms & set(_terms(documents[doc_id].extracted_text))
-                        for doc_id in doc_ids
-                    ]
+                    *[terms & set(_terms(documents[doc_id].extracted_text)) for doc_id in doc_ids]
                 )
             )
             if doc_ids

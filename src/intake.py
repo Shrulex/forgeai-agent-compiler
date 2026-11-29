@@ -94,7 +94,10 @@ def _questions_from_profile(profile: CorpusProfile) -> list[IntakeQuestion]:
         questions.append(
             IntakeQuestion(
                 id="empty_docs",
-                question="Should documents with no extractable text be excluded, or will you provide readable replacements?",
+                question=(
+                    "Should documents with no extractable text be excluded, or will you "
+                    "provide readable replacements?"
+                ),
                 reason="Some supplied files contain no indexed text.",
             )
         )
@@ -102,7 +105,10 @@ def _questions_from_profile(profile: CorpusProfile) -> list[IntakeQuestion]:
         questions.append(
             IntakeQuestion(
                 id="tabular_scope",
-                question="Should the agent answer only descriptive questions about the tables, or also calculate values from numeric columns?",
+                question=(
+                    "Should the agent answer only descriptive questions about the tables, "
+                    "or also calculate values from numeric columns?"
+                ),
                 reason="The corpus contains structured CSV data.",
             )
         )
@@ -118,7 +124,10 @@ def _questions_from_profile(profile: CorpusProfile) -> list[IntakeQuestion]:
         questions.append(
             IntakeQuestion(
                 id="extraction_warnings",
-                question="Can you clarify or replace files listed with extraction warnings before relying on them?",
+                question=(
+                    "Can you clarify or replace files listed with extraction warnings "
+                    "before relying on them?"
+                ),
                 reason="The profiler detected ingestion or extraction warnings.",
             )
         )

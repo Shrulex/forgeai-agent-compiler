@@ -120,8 +120,14 @@ def profile_folder(
             chunk_size=512,
             overlap=0,
             rationale=[
-                "Numeric CSV rows are structured records and should remain independently addressable.",
-                "CSV lookup and bounded arithmetic are candidates because numeric columns are present.",
+                (
+                    "Numeric CSV rows are structured records and should remain "
+                    "independently addressable."
+                ),
+                (
+                    "CSV lookup and bounded arithmetic are candidates because numeric "
+                    "columns are present."
+                ),
             ],
         )
     elif policy_like:
