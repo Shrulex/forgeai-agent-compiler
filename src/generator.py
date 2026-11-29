@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any, Literal
 
@@ -49,7 +50,7 @@ class ChunkingConfig(BaseModel):
     strategy: Literal["row", "short_policy", "narrative", "default"]
     size: int = Field(gt=0)
     overlap: int = Field(ge=0)
-    
+
     @model_validator(mode="after")
     def validate_overlap(self) -> ChunkingConfig:
         if self.overlap >= self.size:
@@ -178,9 +179,7 @@ def _select_tools(
         if name not in TOOL_REGISTRY or name not in support:
             continue
         reasons = list(dict.fromkeys(support[name]))
-        justification = (
-            f"Requested to support these groundable requirements: {', '.join(reasons)}."
-        )
+        justification = f"Requested to support these groundable requirements: {', '.join(reasons)}."
         bindings.append(ToolBinding(name=name, justification=justification))
     return bindings
 
@@ -213,10 +212,14 @@ def _default_prompt_blocks(
     tools: list[ToolBinding],
 ) -> PromptBlocks:
     supported = "\n".join(f"- {item}" for item in requirements.supported_scope) or "- None"
-    refused = "\n".join(f"- {item}" for item in requirements.must_refuse_topics) or "- Any request without evidence"
-    allowed_tools = "\n".join(
-        f"- {item.name}: {item.justification}" for item in tools
-    ) or "- No tools are enabled"
+    refused = (
+        "\n".join(f"- {item}" for item in requirements.must_refuse_topics)
+        or "- Any request without evidence"
+    )
+    allowed_tools = (
+        "\n".join(f"- {item.name}: {item.justification}" for item in tools)
+        or "- No tools are enabled"
+    )
     return PromptBlocks(
         identity=(
             f"You are {requirements.agent_role}. "
@@ -259,11 +262,7 @@ def _generate_blocks_with_llm(
     template_path = (
         Path(prompt_path)
         if prompt_path
-        else Path(__file__).resolve().parents[1]
-        / "prompts"
-        / "agent_gen"
-        / "1"
-        / "generate.md"
+        else Path(__file__).resolve().parents[1] / "prompts" / "agent_gen" / "1" / "generate.md"
     )
     try:
         template = template_path.read_text(encoding="utf-8")
@@ -279,10 +278,7 @@ def _generate_blocks_with_llm(
         "capabilities": profile.available_capabilities,
         "chunking": profile.chunking.model_dump(),
     }
-    coverage = [
-        item.model_dump()
-        for item in groundability.coverage_matrix
-    ]
+    coverage = [item.model_dump() for item in groundability.coverage_matrix]
     prompt_data = {
         "brief": requirements.brief,
         "agent_role": requirements.agent_role,
@@ -330,8 +326,6 @@ def _extract_json(content: str) -> dict[str, Any]:
 
 def re_search_fenced_json(text: str) -> str | None:
     """Extract one JSON object from an optional markdown code fence."""
-
-    import re
 
     match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.DOTALL)
     return match.group(1) if match else None
