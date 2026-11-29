@@ -226,7 +226,10 @@ class AgentRuntime:
             answer = _parse_answer(_response_content(follow_up))
             if answer is None or answer.tool_calls:
                 return self._unsupported(
-                    "The model did not return a valid final structured answer after tool execution.",
+                    (
+                        "The model did not return a valid final structured answer "
+                        "after tool execution."
+                    ),
                     started,
                     chunks=chunks,
                     usage=usage,
@@ -423,7 +426,10 @@ def _validate_citations(
             for chunk in chunks
         ):
             raise ValueError(
-                f"Quote for document {citation.doc_id!r} is not an exact quote from retrieved evidence."
+                (
+                    f"Quote for document {citation.doc_id!r} is not an exact quote "
+                    "from retrieved evidence."
+                )
             )
 
 
