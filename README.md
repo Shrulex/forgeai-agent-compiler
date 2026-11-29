@@ -73,7 +73,7 @@ Activate on macOS or Linux:
 
 ### 3. Configure the provider
 
-Copy .env.example to .env and set only the provider values you intend to use. Never commit .env, API keys, or Streamlit secrets.
+Copy .env.example to .env and set only the provider values you intend to use. The gateway loads this file with python-dotenv. Never commit .env, API keys, or Streamlit secrets.
 
 For local Ollama, run:
 
