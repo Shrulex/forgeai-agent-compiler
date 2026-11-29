@@ -33,7 +33,7 @@ def _corpus(tmp_path: Path):
             " ".join(sentences[index:] + sentences[:index]), encoding="utf-8"
         )
     (tmp_path / "inventory.csv").write_text(
-        "part_id,quantity,unit_price\nA-100,3,19.5\nA-200,4,21.0\nA-300,5,22.0\nA-400,6,23.0\n",
+        "part_id,quantity,unit_price\nA-100,3,19.5\nA-200,4,21.0\nA-300,5,22.0\nA-400,6,23.0\nA-500,7,24.0\n",
         encoding="utf-8",
     )
     ingestion = ingest_folder(tmp_path)
