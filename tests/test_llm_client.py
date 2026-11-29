@@ -172,10 +172,7 @@ def test_token_bucket_enforces_minimum_request_interval() -> None:
     assert clock.now == 7.5
 
 
-
 def test_from_env_loads_local_dotenv_file(monkeypatch, tmp_path) -> None:
-    from src.llm_client import LLMConfig
-
     (tmp_path / ".env").write_text(
         "PROVIDER=groq\nGROQ_API_KEY=local-test-token\n",
         encoding="utf-8",

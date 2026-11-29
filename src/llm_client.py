@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -69,7 +70,7 @@ class LLMConfig:
     def from_env(cls) -> LLMConfig:
         """Load provider settings from environment variables and a local .env file."""
 
-        load_dotenv()
+        load_dotenv(dotenv_path=Path.cwd() / ".env")
         providers = {
             "ollama": ProviderSettings(
                 os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1").rstrip("/"),
