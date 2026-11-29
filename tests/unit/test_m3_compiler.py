@@ -71,6 +71,8 @@ def test_eval_generator_emits_24_stratified_cases_before_agent(tmp_path: Path) -
     source_ids = {document.doc_id for document in ingestion.documents}
     for case in suite.cases:
         assert set(case.expected_sources).issubset(source_ids)
+        if case.category == "tool_triggering":
+            assert case.expected_tool_arguments
         if case.expected_status == "UNSUPPORTED":
             assert case.category == "near_miss_refusal"
             assert not case.expected_sources
