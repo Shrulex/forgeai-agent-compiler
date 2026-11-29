@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from itertools import combinations, product
 from pathlib import Path
@@ -230,7 +230,7 @@ def _build_single_drafts(
     used: set[tuple[str, str]] = set()
     for doc_id in sorted(by_document):
         facts = by_document[doc_id]
-        for first, second in zip(facts, facts[1:]):
+        for first, second in zip(facts, facts[1:], strict=False):
             pair = (first[0], second[0])
             if pair in used:
                 continue
@@ -365,7 +365,7 @@ def _build_tool_drafts(
 
     calculator_drafts: list[_Draft] = []
     if "calculator" in allowed_tools and rows:
-        for index, (chunk, values) in enumerate(rows):
+        for chunk, values in rows:
             numeric = [
                 (field, _number(cell)) for field, cell in values if _number(cell) is not None
             ]
