@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from itertools import combinations, product
 from pathlib import Path
@@ -160,9 +160,7 @@ def generate_eval_set(
         )
 
     question_map: dict[str, str] = {}
-    generation_method: Literal["llm_questions", "deterministic_fallback"] = (
-        "deterministic_fallback"
-    )
+    generation_method: Literal["llm_questions", "deterministic_fallback"] = "deterministic_fallback"
     if llm is not None:
         generated = _generate_questions_with_llm(
             llm,
@@ -204,9 +202,15 @@ def _facts_by_document(
     grouped: dict[str, list[tuple[str, str]]] = defaultdict(list)
     seen: set[tuple[str, str]] = set()
     for chunk in chunks:
-        if chunk.metadata.get("file_type") == "csv":
-            continue
-        for fact in _extract_facts(chunk.text):
+        is_csv = chunk.metadata.get("file_type") == "csv" or chunk.source_path.lower().endswith(
+            ".csv"
+        )
+        facts = (
+            [f"{field} is {value}." for field, value in _parse_csv_row(chunk.text)]
+            if is_csv
+            else _extract_facts(chunk.text)
+        )
+        for fact in facts:
             key = (chunk.doc_id, fact.casefold())
             if key not in seen:
                 grouped[chunk.doc_id].append((fact, chunk.chunk_id))
@@ -229,28 +233,42 @@ def _build_single_drafts(
     count: int,
 ) -> list[_Draft]:
     drafts: list[_Draft] = []
-    used: set[tuple[str, str]] = set()
+    used: set[tuple[str, str, str]] = set()
     for doc_id in sorted(by_document):
         facts = by_document[doc_id]
-        for first, second in zip(facts, facts[1:]):
-            pair = (first[0], second[0])
-            if pair in used:
-                continue
-            used.add(pair)
-            topic = _anchor(first[0])
-            drafts.append(
-                _Draft(
-                    draft_id=f"SINGLE-{len(drafts) + 1:03d}",
-                    category="single_doc_factual",
-                    question=f"What does the source state about {topic}?",
-                    facts=(first[0], second[0]),
-                    source_ids=(doc_id,),
-                    chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
-                    topic=topic,
+        csv_rows: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        narrative_facts: list[tuple[str, str]] = []
+        for fact, chunk_id in facts:
+            if "-row-" in chunk_id:
+                row_key = chunk_id.rsplit("-part-", 1)[0]
+                csv_rows[row_key].append((fact, chunk_id))
+            else:
+                narrative_facts.append((fact, chunk_id))
+
+        groups = list(csv_rows.values())
+        if narrative_facts:
+            groups.append(narrative_facts)
+        for group in groups:
+            for first, second in combinations(group, 2):
+                pair = (doc_id, first[0], second[0])
+                if pair in used:
+                    continue
+                used.add(pair)
+                topic = _anchor(first[0])
+                second_topic = _anchor(second[0])
+                drafts.append(
+                    _Draft(
+                        draft_id=f"SINGLE-{len(drafts) + 1:03d}",
+                        category="single_doc_factual",
+                        question=(f"What does the source state about {topic} and {second_topic}?"),
+                        facts=(first[0], second[0]),
+                        source_ids=(doc_id,),
+                        chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
+                        topic=f"{topic}; {second_topic}",
+                    )
                 )
-            )
-            if len(drafts) == count:
-                return drafts
+                if len(drafts) == count:
+                    return drafts
     raise EvaluationGenerationError(
         f"Only {len(drafts)} distinct single-document fact pairs are available; "
         f"{count} are required."
@@ -276,8 +294,7 @@ def _build_multi_drafts(
                     draft_id=f"MULTI-{len(drafts) + 1:03d}",
                     category="multi_doc_synthesis",
                     question=(
-                        f"Compare what the two sources state about {left_topic} "
-                        f"and {right_topic}."
+                        f"Compare what the two sources state about {left_topic} and {right_topic}."
                     ),
                     facts=(left_fact, right_fact),
                     source_ids=(first_doc, second_doc),
@@ -368,11 +385,9 @@ def _build_tool_drafts(
 
     calculator_drafts: list[_Draft] = []
     if "calculator" in allowed_tools and rows:
-        for index, (chunk, values) in enumerate(rows):
+        for chunk, values in rows:
             numeric = [
-                (field, _number(cell))
-                for field, cell in values
-                if _number(cell) is not None
+                (field, _number(cell)) for field, cell in values if _number(cell) is not None
             ]
             if len(numeric) < 2:
                 continue
@@ -403,13 +418,14 @@ def _build_tool_drafts(
             if len(calculator_drafts) == 4:
                 break
 
-    if csv_drafts and calculator_drafts:
+    if len(csv_drafts) >= 2 and len(calculator_drafts) >= 2:
         return [*csv_drafts[:2], *calculator_drafts[:2]]
-    if csv_drafts:
+    if len(csv_drafts) >= 4:
         return csv_drafts[:4]
-    if calculator_drafts:
+    if len(calculator_drafts) >= 4:
         return calculator_drafts[:4]
     return []
+
 
 def _parse_csv_row(text: str) -> list[tuple[str, str]]:
     pairs = re.findall(r"([^|:]+):\s*([^|]+)", text)
@@ -445,9 +461,32 @@ def _justified_tools(
 
 def _anchor(fact: str, limit: int = 7) -> str:
     stop_words = {
-        "about", "after", "also", "and", "are", "as", "at", "by", "for", "from",
-        "has", "have", "in", "is", "it", "of", "on", "or", "that", "the", "their",
-        "this", "to", "was", "were", "with",
+        "about",
+        "after",
+        "also",
+        "and",
+        "are",
+        "as",
+        "at",
+        "by",
+        "for",
+        "from",
+        "has",
+        "have",
+        "in",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "this",
+        "to",
+        "was",
+        "were",
+        "with",
     }
     words = [
         word
@@ -466,11 +505,7 @@ def _generate_questions_with_llm(
     template_path = (
         Path(prompt_path)
         if prompt_path
-        else Path(__file__).resolve().parents[1]
-        / "prompts"
-        / "eval_gen"
-        / "1"
-        / "generate.md"
+        else Path(__file__).resolve().parents[1] / "prompts" / "eval_gen" / "1" / "generate.md"
     )
     try:
         template = template_path.read_text(encoding="utf-8")
@@ -551,8 +586,4 @@ def _extract_json(content: str) -> dict[str, Any]:
 
 
 def _tokens(value: str) -> list[str]:
-    return [
-        token
-        for token in re.findall(r"[a-z0-9]+", value.casefold())
-        if len(token) > 2
-    ]
+    return [token for token in re.findall(r"[a-z0-9]+", value.casefold()) if len(token) > 2]
