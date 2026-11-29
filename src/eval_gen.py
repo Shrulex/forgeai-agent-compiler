@@ -260,9 +260,7 @@ def _build_single_drafts(
                     _Draft(
                         draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                         category="single_doc_factual",
-                        question=(
-                            f"What does the source state about {topic} and {second_topic}?"
-                        ),
+                        question=(f"What does the source state about {topic} and {second_topic}?"),
                         facts=(first[0], second[0]),
                         source_ids=(doc_id,),
                         chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),

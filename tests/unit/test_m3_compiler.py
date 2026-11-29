@@ -103,8 +103,6 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert "<refusal_protocol>" in spec.system_prompt
 
 
-
-
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
     (tmp_path / "inventory.csv").write_text(
         "part_id,quantity,unit_price\nA-100,3,19.5\nA-200,4,21.0\nA-300,5,22.0\nA-400,6,23.0\n",
