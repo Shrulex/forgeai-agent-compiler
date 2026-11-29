@@ -151,12 +151,8 @@ class TokenBucketPacer:
             self._last_refill = now
             interval_wait = 0.0
             if self._last_request is not None:
-                interval_wait = max(
-                    0.0, self.min_interval_seconds - (now - self._last_request)
-                )
-            token_wait = max(
-                0.0, (reserved_tokens - self._tokens) / self.refill_per_second
-            )
+                interval_wait = max(0.0, self.min_interval_seconds - (now - self._last_request))
+            token_wait = max(0.0, (reserved_tokens - self._tokens) / self.refill_per_second)
             wait_seconds = max(interval_wait, token_wait)
             if wait_seconds <= 0:
                 break
@@ -241,9 +237,7 @@ class LLMClient:
             if provider != "ollama" and not settings.api_key.strip():
                 errors.append(f"{provider}: API key is not configured")
                 continue
-            selected_model = (
-                model if provider == self.config.provider and model else settings.model
-            )
+            selected_model = model if provider == self.config.provider and model else settings.model
             if provider == "groq":
                 self._pacer.acquire(_estimate_tokens(messages, max_tokens))
             try:
@@ -366,9 +360,7 @@ def _retry_delay(response: httpx.Response, attempt: int) -> float:
     return min(0.5 * (2**attempt), 8.0)
 
 
-def _estimate_tokens(
-    messages: Sequence[Mapping[str, Any]], max_output_tokens: int
-) -> int:
+def _estimate_tokens(messages: Sequence[Mapping[str, Any]], max_output_tokens: int) -> int:
     """Estimate a safe reservation without downloading a tokenizer."""
 
     text = "\n".join(str(message.get("content", "")) for message in messages)
