@@ -9,7 +9,6 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
-
 DEFAULT_DB_PATH = Path("data/forgeai.db")
 
 

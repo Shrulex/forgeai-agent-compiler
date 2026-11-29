@@ -7,7 +7,6 @@ import math
 import operator
 from collections.abc import Callable
 
-
 _BINARY_OPERATORS: dict[type[ast.operator], Callable[[float, float], float]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
