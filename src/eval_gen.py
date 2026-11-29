@@ -274,6 +274,7 @@ def _build_single_drafts(
         f"{count} are required."
     )
 
+
 def _build_multi_drafts(
     by_document: Mapping[str, list[tuple[str, str]]],
     count: int,
