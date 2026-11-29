@@ -193,7 +193,9 @@ class Database:
             )
         return int(cursor.lastrowid)
 
-    def add_test_results(self, run_id: str, iter_num: int, results: Iterable[Mapping[str, Any]]) -> int:
+    def add_test_results(
+        self, run_id: str, iter_num: int, results: Iterable[Mapping[str, Any]]
+    ) -> int:
         """Insert a batch of result dictionaries in one transaction."""
 
         values = []
@@ -355,7 +357,9 @@ class Database:
                     "passed_count": passed_count,
                     "failed_count": int(row["failed_count"] or 0),
                     "pass_rate": passed_count / test_count if test_count else 0.0,
-                    "failure_counts": {item["failure_type"]: int(item["count"]) for item in failures},
+                    "failure_counts": {
+                        item["failure_type"]: int(item["count"]) for item in failures
+                    },
                 }
             )
         return summaries

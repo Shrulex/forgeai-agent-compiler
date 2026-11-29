@@ -56,9 +56,11 @@ def csv_lookup(
         frame = frame[columns]
 
     if query:
-        query_mask = frame.astype("string").apply(
-            lambda series: series.str.contains(re.escape(query), case=False, na=False)
-        ).any(axis=1)
+        query_mask = (
+            frame.astype("string")
+            .apply(lambda series: series.str.contains(re.escape(query), case=False, na=False))
+            .any(axis=1)
+        )
         frame = frame.loc[query_mask]
 
     for column, specification in (filters or {}).items():

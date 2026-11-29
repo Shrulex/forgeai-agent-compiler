@@ -103,10 +103,7 @@ def chunk_text(
         return []
 
     step = chunk_size - overlap
-    return [
-        " ".join(tokens[start : start + chunk_size])
-        for start in range(0, len(tokens), step)
-    ]
+    return [" ".join(tokens[start : start + chunk_size]) for start in range(0, len(tokens), step)]
 
 
 def ingest_folder(
@@ -140,7 +137,10 @@ def ingest_folder(
         relative_path = path.relative_to(root).as_posix()
         if suffix not in SUPPORTED_EXTENSIONS:
             result.skipped_files.append(
-                {"source_path": relative_path, "reason": f"Unsupported file type: {suffix or 'unknown'}"}
+                {
+                    "source_path": relative_path,
+                    "reason": f"Unsupported file type: {suffix or 'unknown'}",
+                }
             )
             continue
 

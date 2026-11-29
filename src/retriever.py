@@ -116,7 +116,9 @@ class HybridRetriever:
             texts = [chunk.text for chunk in new_chunks]
             vectors = list(self._embedder.passage_embed(texts))
             if len(vectors) != len(new_chunks):
-                raise RuntimeError("FastEmbed returned a different number of vectors than input chunks")
+                raise RuntimeError(
+                    "FastEmbed returned a different number of vectors than input chunks"
+                )
             points = []
             for chunk, vector in zip(new_chunks, vectors, strict=True):
                 payload = {
