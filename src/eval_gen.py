@@ -342,19 +342,18 @@ def _build_tool_drafts(
     ]
     rows = [(chunk, _parse_csv_row(chunk.text)) for chunk in csv_chunks]
     rows = [(chunk, values) for chunk, values in rows if len(values) >= 2]
-    drafts: list[_Draft] = []
 
-    csv_case_count = 2 if "calculator" in allowed_tools else 4
+    csv_drafts: list[_Draft] = []
     if "csv_lookup" in allowed_tools and rows:
-        for index in range(csv_case_count):
-            chunk, values = rows[index % len(rows)]
+        for index in range(min(4, len(rows))):
+            chunk, values = rows[index]
             key, value = values[0]
             selected = values[1:3]
             expected = [f"{key} is {value}."]
             expected.extend(f"{field} is {cell}." for field, cell in selected)
             fields = " and ".join(field for field, _cell in selected) or values[-1][0]
             question = f"Look up the CSV record where {key} is {value} and return {fields}."
-            drafts.append(
+            csv_drafts.append(
                 _Draft(
                     draft_id=f"TOOL-CSV-{index + 1:03d}",
                     category="tool_triggering",
@@ -367,9 +366,9 @@ def _build_tool_drafts(
                 )
             )
 
-    if "calculator" in allowed_tools and rows and len(drafts) < 4:
-        for index in range(4 - len(drafts)):
-            chunk, values = rows[index % len(rows)]
+    calculator_drafts: list[_Draft] = []
+    if "calculator" in allowed_tools and rows:
+        for index, (chunk, values) in enumerate(rows):
             numeric = [
                 (field, _number(cell))
                 for field, cell in values
@@ -378,14 +377,13 @@ def _build_tool_drafts(
             if len(numeric) < 2:
                 continue
             first, second = numeric[:2]
-            total = first[1] + second[1]
             first_text = _number_text(first[1])
             second_text = _number_text(second[1])
-            total_text = _number_text(total)
+            total_text = _number_text(first[1] + second[1])
             key_value = values[0][1]
-            drafts.append(
+            calculator_drafts.append(
                 _Draft(
-                    draft_id=f"TOOL-CALC-{index + 1:03d}",
+                    draft_id=f"TOOL-CALC-{len(calculator_drafts) + 1:03d}",
                     category="tool_triggering",
                     question=(
                         f"Use the calculator to add {first_text} and {second_text} "
@@ -402,8 +400,16 @@ def _build_tool_drafts(
                     expected_tool="calculator",
                 )
             )
-    return drafts[:4]
+            if len(calculator_drafts) == 4:
+                break
 
+    if csv_drafts and calculator_drafts:
+        return [*csv_drafts[:2], *calculator_drafts[:2]]
+    if csv_drafts:
+        return csv_drafts[:4]
+    if calculator_drafts:
+        return calculator_drafts[:4]
+    return []
 
 def _parse_csv_row(text: str) -> list[tuple[str, str]]:
     pairs = re.findall(r"([^|:]+):\s*([^|]+)", text)
