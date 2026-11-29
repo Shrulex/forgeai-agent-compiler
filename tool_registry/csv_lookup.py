@@ -31,13 +31,18 @@ def csv_lookup(
     if limit < 1 or limit > 500:
         raise ValueError("limit must be between 1 and 500")
 
-    path = Path(file_path).expanduser().resolve()
+    candidate = Path(file_path).expanduser()
     if allowed_root is not None:
         root = Path(allowed_root).expanduser().resolve()
+        if not candidate.is_absolute():
+            candidate = root / candidate
+        path = candidate.resolve()
         try:
             path.relative_to(root)
         except ValueError as exc:
             raise ValueError("CSV path must be inside the configured documents folder") from exc
+    else:
+        path = candidate.resolve()
 
     if not path.is_file():
         raise FileNotFoundError(f"CSV file not found: {path}")

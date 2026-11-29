@@ -12,7 +12,7 @@ from tool_registry.calculator import safe_calculate
 from tool_registry.csv_lookup import csv_lookup
 from tool_registry.current_date import get_current_date
 from tool_registry.registry import TOOL_REGISTRY, execute_tool
-from tool_registry.weather_api import OPEN_METEO_URL, get_weather
+from tool_registry.weather_api import get_weather
 
 
 @pytest.mark.parametrize(

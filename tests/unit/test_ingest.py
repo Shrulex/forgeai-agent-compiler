@@ -37,9 +37,10 @@ def test_chunk_text_validates_overlap_and_preserves_context() -> None:
     tokens = [f"word{i}" for i in range(11)]
     chunks = chunk_text(" ".join(tokens), chunk_size=5, overlap=2)
 
-    assert len(chunks) == 3
+    assert len(chunks) == 4
     assert chunks[0].split()[-2:] == chunks[1].split()[:2]
     assert chunks[1].split()[-2:] == chunks[2].split()[:2]
+    assert chunks[2].split()[-2:] == chunks[3].split()[:2]
 
 
 def test_ingests_csv_text_markdown_and_multipage_pdf(tmp_path: Path) -> None:
