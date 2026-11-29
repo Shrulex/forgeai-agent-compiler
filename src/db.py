@@ -376,10 +376,7 @@ class Database:
             "SELECT * FROM chat_logs WHERE run_id = ? ORDER BY id",
             (run_id,),
         ).fetchall()
-        return [
-            {**dict(row), "response": json.loads(row["response_json"])}
-            for row in rows
-        ]
+        return [{**dict(row), "response": json.loads(row["response_json"])} for row in rows]
 
     def get_document_summary(self, run_id: str) -> dict[str, int]:
         row = self.connection.execute(

@@ -191,10 +191,7 @@ def _ingest_one(
         columns = {str(column): str(dtype) for column, dtype in frame.dtypes.items()}
         row_count = len(frame.index)
         for row_index, (_, row) in enumerate(frame.iterrows()):
-            pairs = [
-                f"{column}: {_format_cell(row[column])}"
-                for column in frame.columns
-            ]
+            pairs = [f"{column}: {_format_cell(row[column])}" for column in frame.columns]
             row_text = " | ".join(pairs)
             for part_index, part in enumerate(chunk_text(row_text, chunk_size, overlap)):
                 chunks.append(
@@ -238,7 +235,9 @@ def _ingest_one(
             for index, part in enumerate(parts):
                 metadata: dict[str, Any] = {"file_type": suffix.lstrip(".")}
                 if sections:
-                    metadata["section"] = _section_for_chunk(extracted_text, index, chunk_size, overlap)
+                    metadata["section"] = _section_for_chunk(
+                        extracted_text, index, chunk_size, overlap
+                    )
                 chunks.append(
                     DocumentChunk(
                         chunk_id=f"{doc_id}-chunk-{index}",
@@ -289,14 +288,13 @@ def _extract_pdf(path: Path) -> tuple[list[tuple[int, str]], int, int, list[str]
                     if not table:
                         continue
                     row_count += len(table)
-                    rendered = [
-                        " | ".join(_format_cell(cell) for cell in row)
-                        for row in table
-                    ]
+                    rendered = [" | ".join(_format_cell(cell) for cell in row) for row in table]
                     pieces.append("\n".join(rendered))
                 page_texts.append((page_number, "\n".join(piece for piece in pieces if piece)))
     except Exception as exc:
-        warnings.append(f"pdfplumber extraction failed ({type(exc).__name__}); trying pypdf fallback")
+        warnings.append(
+            f"pdfplumber extraction failed ({type(exc).__name__}); trying pypdf fallback"
+        )
         page_texts = []
 
     if not page_texts:
