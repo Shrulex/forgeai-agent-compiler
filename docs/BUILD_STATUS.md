@@ -9,8 +9,8 @@ This file is the source of truth for milestone completion. Status changes only a
 | M0 — Repository, CI and LLM gateway | Complete (merged) | Merged to main; Python 3.12 clean install, Ruff format/lint, and 10 pytest checks passed |
 | M1 — Ingestion, database, hybrid retrieval and tools | Complete (merged) | Python 3.12 CI green; 31 parser, DB, tool and FastEmbed/Qdrant retrieval tests passed |
 | M2 — Profiler, intake and groundability | Complete (merged) | Python 3.12 CI green; 37 tests passed, including six M2 profiler/intake/guard tests |
-| M3 — Evaluation generation and agent compiler | Final clean-base validation in review | 24-case source-grounded suite, JSON artifact output, schema/tool-hygiene tests; CI rerun on PR #11 |
-| M4 — Generic runtime and CLI | Not started | A generated definition loads and runs through the generic CLI |
+| M3 — Evaluation generation and agent compiler | Complete (merged) | PR #11 merged; 45 tests passed with Ruff format/lint in CI run 46301925449 |
+| M4 — Generic runtime and CLI | In progress | AgentSpec loads, runtime enforces grounding/tool boundaries, 3-turn CLI chat persists structured records in SQLite |
 | M5 — Hybrid judge and optimizer | Not started | Deterministic/semantic checks, classified failures, prompt diffs, three-iteration maximum and regression guard |
 | M6 — Streamlit workbench | Not started | AppTest and Playwright E2E tests |
 | M7 — Demonstrations | Not started | Two required complete demo artifacts plus a separate third-domain generalisation run |
@@ -22,7 +22,7 @@ This file is the source of truth for milestone completion. Status changes only a
 - [x] Python 3.12 dependency installation passed on GitHub Actions.
 - [x] Ruff formatting and lint checks passed.
 - [x] 10 M0 unit/hygiene tests passed.
-- [x] M0 PR #2 merged to main (merge commit `eb4de51`).
+- [x] M0 PR #2 merged to main (merge commit eb4de51).
 
 ## M1 verification
 
@@ -47,25 +47,33 @@ This file is the source of truth for milestone completion. Status changes only a
 - [x] Ruff format and lint checks passed in the same CI run.
 - [x] M2 merged to main through PR #5, with CI follow-up corrections tracked in PR #6 and PR #7.
 
-## M3 implementation and validation
+## M3 verification
 
 - [x] Test-first evaluation generation implemented before agent-spec compilation.
-- [x] Standard 24-case mix: 10 single-document, 4 multi-document, 6 near-miss refusal, and 4 tool-triggering cases when the scoped tools are usable.
-- [x] CSV-only corpora supported with record-aware cross-row questions; expected field values are not exposed in the question text.
-- [x] Evaluation sets can be written as versioned `eval_set.json` artifacts.
-- [x] Declarative `agent_v0` spec contains six prompt blocks, profiler-derived retrieval configuration, output contract and justified tool bindings.
-- [x] HR tool-binding test confirms weather and CSV lookup are not attached when not requested/groundable.
-- [x] Source hardening branch passed Ruff format, Ruff lint and the full suite: 45 passed in GitHub Actions run 46301732870.
-- [ ] Repeat the same validation on a clean branch based on current `main` before merge.
+- [x] 24-case standard mix (10 single-document, 4 multi-document, 6 refusal, 4 scoped tools).
+- [x] CSV-only corpora supported with row-aware questions and source-linked facts.
+- [x] Versioned evaluation JSON persistence and declarative agent JSON persistence.
+- [x] Six-section system prompt, profiler-derived retrieval settings, output schema and justified tool bindings.
+- [x] HR tool-binding boundary tested.
+- [x] 45 tests passed with Ruff formatting/lint in PR #11 CI run 46301925449.
+- [x] PR #11 merged to main.
+
+## M4 validation
+
+- [ ] Generic runtime loads and validates M3 agent specifications.
+- [ ] Retrieved-evidence-only responses with exact quote citation verification.
+- [ ] Enabled-tool allow-list, argument validation and CSV document-root confinement.
+- [ ] One tool-execution/final-answer cycle with no recursive tool loop.
+- [ ] Three-turn CLI chat persists structured responses, citations and latency to SQLite.
+- [ ] Current Python 3.12 GitHub Actions run passes formatting, lint and all tests.
 
 ## Known implementation boundaries
 
 - Ingestion does not perform OCR. Scanned/image-only PDFs are explicitly flagged so ForgeAI does not invent their contents.
-- The profiler is deterministic and uses lexical TF-IDF terms; lexical overlap is a first-pass evidence signal, not proof of semantic entailment.
-- The M3 LLM-assisted question writer only proposes question wording; Python retains expected facts and evidence IDs, validates response shape, and falls back deterministically.
-- The Open-Meteo tool calls the public keyless current-conditions endpoint and reports the source/attribution. Network behavior is tested with an injected HTTP client.
-- CSV tool paths can be confined to the uploaded document root by the runtime.
-- FastEmbed uses the CPU ONNX model `BAAI/bge-small-en-v1.5`; no PyTorch dependency is included.
+- The profiler uses lexical TF-IDF and lexical groundability as a conservative first pass, not proof of semantic entailment.
+- M3 expected facts and evidence IDs are created in Python; optional model calls only propose question wording.
+- The runtime treats retrieved document text as untrusted data and validates citations deterministically.
+- FastEmbed uses the CPU ONNX model BAAI/bge-small-en-v1.5; no PyTorch dependency is included.
 
 ## Milestone closeout protocol
 
