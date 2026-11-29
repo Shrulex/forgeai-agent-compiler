@@ -1,0 +1,154 @@
+"""M3 evaluation-set synthesis and agent-spec compiler acceptance tests."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.eval_gen import EvaluationGenerationError, generate_eval_set
+from src.generator import compile_agent_spec
+from src.groundability import check_groundability
+from src.ingest import ingest_folder
+from src.intake import IntakeRequirements
+from src.profiler import profile_folder
+
+
+def _corpus(tmp_path: Path):
+    sentences = [
+        "The inventory register assigns each spare part a unique stock identifier.",
+        "The reserve policy limits hydraulic seal assembly HS-77 to fourteen units.",
+        "The procurement procedure requires supplier approval before a purchase order.",
+        "The warehouse records the received quantity against the purchase order.",
+        "A quality inspection must be completed before spare parts enter storage.",
+        "The supplier certificate must match the part identifier in the inventory register.",
+        "The reorder threshold is reviewed during the monthly inventory meeting.",
+        "The procurement team stores delivery dates with each supplier record.",
+        "Damaged material is separated from usable inventory until inspection finishes.",
+        "A purchase request includes the required quantity and expected delivery date.",
+    ]
+    for index in range(3):
+        (tmp_path / f"policy_{index}.txt").write_text(
+            " ".join(sentences[index:] + sentences[:index]), encoding="utf-8"
+        )
+    (tmp_path / "inventory.csv").write_text(
+        "part_id,quantity,unit_price\n"
+        "A-100,3,19.5\nA-200,4,21.0\nA-300,5,22.0\nA-400,6,23.0\n",
+        encoding="utf-8",
+    )
+    ingestion = ingest_folder(tmp_path)
+    profile = profile_folder(tmp_path, ingestion=ingestion)
+    requirements = IntakeRequirements(
+        brief="Build an inventory and procurement assistant.",
+        agent_role="Inventory assistant",
+        audience="Procurement analysts",
+        supported_scope=["CSV lookup", "calculate numeric values", "inventory records"],
+        must_answer_topics=["inventory register", "reserve policy"],
+        must_refuse_topics=["live external market prices"],
+        requested_tools=["csv_lookup", "calculator"],
+    )
+    groundability = check_groundability(requirements, profile, ingestion)
+    return ingestion, profile, requirements, groundability
+
+
+def test_eval_generator_emits_24_stratified_cases_before_agent(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    assert len(suite.cases) == 24
+    assert suite.generated_before_agent is True
+    assert suite.category_counts == {
+        "multi_doc_synthesis": 4,
+        "near_miss_refusal": 6,
+        "single_doc_factual": 10,
+        "tool_triggering": 4,
+    }
+    source_ids = {document.doc_id for document in ingestion.documents}
+    for case in suite.cases:
+        assert set(case.expected_sources).issubset(source_ids)
+        if case.expected_status == "UNSUPPORTED":
+            assert case.category == "near_miss_refusal"
+            assert not case.expected_sources
+            assert not case.expected_facts
+        else:
+            assert len(case.expected_facts) >= 2
+            assert case.expected_sources
+
+
+def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+    spec = compile_agent_spec(requirements, profile, groundability, suite)
+
+    enabled = {tool.name for tool in spec.enabled_tools}
+    assert enabled == set(spec.tool_justifications)
+    assert enabled.issubset({"csv_lookup", "calculator"})
+    assert "open_meteo_weather" not in enabled
+    assert "current_date" not in enabled
+    assert spec.version == 0
+    assert spec.eval_case_count == 24
+    assert spec.compiled_after_evaluation is True
+    assert all(len(tool.justification) >= 12 for tool in spec.enabled_tools)
+    assert "<identity>" in spec.system_prompt
+    assert "<refusal_protocol>" in spec.system_prompt
+
+
+def test_compiler_rejects_eval_set_with_fewer_than_24_cases(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+    invalid = suite.model_copy(update={"cases": suite.cases[:20]})
+    with pytest.raises(ValueError, match="24-case"):
+        compile_agent_spec(requirements, profile, groundability, invalid)
+
+
+def test_eval_generator_fails_closed_when_corpus_has_no_factual_sentences(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "empty.txt").write_text("Only a few words.", encoding="utf-8")
+    ingestion = ingest_folder(tmp_path)
+    profile = profile_folder(tmp_path, ingestion=ingestion)
+    requirements = IntakeRequirements(
+        brief="Build a document assistant.",
+        agent_role="Document assistant",
+    )
+    with pytest.raises(EvaluationGenerationError):
+        generate_eval_set(ingestion.chunks, requirements, profile)
+
+
+def test_compiler_writes_a_json_agent_artifact(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+    destination = tmp_path / "artifacts" / "agent_v0.json"
+    spec = compile_agent_spec(
+        requirements,
+        profile,
+        groundability,
+        suite,
+        output_path=destination,
+    )
+
+    payload = json.loads(destination.read_text(encoding="utf-8"))
+    assert payload["version"] == 0
+    assert payload["eval_case_count"] == 24
+    assert payload["system_prompt"] == spec.system_prompt
