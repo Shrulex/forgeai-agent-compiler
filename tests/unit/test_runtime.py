@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from src.cli import main as cli_main
+
 from src.db import Database
 from src.generator import (
     AgentSpec,

@@ -425,10 +425,8 @@ def _validate_citations(
             chunk.doc_id == citation.doc_id and citation.quote in chunk.text for chunk in chunks
         ):
             raise ValueError(
-                (
-                    f"Quote for document {citation.doc_id!r} is not an exact quote "
-                    "from retrieved evidence."
-                )
+                f"Quote for document {citation.doc_id!r} is not an exact quote "
+                "from retrieved evidence."
             )
 
 
