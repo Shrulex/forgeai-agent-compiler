@@ -111,9 +111,7 @@ def test_authentication_error_is_not_retried_or_hidden_by_fallback() -> None:
 
     primary = httpx.Client(transport=httpx.MockTransport(unauthorized))
     fallback = httpx.Client(
-        transport=httpx.MockTransport(
-            lambda request: httpx.Response(200, json=ok_payload())
-        )
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=ok_payload()))
     )
     llm = LLMClient(
         make_config(fallback_provider="openrouter"),
@@ -133,9 +131,7 @@ def test_authentication_error_is_not_retried_or_hidden_by_fallback() -> None:
 
 def test_missing_remote_key_is_reported_without_network_call() -> None:
     providers = dict(make_config().providers)
-    providers["groq"] = ProviderSettings(
-        "https://api.groq.com/openai/v1", "", "openai/gpt-oss-20b"
-    )
+    providers["groq"] = ProviderSettings("https://api.groq.com/openai/v1", "", "openai/gpt-oss-20b")
     llm = LLMClient(
         LLMConfig(provider="groq", providers=providers),
         sleep=lambda _seconds: None,
