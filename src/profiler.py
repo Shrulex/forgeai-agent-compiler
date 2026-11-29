@@ -78,9 +78,7 @@ def profile_folder(
         text = record.extracted_text or ""
         words = re.findall(r"\b[\w'-]+\b", text)
         headings = _extract_headings(text, record.file_type)
-        numeric_tokens = sum(
-            bool(re.fullmatch(r"[-+]?\d+(?:[.,]\d+)?%?", word)) for word in words
-        )
+        numeric_tokens = sum(bool(re.fullmatch(r"[-+]?\d+(?:[.,]\d+)?%?", word)) for word in words)
         documents.append(
             FileProfile(
                 doc_id=record.doc_id,
@@ -103,12 +101,13 @@ def profile_folder(
 
     top_terms = _top_tfidf_terms(texts)
     file_types = dict(sorted(Counter(item.file_type for item in documents).items()))
-    csv_documents = [
-        item for item in documents if item.file_type == "csv" and item.row_count > 0
-    ]
+    csv_documents = [item for item in documents if item.file_type == "csv" and item.row_count > 0]
     numeric_csv = [
-        item for item in csv_documents
-        if any(dtype.lower().startswith(("int", "float", "uint")) for dtype in item.columns.values())
+        item
+        for item in csv_documents
+        if any(
+            dtype.lower().startswith(("int", "float", "uint")) for dtype in item.columns.values()
+        )
     ]
     policy_like = bool(
         set(top_terms) & {"policy", "procedure", "clause", "compliance", "eligibility"}
@@ -182,8 +181,10 @@ def _extract_headings(text: str, file_type: str) -> list[str]:
         markdown = re.match(r"^#{1,6}\s+(.+)$", stripped)
         if markdown:
             headings.append(markdown.group(1).strip())
-        elif file_type == "pdf" and len(stripped) <= 100 and (
-            stripped.isupper() or stripped.istitle()
+        elif (
+            file_type == "pdf"
+            and len(stripped) <= 100
+            and (stripped.isupper() or stripped.istitle())
         ):
             headings.append(stripped)
     return list(dict.fromkeys(headings))[:100]
@@ -192,9 +193,7 @@ def _extract_headings(text: str, file_type: str) -> list[str]:
 def _top_tfidf_terms(texts: list[str], limit: int = 20) -> list[str]:
     if not texts or not any(text.strip() for text in texts):
         return []
-    vectorizer = TfidfVectorizer(
-        stop_words="english", ngram_range=(1, 2), max_features=2_000
-    )
+    vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=2_000)
     try:
         matrix = vectorizer.fit_transform(texts)
     except ValueError:
