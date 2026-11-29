@@ -261,7 +261,7 @@ def test_three_turn_cli_chat_persists_structured_responses_in_sqlite(
         ]
     )
 
-    import src.cli as cli_module
+    import cli as cli_module
 
     monkeypatch.setattr(
         cli_module.LLMConfig,
