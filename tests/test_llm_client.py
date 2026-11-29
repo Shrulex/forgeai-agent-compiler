@@ -170,3 +170,21 @@ def test_token_bucket_enforces_minimum_request_interval() -> None:
 
     assert clock.waits == [7.5]
     assert clock.now == 7.5
+
+
+
+def test_from_env_loads_local_dotenv_file(monkeypatch, tmp_path) -> None:
+    from src.llm_client import LLMConfig
+
+    (tmp_path / ".env").write_text(
+        "PROVIDER=groq\nGROQ_API_KEY=local-test-token\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("PROVIDER", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+
+    config = LLMConfig.from_env()
+
+    assert config.provider == "groq"
+    assert config.providers["groq"].api_key == "local-test-token"

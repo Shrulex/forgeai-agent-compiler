@@ -12,6 +12,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any
 
 import httpx
+from dotenv import load_dotenv
 
 
 class LLMError(RuntimeError):
@@ -66,8 +67,9 @@ class LLMConfig:
 
     @classmethod
     def from_env(cls) -> LLMConfig:
-        """Load provider settings from environment variables."""
+        """Load provider settings from environment variables and a local .env file."""
 
+        load_dotenv()
         providers = {
             "ollama": ProviderSettings(
                 os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1").rstrip("/"),
