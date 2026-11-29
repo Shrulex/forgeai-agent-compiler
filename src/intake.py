@@ -116,10 +116,7 @@ def _questions_from_profile(profile: CorpusProfile) -> list[IntakeQuestion]:
         questions.append(
             IntakeQuestion(
                 id="cross_document",
-                question=(
-                    "Should answers combine evidence across documents when a question "
-                    "requires it?"
-                ),
+                question="Should answers combine evidence across documents when a question requires it?",
                 reason="Multiple documents are available for synthesis.",
             )
         )
