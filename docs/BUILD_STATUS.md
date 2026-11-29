@@ -6,7 +6,7 @@ This file is the source of truth for milestone completion. Status changes only a
 
 | Milestone | Status | Required exit evidence |
 |---|---|---|
-| M0 — Repository, CI and LLM gateway | In progress | CI green; retry, fallback, pacing and secret-hygiene tests |
+| M0 — Repository, CI and LLM gateway | Ready for review | Python 3.12 clean install, Ruff format/lint, and all 10 pytest checks pass on commit `dc283129` |
 | M1 — Ingestion, SQLite and RAG | Not started | Parser, DB, vector and retrieval tests |
 | M2 — Profiler, intake and groundability | Not started | Corpus-aware intake (maximum five questions), coverage matrix and unsupported-capability tests |
 | M3 — Evaluation generator and agent compiler | Not started | At least 20 document-grounded cases generated before agent definition; schema/tool-hygiene tests |
@@ -26,8 +26,8 @@ This file is the source of truth for milestone completion. Status changes only a
 - [x] CI workflow added for formatting, lint and pytest.
 - [x] Provider-neutral HTTP gateway added for Ollama, Groq and OpenRouter.
 - [x] Unit tests written for rate-limit retry, fallback, non-retryable auth failure, usage accounting and pacing.
-- [ ] CI workflow observed passing on GitHub.
-- [ ] Dependency installation verified on a clean Python 3.12 runner.
+- [x] CI workflow observed passing on GitHub (run 46291528767).
+- [x] Dependency installation verified on a clean Python 3.12 runner.
 - [ ] M0 changes reviewed and merged to main.
 
 ## Known M0 implementation notes
