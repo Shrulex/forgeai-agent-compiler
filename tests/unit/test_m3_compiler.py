@@ -135,11 +135,74 @@ def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
     }
     factual = [case for case in suite.cases if case.category == "single_doc_factual"]
     assert all(case.expected_sources == [ingestion.documents[0].doc_id] for case in factual)
-    assert all(len(case.source_chunk_ids) == 1 for case in factual)
+    assert all(1 <= len(case.source_chunk_ids) <= 2 for case in factual)
+    assert any(len(case.source_chunk_ids) == 2 for case in factual)
+    for case in factual:
+        for fact in case.expected_facts:
+            field, _separator, value = fact.rstrip(".").partition(" is ")
+            assert f"{field} is {value}" not in case.question
     assert {case.expected_tool for case in suite.cases if case.expected_tool} == {
         "csv_lookup",
         "calculator",
     }
+
+
+def test_eval_generator_writes_a_versioned_json_artifact(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    destination = tmp_path / "artifacts" / "eval_set.json"
+
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+        output_path=destination,
+    )
+
+    payload = json.loads(destination.read_text(encoding="utf-8"))
+    assert payload["version"] == "1.0"
+    assert payload["generated_before_agent"] is True
+    assert len(payload["cases"]) == 24
+    assert payload["category_counts"] == suite.category_counts
+
+
+def test_hr_tool_binding_excludes_weather_and_csv_lookup(tmp_path: Path) -> None:
+    (tmp_path / "employee_policy.txt").write_text(
+        "Annual leave requires manager approval. "
+        "Employees submit leave requests through the company portal. "
+        "HR records the approved start date and return date for each leave request. "
+        "Annual leave balances are updated after approved leave is taken. "
+        "The employee handbook describes the annual leave eligibility period. "
+        "Managers review leave requests before HR records the final decision. "
+        "Employees can review their recorded leave balance through the HR portal. "
+        "Unpaid leave is tracked separately from annual leave. "
+        "The policy requires employees to submit leave requests before the planned absence. "
+        "HR retains the approved leave record for audit purposes.",
+        encoding="utf-8",
+    )
+    ingestion = ingest_folder(tmp_path)
+    profile = profile_folder(tmp_path, ingestion=ingestion)
+    requirements = IntakeRequirements(
+        brief="Build an HR assistant for employee leave policy questions.",
+        agent_role="HR leave assistant",
+        supported_scope=["annual leave policy", "current date"],
+        must_answer_topics=["annual leave manager approval"],
+        requested_tools=["current_date"],
+    )
+    groundability = check_groundability(requirements, profile, ingestion)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+    spec = compile_agent_spec(requirements, profile, groundability, suite)
+
+    enabled = {tool.name for tool in spec.enabled_tools}
+    assert enabled == {"current_date"}
+    assert "open_meteo_weather" not in enabled
+    assert "csv_lookup" not in enabled
+    assert all(tool.justification for tool in spec.enabled_tools)
 
 
 def test_compiler_rejects_eval_set_with_fewer_than_24_cases(tmp_path: Path) -> None:

@@ -117,6 +117,7 @@ def generate_eval_set(
     groundability: GroundabilityReport | None = None,
     llm: Any | None = None,
     prompt_path: str | Path | None = None,
+    output_path: str | Path | None = None,
 ) -> EvalSet:
     """Generate 24 cases from source evidence; do this before compiling an agent.
 
@@ -189,11 +190,16 @@ def generate_eval_set(
         )
 
     counts = dict(sorted(Counter(case.category for case in cases).items()))
-    return EvalSet(
+    eval_set = EvalSet(
         generation_method=generation_method,
         category_counts=counts,
         cases=cases,
     )
+    if output_path is not None:
+        destination = Path(output_path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(eval_set.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return eval_set
 
 
 def _facts_by_document(
@@ -232,6 +238,8 @@ def _build_single_drafts(
     by_document: Mapping[str, list[tuple[str, str]]],
     count: int,
 ) -> list[_Draft]:
+    """Build single-document cases from narrative sentences and structured CSV rows."""
+
     drafts: list[_Draft] = []
     used: set[tuple[str, str, str]] = set()
     for doc_id in sorted(by_document):
@@ -245,34 +253,108 @@ def _build_single_drafts(
             else:
                 narrative_facts.append((fact, chunk_id))
 
-        groups = list(csv_rows.values())
-        if narrative_facts:
-            groups.append(narrative_facts)
-        for group in groups:
-            for first, second in combinations(group, 2):
+        # For structured records, the first CSV column identifies the row.
+        # Questions reveal the identifier, but not the expected attribute values.
+        row_items = list(csv_rows.items())
+        for _row_key, group in row_items:
+            if len(group) < 3:
+                continue
+            identifier_field, identifier_value = _split_fact(group[0][0])
+            attributes = group[1:]
+            for first, second in combinations(attributes, 2):
                 pair = (doc_id, first[0], second[0])
                 if pair in used:
                     continue
                 used.add(pair)
-                topic = _anchor(first[0])
-                second_topic = _anchor(second[0])
+                first_field, _first_value = _split_fact(first[0])
+                second_field, _second_value = _split_fact(second[0])
                 drafts.append(
                     _Draft(
                         draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                         category="single_doc_factual",
-                        question=(f"What does the source state about {topic} and {second_topic}?"),
+                        question=(
+                            f"For {identifier_field} {identifier_value}, "
+                            f"what {first_field} and {second_field} values are recorded?"
+                        ),
                         facts=(first[0], second[0]),
                         source_ids=(doc_id,),
                         chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
-                        topic=f"{topic}; {second_topic}",
+                        topic=f"{first_field}; {second_field}",
                     )
                 )
                 if len(drafts) == count:
                     return drafts
+
+        # If within-row facts do not provide enough cases, compare two identified
+        # rows. Both fact values remain hidden from the generated question.
+        for (_left_key, left), (_right_key, right) in combinations(row_items, 2):
+            if len(left) < 2 or len(right) < 2:
+                continue
+            left_id_field, left_id_value = _split_fact(left[0][0])
+            right_id_field, right_id_value = _split_fact(right[0][0])
+            for first in left[1:]:
+                for second in right[1:]:
+                    pair = (doc_id, first[0], second[0])
+                    if pair in used:
+                        continue
+                    used.add(pair)
+                    first_field, _first_value = _split_fact(first[0])
+                    second_field, _second_value = _split_fact(second[0])
+                    drafts.append(
+                        _Draft(
+                            draft_id=f"SINGLE-{len(drafts) + 1:03d}",
+                            category="single_doc_factual",
+                            question=(
+                                f"What {first_field} is recorded for {left_id_field} "
+                                f"{left_id_value}, and what {second_field} is recorded for "
+                                f"{right_id_field} {right_id_value}?"
+                            ),
+                            facts=(first[0], second[0]),
+                            source_ids=(doc_id,),
+                            chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
+                            topic=f"{first_field}; {second_field}",
+                        )
+                    )
+                    if len(drafts) == count:
+                        return drafts
+
+        # Narrative documents do not have row keys; pair distinct source sentences.
+        for first, second in combinations(narrative_facts, 2):
+            pair = (doc_id, first[0], second[0])
+            if pair in used:
+                continue
+            used.add(pair)
+            first_topic = _anchor(first[0])
+            second_topic = _anchor(second[0])
+            drafts.append(
+                _Draft(
+                    draft_id=f"SINGLE-{len(drafts) + 1:03d}",
+                    category="single_doc_factual",
+                    question=(
+                        f"What does the document state about {first_topic} and {second_topic}?"
+                    ),
+                    facts=(first[0], second[0]),
+                    source_ids=(doc_id,),
+                    chunk_ids=tuple(dict.fromkeys((first[1], second[1]))),
+                    topic=f"{first_topic}; {second_topic}",
+                )
+            )
+            if len(drafts) == count:
+                return drafts
+
     raise EvaluationGenerationError(
         f"Only {len(drafts)} distinct single-document fact pairs are available; "
         f"{count} are required."
     )
+
+
+def _split_fact(fact: str) -> tuple[str, str]:
+    """Split the profiler's normalized CSV assertion into field and value."""
+
+    field, separator, value = fact.rstrip(".").partition(" is ")
+    if not separator:
+        return "value", fact
+    return field.strip(), value.strip()
 
 
 def _build_multi_drafts(
