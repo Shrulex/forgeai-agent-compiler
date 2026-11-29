@@ -176,9 +176,7 @@ def apply_targeted_patch(spec: AgentSpec, patch: PatchPlan) -> AgentSpec:
     """Apply one block/field patch, rebuild XML, and increment the agent version."""
 
     if patch.target == "retriever.top_k":
-        new_retriever = spec.retriever.model_copy(
-            update={"top_k": int(patch.after_value)}
-        )
+        new_retriever = spec.retriever.model_copy(update={"top_k": int(patch.after_value)})
         return spec.model_copy(
             update={
                 "version": spec.version + 1,
@@ -187,9 +185,7 @@ def apply_targeted_patch(spec: AgentSpec, patch: PatchPlan) -> AgentSpec:
         )
 
     block_name = patch.target.rsplit(".", 1)[1]
-    new_blocks = spec.system_prompt_blocks.model_copy(
-        update={block_name: patch.after_value}
-    )
+    new_blocks = spec.system_prompt_blocks.model_copy(update={block_name: patch.after_value})
     updates: dict[str, Any] = {
         "version": spec.version + 1,
         "system_prompt_blocks": new_blocks,
@@ -282,13 +278,9 @@ def optimize_agent(
 
         accepted = candidate_report.pass_rate >= best_report.pass_rate
         candidate_point = _pareto_point(iteration, candidate, candidate_report)
-        pareto_best = accepted and not any(
-            _dominates(point, candidate_point) for point in frontier
-        )
+        pareto_best = accepted and not any(_dominates(point, candidate_point) for point in frontier)
         if pareto_best:
-            frontier = [
-                point for point in frontier if not _dominates(candidate_point, point)
-            ]
+            frontier = [point for point in frontier if not _dominates(candidate_point, point)]
             frontier.append(candidate_point)
 
         record = _record_from_report(
@@ -393,8 +385,7 @@ def _critic_rule(
         "target_block": block_name,
         "current_block": current_block,
         "failed_cases": [
-            {"case_id": item.get("case_id"), "reason": item.get("reason")}
-            for item in failures[:8]
+            {"case_id": item.get("case_id"), "reason": item.get("reason")} for item in failures[:8]
         ],
         "instruction": (
             "Propose exactly one short, actionable rule to append to the specified block. "
@@ -518,9 +509,7 @@ def _persist_results(
                     **result.details,
                     "deterministic_passed": result.deterministic_passed,
                     "citation_score": result.citation_score,
-                    "fact_results": [
-                        item.model_dump(mode="json") for item in result.fact_results
-                    ],
+                    "fact_results": [item.model_dump(mode="json") for item in result.fact_results],
                     "tokens_used": result.tokens_used,
                 },
             }

@@ -174,10 +174,7 @@ class HybridJudge:
             chunk
             for chunk in context_chunks
             if _value(chunk, "doc_id") in expected_docs
-            and (
-                not retrieved_ids
-                or _value(chunk, "chunk_id") in retrieved_ids
-            )
+            and (not retrieved_ids or _value(chunk, "chunk_id") in retrieved_ids)
         ]
         if not eligible_chunks:
             return self._failure(
@@ -237,7 +234,7 @@ class HybridJudge:
                 citation_score=citation_score,
                 fact_results=fact_results,
                 latency_ms=_elapsed_ms(started),
-                tokens_used=tokens_used,
+                tokens_used=tokens_used + parsed.total_tokens,
                 details={
                     **base_details,
                     "reason": "One or more atomic expected facts were not entailed.",
@@ -253,7 +250,7 @@ class HybridJudge:
             citation_score=citation_score,
             fact_results=fact_results,
             latency_ms=_elapsed_ms(started),
-            tokens_used=tokens_used,
+            tokens_used=tokens_used + parsed.total_tokens,
             details={**base_details, "reason": "All deterministic and atomic fact checks passed."},
         )
 
@@ -305,9 +302,7 @@ class HybridJudge:
         for citation in response.citations:
             if citation.doc_id not in expected_docs:
                 return 0.0, f"Citation references unexpected document {citation.doc_id!r}."
-            candidates = [
-                chunk for chunk in chunks if _value(chunk, "doc_id") == citation.doc_id
-            ]
+            candidates = [chunk for chunk in chunks if _value(chunk, "doc_id") == citation.doc_id]
             if not candidates:
                 return 0.0, f"Citation document {citation.doc_id!r} was not retrieved."
             score = max(

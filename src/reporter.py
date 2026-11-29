@@ -13,12 +13,8 @@ def build_iteration_log(result: OptimizerResult) -> dict[str, Any]:
     """Serialize Iteration 0 through the last attempted optimization round."""
 
     return {
-        "iterations": [
-            iteration.model_dump(mode="json") for iteration in result.iterations
-        ],
-        "pareto_frontier": [
-            point.model_dump(mode="json") for point in result.pareto_frontier
-        ],
+        "iterations": [iteration.model_dump(mode="json") for iteration in result.iterations],
+        "pareto_frontier": [point.model_dump(mode="json") for point in result.pareto_frontier],
         "best_agent_version": result.best_agent.version,
         "best_pass_rate": result.best_report.pass_rate,
         "total_tokens": result.total_tokens,
@@ -53,10 +49,7 @@ def build_final_report(result: OptimizerResult) -> str:
             f"{item.pareto_best} | {item.total_tokens} |"
         )
 
-    enabled = [
-        f"- {tool.name} — {tool.justification}"
-        for tool in result.best_agent.enabled_tools
-    ]
+    enabled = [f"- {tool.name} — {tool.justification}" for tool in result.best_agent.enabled_tools]
     lines.extend(
         [
             "",
