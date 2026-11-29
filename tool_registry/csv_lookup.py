@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import pandas as pd
-
 
 SUPPORTED_OPERATORS = {"eq", "ne", "gt", "gte", "lt", "lte", "contains", "in"}
 

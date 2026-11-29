@@ -12,7 +12,6 @@ import pandas as pd
 import pdfplumber
 from pypdf import PdfReader
 
-
 SUPPORTED_EXTENSIONS = {".pdf", ".csv", ".txt", ".md", ".markdown"}
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
 
@@ -254,7 +253,8 @@ def _ingest_one(
     status = "extracted" if chunks else "empty"
     if suffix == ".pdf" and not chunks:
         warnings.append(
-            "PDF has no extractable text or tables; it may be scanned/image-only. OCR was not attempted."
+            "PDF has no extractable text or tables; it may be scanned/image-only. "
+            "OCR was not attempted."
         )
     record = DocumentRecord(
         doc_id=doc_id,

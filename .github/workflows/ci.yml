@@ -32,9 +32,6 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Check formatting
         run: ruff format --check .
-      - name: Preview Ruff import fixes
-        run: ruff check --diff . || true
-
       - name: Lint
         run: ruff check .
       - name: Run tests

@@ -13,7 +13,6 @@ from rank_bm25 import BM25Okapi
 
 from src.ingest import DocumentChunk
 
-
 DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 DEFAULT_VECTOR_SIZE = 384
 

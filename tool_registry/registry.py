@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from typing import Any, Callable, Mapping
+from typing import Any
 
 from tool_registry.calculator import safe_calculate
 from tool_registry.csv_lookup import csv_lookup
@@ -24,7 +25,9 @@ class ToolSpec:
 TOOL_REGISTRY: dict[str, ToolSpec] = {
     "csv_lookup": ToolSpec(
         name="csv_lookup",
-        description="Search rows and apply filters to a CSV file supplied with the agent's documents.",
+        description=(
+            "Search rows and apply filters to a CSV file supplied with the agent's documents."
+        ),
         parameters={
             "type": "object",
             "properties": {
