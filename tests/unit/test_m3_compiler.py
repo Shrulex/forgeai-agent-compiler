@@ -135,7 +135,12 @@ def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
     }
     factual = [case for case in suite.cases if case.category == "single_doc_factual"]
     assert all(case.expected_sources == [ingestion.documents[0].doc_id] for case in factual)
-    assert all(len(case.source_chunk_ids) == 1 for case in factual)
+    assert all(1 <= len(case.source_chunk_ids) <= 2 for case in factual)
+    assert any(len(case.source_chunk_ids) == 2 for case in factual)
+    for case in factual:
+        for fact in case.expected_facts:
+            value = fact.rstrip(".").partition(" is ")[2]
+            assert value not in case.question
     assert {case.expected_tool for case in suite.cases if case.expected_tool} == {
         "csv_lookup",
         "calculator",
