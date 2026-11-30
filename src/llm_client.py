@@ -303,9 +303,7 @@ class LLMClient:
             if response.status_code in self._RETRYABLE_STATUS_CODES:
                 detail = _provider_error_detail(response)
                 if response.status_code == 429 and _is_daily_quota_exhausted(response):
-                    raise _RetryableProviderError(
-                        f"HTTP 429 daily quota exhausted: {detail}"
-                    )
+                    raise _RetryableProviderError(f"HTTP 429 daily quota exhausted: {detail}")
                 if attempt < self.config.max_retries:
                     self._sleep(_retry_delay(response, attempt))
                     continue
@@ -368,9 +366,7 @@ def _provider_error_detail(response: httpx.Response) -> str:
         "x-ratelimit-reset-tokens",
     )
     summary = ", ".join(
-        f"{name}={response.headers[name]}"
-        for name in headers
-        if name in response.headers
+        f"{name}={response.headers[name]}" for name in headers if name in response.headers
     )
     return f"{detail[:500]}" + (f" ({summary})" if summary else "")
 
