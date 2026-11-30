@@ -105,9 +105,10 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
             try:
                 page.get_by_text("3 · Groundability guard", exact=True).wait_for(timeout=15_000)
             except Exception as exc:
+                visible_text = page.locator("body").inner_text()
                 raise AssertionError(
                     "Requirements confirmation did not reach the groundability stage. "
-                    f"Visible page text: {page.locator('body').inner_text()[:4000]} "
+                    f"Visible page suffix: {visible_text[-6000:]} "
                     f"Browser errors: {console_errors}"
                 ) from exc
             page.get_by_role("button", name="Run evidence coverage guard").click()
