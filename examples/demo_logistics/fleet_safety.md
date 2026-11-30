@@ -1,0 +1,3 @@
+# Fleet Safety Guide
+
+Drivers must complete a vehicle inspection before every shift. Brake defects must be reported before a vehicle is used. Tyres must meet the inspection standard stated in the maintenance log. A vehicle with an unresolved critical defect must remain out of service. Drivers must follow posted speed limits and applicable route restrictions. Rest breaks must be recorded in the driver log. Loads must be secured before the vehicle leaves the hub. Hazardous materials require the approved handling procedure. Incidents must be reported to the fleet supervisor as soon as practical. The fleet supervisor records corrective actions and tracks closure. Vehicle maintenance history is retained with the vehicle identifier.

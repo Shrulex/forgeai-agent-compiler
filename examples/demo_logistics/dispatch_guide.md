@@ -1,0 +1,3 @@
+# Dispatch Operations Guide
+
+Dispatch orders are assigned to a regional hub before a vehicle is selected. The dispatch coordinator confirms the delivery address before releasing an order. Urgent orders are prioritized ahead of standard deliveries. A dispatch record includes an order identifier, destination, assigned vehicle and planned departure time. Drivers must acknowledge the assigned route before departure. Delivery completion is recorded after the receiver confirms the shipment. Delayed deliveries must be reported to the regional coordinator. A route change requires coordinator approval. The dispatch team reviews unresolved deliveries at the end of each operating day. Customer delivery notes are attached to the order record.
