@@ -510,9 +510,7 @@ def _build_tool_drafts(
                     chunk_ids=(chunk.chunk_id,),
                     topic=f"{first[0]} and {second[0]}",
                     expected_tool="calculator",
-                    expected_tool_arguments={
-                        "expression": f"{first_text} + {second_text}"
-                    },
+                    expected_tool_arguments={"expression": f"{first_text} + {second_text}"},
                 )
             )
             if len(calculator_drafts) == 4:
