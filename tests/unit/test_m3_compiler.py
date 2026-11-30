@@ -7,10 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from src.eval_gen import EvaluationGenerationError, generate_eval_set
+from src.eval_gen import (
+    EvaluationGenerationError,
+    _build_refusal_drafts,
+    _facts_by_document,
+    generate_eval_set,
+)
 from src.generator import compile_agent_spec
 from src.groundability import check_groundability
-from src.ingest import ingest_folder
+from src.ingest import DocumentChunk, ingest_folder
 from src.intake import IntakeRequirements
 from src.profiler import profile_folder
 
@@ -54,6 +59,75 @@ def _corpus(tmp_path: Path):
     )
     groundability = check_groundability(requirements, profile, ingestion)
     return ingestion, profile, requirements, groundability
+
+
+def test_eval_generator_strips_document_headings_and_synthetic_boilerplate() -> None:
+    chunks = [
+        DocumentChunk(
+            chunk_id="policy-pdf-page-1",
+            doc_id="policy-pdf",
+            source_path="parking_permits.pdf",
+            text=(
+                "Harborlight City Parking Permit Schedule "
+                "This document describes a fictional municipal parking program created only "
+                "for ForgeAI testing. A daily permit for North Quay costs 12 harbor credits. "
+                "Resident permits are issued for three marked districts."
+            ),
+            chunk_index=0,
+            metadata={
+                "file_type": "pdf",
+                "page_heading": "Harborlight City Parking Permit Schedule",
+            },
+        ),
+        DocumentChunk(
+            chunk_id="curbside-md-chunk-0",
+            doc_id="curbside-md",
+            source_path="curbside.md",
+            text=(
+                "# Harborlight City Curbside and Loading Operations "
+                "This document is a fictional operational companion. "
+                "Commercial loading is permitted in marked bays between 06:00 and 11:00. "
+                "Vehicles may remain in a loading bay for a maximum of 20 minutes."
+            ),
+            chunk_index=0,
+            metadata={
+                "file_type": "markdown",
+                "section": "Harborlight City Curbside and Loading Operations",
+            },
+        ),
+    ]
+
+    facts = _facts_by_document(chunks)
+
+    assert facts["policy-pdf"][0][0] == "A daily permit for North Quay costs 12 harbor credits."
+    assert facts["curbside-md"][0][0] == (
+        "Commercial loading is permitted in marked bays between 06:00 and 11:00."
+    )
+    assert all(
+        "fictional" not in fact.casefold() and "synthetic" not in fact.casefold()
+        for document_facts in facts.values()
+        for fact, _chunk_id in document_facts
+    )
+
+
+def test_refusal_drafts_use_domain_terms_not_internal_requirement_labels(tmp_path: Path) -> None:
+    _ingestion, profile, requirements, _groundability = _corpus(tmp_path)
+    requirements = requirements.model_copy(
+        update={
+            "must_refuse_topics": [
+                "document_question_answering",
+                "multi_document_synthesis",
+            ],
+            "must_answer_topics": ["inventory records"],
+        }
+    )
+
+    drafts = _build_refusal_drafts(requirements, profile, None, 6)
+
+    questions = [draft.question.casefold() for draft in drafts]
+    assert all("document question answering" not in question for question in questions)
+    assert all("multi document synthesis" not in question for question in questions)
+    assert any("inventory" in question or "stock" in question for question in questions)
 
 
 def test_eval_generator_emits_24_stratified_cases_before_agent(tmp_path: Path) -> None:
@@ -108,6 +182,8 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert all(len(tool.justification) >= 12 for tool in spec.enabled_tools)
     assert "<identity>" in spec.system_prompt
     assert "<refusal_protocol>" in spec.system_prompt
+    assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
+    assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
 
 
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
