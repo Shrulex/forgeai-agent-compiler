@@ -1,6 +1,8 @@
 name: ForgeAI Provider-Backed Demo Evaluations
 
 on:
+  schedule:
+    - cron: "15 0 * * *"
   workflow_dispatch:
     inputs:
       demo:
@@ -77,11 +79,49 @@ jobs:
           esac
       - name: Prepare immutable compile-only suites
         run: python -m scripts.prepare_demos --output artifacts/demo_preparation
+      - name: Select next incomplete required demo for scheduled quota-safe run
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ]; then
+            echo "demo=" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+
+          required = ["policy", "inventory", "unseen_municipal"]
+          completed = set()
+          for manifest in Path("artifacts/demo_runs").glob("**/run_manifest.json"):
+              try:
+                  payload = json.loads(manifest.read_text(encoding="utf-8"))
+              except (OSError, json.JSONDecodeError):
+                  continue
+              if payload.get("runtime_status") == "completed":
+                  demo_id = payload.get("demo_id")
+                  if demo_id:
+                      completed.add(demo_id)
+          missing = [demo for demo in required if demo not in completed]
+          if missing:
+              print(f"demo={missing[0]}")
+              print("skip=false")
+          else:
+              print("demo=")
+              print("skip=true")
+          PY
+          if [ -s "$GITHUB_OUTPUT" ]; then
+            cat "$GITHUB_OUTPUT"
+          fi
       - name: Run selected provider-backed evaluations
+        if: steps.select.outputs.skip != 'true'
         id: run
         shell: bash
         env:
-          SELECTED_DEMO: ${{ inputs.demo || 'policy' }}
+          SELECTED_DEMO: ${{ steps.select.outputs.demo || inputs.demo || 'policy' }}
           MAX_ITERATIONS: ${{ inputs.max_iterations || '1' }}
         run: |
           set +e
