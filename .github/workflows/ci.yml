@@ -66,13 +66,8 @@ jobs:
             --publish 127.0.0.1:10000:10000 forgeai-agent-compiler:ci
           cleanup() { docker rm --force forgeai-container-smoke >/dev/null 2>&1 || true; }
           trap cleanup EXIT
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:10000/_stcore/health >/dev/null; then
-              break
-            fi
-            sleep 2
-          done
-          curl --fail --silent http://127.0.0.1:10000/_stcore/health >/dev/null
+          export FORGEAI_HOSTED_URL=http://127.0.0.1:10000
+          pytest -q tests/e2e/test_streamlit_workbench.py
           docker exec forgeai-container-smoke sh -c \\
             'test -w /app/data && touch /app/data/.container-write-test && rm /app/data/.container-write-test'
   publish-demo-artifacts:
