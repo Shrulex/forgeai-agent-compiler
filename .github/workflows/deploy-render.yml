@@ -36,7 +36,6 @@ jobs:
           import json
           import os
           import time
-          import urllib.error
           import urllib.request
 
           api_key = os.environ["RENDER_API_KEY"]
@@ -73,7 +72,7 @@ jobs:
               "pre_deploy_failed",
               "deactivated",
           }
-          for attempt in range(80):
+          for _attempt in range(80):
               state = request_json(
                   f"{base_url}/services/{service_id}/deploys/{deploy_id}"
               )
