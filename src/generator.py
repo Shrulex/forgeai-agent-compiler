@@ -220,6 +220,24 @@ def _default_prompt_blocks(
         "\n".join(f"- {item.name}: {item.justification}" for item in tools)
         or "- No tools are enabled"
     )
+    tool_use_rules: list[str] = []
+    enabled_tool_names = {item.name for item in tools}
+    if "csv_lookup" in enabled_tool_names:
+        tool_use_rules.append(
+            "Whenever a request asks for a CSV/table record or field values, you MUST call "
+            "csv_lookup with the matching row filters and requested columns before answering. "
+            "Do not substitute retrieved CSV chunks for a required CSV lookup."
+        )
+    if "calculator" in enabled_tool_names:
+        tool_use_rules.append(
+            "Whenever a request asks for arithmetic or a derived numeric result, you MUST call "
+            "calculator. Do not calculate totals, differences, percentages, or other arithmetic mentally."
+        )
+    mandatory_tool_rules = (
+        "\nMandatory tool-use requirements:\n- " + "\n- ".join(tool_use_rules)
+        if tool_use_rules
+        else ""
+    )
     return PromptBlocks(
         identity=(
             f"You are {requirements.agent_role}. "
@@ -236,7 +254,7 @@ def _default_prompt_blocks(
         ),
         tool_rules=(
             f"Only the following tools may be called, and only for their justified purposes:\n"
-            f"{allowed_tools}"
+            f"{allowed_tools}{mandatory_tool_rules}"
         ),
         refusal_protocol=(
             "When the supplied sources and enabled tools cannot support a request, return "
