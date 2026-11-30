@@ -44,8 +44,6 @@ def test_streamlit_workbench_renders_without_provider_credentials() -> None:
     assert app.title[0].value == "ForgeAI Agent Compiler"
     assert any("Upload one or more supported documents" in item.value for item in app.info)
 
-
-
 def test_cleanup_removes_only_direct_workbench_temp_directories(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
