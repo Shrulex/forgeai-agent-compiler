@@ -262,7 +262,6 @@ def test_compiler_writes_a_json_agent_artifact(tmp_path: Path) -> None:
     assert payload["system_prompt"] == spec.system_prompt
 
 
-
 def test_eval_generator_respects_disabled_cross_document_scope(tmp_path: Path) -> None:
     ingestion, profile, requirements, groundability = _corpus(tmp_path)
     requirements = requirements.model_copy(
