@@ -41,7 +41,7 @@ The hosted application is a Streamlit workbench. Three synthetic corpora are bun
 | Three demonstration corpora M7 | Reproducible 24-case suites prepared |
 | Provider-backed M7 scoring | Initial baseline scorecards archived; optimized acceptance still pending because the Groq Free daily quota was reached |
 | Render deployment M8 | Public service created; Render reports it live |
-| Hosted browser acceptance | Required CI step against the deployed URL |
+| Hosted browser acceptance | Pending final hosted pass; CI is now retrying slow Render page startup with diagnostics |
 
 **Evidence:** [CI runs](https://github.com/Shrulex/forgeai-agent-compiler/actions) · [Provider-backed evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml) · [Render dashboard](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g).
 
