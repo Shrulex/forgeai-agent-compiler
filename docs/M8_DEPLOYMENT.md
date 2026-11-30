@@ -46,7 +46,7 @@ With the Groq key configured, enable provider use to ask runtime questions and r
 
 The GitHub Actions CI workflow runs tests/e2e/test_streamlit_workbench.py against the Render URL. The test waits for the hosted Streamlit health endpoint, opens the public workbench in Chromium, checks the app heading and four tabs, uploads a CSV and text file, exercises profiling, requirements, groundability, 24-case generation, compilation, and checks a narrow mobile viewport.
 
-The hosted check is a release gate: a deployment that cannot pass this browser journey must not be described as fully accepted. The current main CI run [#46364525199](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46364525199) passed hosted health and browser acceptance, deterministic preparation, production Docker build, and the non-root container smoke test.
+The hosted check is a release gate: a deployment that cannot pass this browser journey must not be described as fully accepted. The current main CI run [#46365834594](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46365834594) passed formatting, lint, unit/integration tests, hosted health and browser acceptance, deterministic preparation, production Docker build, and the non-root container smoke test.
 
 ## Deployment operations
 

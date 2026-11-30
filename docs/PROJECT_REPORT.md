@@ -133,6 +133,10 @@ I use several kinds of tests rather than relying on a single end-to-end happy pa
 
 I distinguish deterministic preparation evidence from model-backed quality evidence. Preparing a 24-case suite and AgentSpec proves that the inputs are ready; it does not prove that the model answered those cases correctly. Only completed provider-backed runs with retained scorecards count as evaluation results.
 
+### 7.1 Current provider-backed evaluation evidence
+
+I retain baseline scorecards for all three required demonstration domains, but I do not present them as completed optimized evaluations. The recorded baselines are HR Policy 9/24 (37.5%, 72,638 tokens), Procurement 5/24 (20.8%, 60,978 tokens), and Unseen Municipal 6/24 (25.0%, 77,429 tokens). The original runs stopped before an optimizer round because the initial token budget was too small; subsequent attempts exposed the Groq Free daily quota limit. I corrected the runner's usage-property handling, increased the evaluation budget, improved the generated factual questions and tool rules, and changed the workflow to process one unfinished domain per quota window. The workflow is scheduled for 00:15 UTC and defaults to one optimizer round. Until each domain has a completed `run_manifest.json`, a baseline scorecard, optimizer history, and final report, I describe M7 as implemented but not fully accepted.
+
 ## 8. Deployment
 
 I deployed the Streamlit application to Render using a Docker image built from the repository. The Dockerfile uses Python 3.12, installs runtime dependencies, runs the service as a non-root user, and binds Streamlit to the Render-provided port on 0.0.0.0. The Render service has a health-check path at /_stcore/health.
