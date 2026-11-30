@@ -141,6 +141,7 @@ with factory_tab:
                 "history",
                 "optimization",
                 "artifact_paths",
+                "generic_chat_history",
             ):
                 st.session_state.pop(key, None)
             st.rerun()
@@ -210,6 +211,7 @@ with factory_tab:
                             line.strip() for line in refusal_topics.splitlines() if line.strip()
                         )
                     ),
+                    "requested_tools": selected_tools,
                 }
             )
             st.session_state.plan = plan
