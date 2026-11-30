@@ -349,7 +349,8 @@ with factory_tab:
                                 retriever.close()
                         if not use_llm:
                             st.info(
-                                "Enable the configured LLM provider to use the runtime and evaluation."
+                                "Enable the configured LLM provider to use the runtime "
+                                "and evaluation."
                             )
                         for turn in st.session_state.get("history", []):
                             with st.expander(turn["question"], expanded=True):
@@ -358,7 +359,8 @@ with factory_tab:
                         st.subheader("7 · Hybrid evaluation and bounded optimization")
                         st.caption(
                             "Runs the same locked 24-case suite against the baseline and up to "
-                            "three candidate versions. Configure provider credentials before running."
+                            "three candidate versions. Configure provider credentials "
+                            "before running."
                         )
                         if st.button(
                             "Evaluate and optimize (maximum 3 rounds)",
