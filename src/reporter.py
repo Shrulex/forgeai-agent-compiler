@@ -106,8 +106,10 @@ def build_final_report(result: OptimizerResult) -> str:
             "## Interpretation",
             "",
             (
-                "The best agent is selected using the aggregate pass rate with a no-regression gate. "
-                + "The Pareto frontier also tracks deterministic pass rate, token usage, and latency. "
+                "The best agent is selected using the aggregate pass rate "
+                + "with a no-regression gate. "
+                + "The Pareto frontier also tracks deterministic pass rate, "
+                + "token usage, and latency. "
                 + "Unresolved cases are reported explicitly; "
                 + "they are not silently removed from the suite."
             ),
