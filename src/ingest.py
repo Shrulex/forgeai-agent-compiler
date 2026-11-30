@@ -279,9 +279,9 @@ def _ingest_one(
 def _first_pdf_heading(page_text: str) -> str | None:
     """Return a short, heading-like first PDF line for evaluation metadata."""
 
-    lines = [re.sub(r"\\s+", " ", line).strip() for line in page_text.splitlines()]
+    lines = [re.sub(r"\s+", " ", line).strip() for line in page_text.splitlines()]
     first = next((line for line in lines if line), "")
-    if not first or len(first.split()) > 10 or re.search(r"[.!?]\\s*$", first):
+    if not first or len(first.split()) > 10 or re.search(r"[.!?]\s*$", first):
         return None
     if not any(character.isalpha() for character in first):
         return None
