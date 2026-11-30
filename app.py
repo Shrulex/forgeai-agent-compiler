@@ -23,7 +23,8 @@ from src.workbench import allocate_upload_path, evaluate_agent_spec
 st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
 st.title("ForgeAI Agent Compiler")
 st.caption(
-    "Build, ground, compile, evaluate and query a document-specific agent through the compiler pipeline."
+    "Build, ground, compile, evaluate and query a document-specific agent "
+    "through the compiler pipeline."
 )
 
 
