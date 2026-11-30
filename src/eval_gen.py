@@ -223,10 +223,11 @@ def _facts_by_document(
         is_csv = chunk.metadata.get("file_type") == "csv" or chunk.source_path.lower().endswith(
             ".csv"
         )
+        fact_text = _strip_leading_heading(chunk.text, chunk.metadata)
         facts = (
             [f"{field} is {value}." for field, value in _parse_csv_row(chunk.text)]
             if is_csv
-            else _extract_facts(chunk.text)
+            else _extract_facts(fact_text)
         )
         for fact in facts:
             key = (chunk.doc_id, fact.casefold())
@@ -236,11 +237,32 @@ def _facts_by_document(
     return {doc_id: values for doc_id, values in grouped.items() if len(values) >= 2}
 
 
+def _strip_leading_heading(text: str, metadata: Mapping[str, Any]) -> str:
+    """Remove a known document/page heading before deriving factual test assertions."""
+
+    cleaned = text.lstrip()
+    for key in ("section", "page_heading"):
+        heading = str(metadata.get(key) or "").strip()
+        if not heading:
+            continue
+        heading = re.sub(r"^#{1,6}\s*", "", heading).strip()
+        candidate = re.sub(r"^#{1,6}\s*", "", cleaned).lstrip()
+        if candidate.casefold().startswith(heading.casefold()):
+            cleaned = candidate[len(heading) :].lstrip(" \t\r\n:—-")
+            break
+    return cleaned
+
+
 def _extract_facts(text: str) -> list[str]:
     pieces = re.split(r"(?<=[.!?])\s+|\n+", text)
     facts: list[str] = []
     for piece in pieces:
         fact = re.sub(r"^\s*[-*•#>\d.)]+\s*", "", piece).strip()
+        normalized = fact.casefold()
+        if "fictional" in normalized or "synthetic" in normalized:
+            continue
+        if re.match(r"^(?:this|the) document (?:is|describes|provides|contains)\b", normalized):
+            continue
         if len(re.findall(r"[\w'-]+", fact)) >= 5 and fact not in facts:
             facts.append(fact[:320])
     return facts
@@ -343,7 +365,8 @@ def _build_single_drafts(
                     draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                     category="single_doc_factual",
                     question=(
-                        f"What does the document state about {first_topic} and {second_topic}?"
+                        f"What rule does the source give about {first_topic}, and what related "
+                        f"requirement applies to {second_topic}?"
                     ),
                     facts=(first[0], second[0]),
                     source_ids=(doc_id,),
@@ -388,7 +411,7 @@ def _build_multi_drafts(
                     draft_id=f"MULTI-{len(drafts) + 1:03d}",
                     category="multi_doc_synthesis",
                     question=(
-                        f"Compare what the two sources state about {left_topic} and {right_topic}."
+                        f"Compare the two sources' information about {left_topic} and {right_topic}."
                     ),
                     facts=(left_fact, right_fact),
                     source_ids=(first_doc, second_doc),
@@ -404,6 +427,19 @@ def _build_multi_drafts(
     )
 
 
+def _is_generic_refusal_topic(topic: str) -> bool:
+    normalized = re.sub(r"[_\W]+", " ", topic.casefold()).strip()
+    generic = {
+        "document question answering",
+        "multi document synthesis",
+        "tabular lookup",
+        "numeric analysis",
+        "csv lookup",
+        "any request without evidence",
+    }
+    return normalized in generic or normalized.startswith("any request without evidence")
+
+
 def _build_refusal_drafts(
     requirements: IntakeRequirements,
     profile: CorpusProfile,
@@ -415,9 +451,15 @@ def _build_refusal_drafts(
     topics.extend(requirements.flagged_unsupported)
     if groundability is not None:
         topics.extend(groundability.flagged_unsupported)
-    topics = list(dict.fromkeys(topic.strip() for topic in topics if topic.strip()))
-    if not topics:
-        topics = profile.top_terms[:5]
+    topics.extend(requirements.must_answer_topics)
+    topics.extend(profile.top_terms)
+    topics = list(
+        dict.fromkeys(
+            topic.strip().replace("_", " ")
+            for topic in topics
+            if topic.strip() and not _is_generic_refusal_topic(topic)
+        )
+    )
     if not topics:
         raise EvaluationGenerationError(
             "No domain vocabulary is available for constructing near-miss refusal traps."
@@ -559,7 +601,7 @@ def _justified_tools(
     return requested & supported & {"csv_lookup", "calculator"}
 
 
-def _anchor(fact: str, limit: int = 7) -> str:
+def _anchor(fact: str, limit: int = 5) -> str:
     stop_words = {
         "about",
         "after",
@@ -569,6 +611,10 @@ def _anchor(fact: str, limit: int = 7) -> str:
         "as",
         "at",
         "by",
+        "can",
+        "company",
+        "document",
+        "does",
         "for",
         "from",
         "has",
@@ -576,14 +622,21 @@ def _anchor(fact: str, limit: int = 7) -> str:
         "in",
         "is",
         "it",
+        "must",
         "of",
         "on",
         "or",
+        "policy",
+        "require",
+        "requires",
+        "should",
         "that",
         "the",
         "their",
         "this",
         "to",
+        "use",
+        "uses",
         "was",
         "were",
         "with",
