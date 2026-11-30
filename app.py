@@ -1,4 +1,5 @@
 """Streamlit M6 workbench: guided pipeline around ForgeAI's existing compiler stages."""
+
 from __future__ import annotations
 
 import tempfile
@@ -19,16 +20,31 @@ from src.workbench import safe_upload_name
 
 st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
 st.title("ForgeAI Agent Compiler")
-st.caption("Build, ground, compile and query a document-specific agent through the compiler pipeline.")
+st.caption(
+    "Build, ground, compile and query a document-specific agent through the compiler pipeline."
+)
 
 def reset_pipeline() -> None:
-    for key in ("root", "ingestion", "profile", "plan", "requirements", "groundability", "evalset", "spec", "history"):
+    for key in (
+        "root", "ingestion", "profile", "plan", "requirements", "groundability",
+        "evalset", "spec", "history",
+    ):
         st.session_state.pop(key, None)
 
-uploads = st.file_uploader("Upload your corpus (PDF, CSV, TXT, Markdown)", type=["pdf", "csv", "txt", "md", "markdown"], accept_multiple_files=True)
-brief = st.text_area("Agent brief", placeholder="Describe the agent's purpose, scope and intended users.")
-use_llm = st.checkbox("Use configured LLM provider for agent generation (requires credentials)", value=False)
-dense = st.checkbox("Enable local dense retrieval (downloads embedding model on first use)", value=False)
+uploads = st.file_uploader(
+    "Upload your corpus (PDF, CSV, TXT, Markdown)",
+    type=["pdf", "csv", "txt", "md", "markdown"],
+    accept_multiple_files=True,
+)
+brief = st.text_area(
+    "Agent brief", placeholder="Describe the agent's purpose, scope and intended users."
+)
+use_llm = st.checkbox(
+    "Use configured LLM provider for agent generation (requires credentials)", value=False
+)
+dense = st.checkbox(
+    "Enable local dense retrieval (downloads embedding model on first use)", value=False
+)
 if st.button("Start new project / reset", type="secondary"):
     reset_pipeline()
     st.rerun()
@@ -88,10 +104,14 @@ if profile:
         st.json(req.model_dump(mode="json"))
         st.subheader("3 · Groundability guard")
         if st.button("Run evidence coverage guard"):
-            st.session_state.groundability = check_groundability(req, profile, st.session_state.ingestion)
+            st.session_state.groundability = check_groundability(
+                req, profile, st.session_state.ingestion
+            )
         guard = st.session_state.get("groundability")
         if guard:
-            st.dataframe([item.model_dump() for item in guard.coverage_matrix], use_container_width=True)
+            st.dataframe(
+                [item.model_dump() for item in guard.coverage_matrix], use_container_width=True
+            )
             if guard.flagged_unsupported:
                 st.warning("Unsupported scope items are flagged and should be refused.")
             st.json(guard.model_dump(mode="json"))
@@ -99,7 +119,11 @@ if profile:
             if st.button("Generate 24-case evaluation suite"):
                 llm = LLMClient(LLMConfig.from_env()) if use_llm else None
                 try:
-                    evalset = generate_eval_set(st.session_state.ingestion.chunks, req, profile, groundability=guard, llm=llm, output_path=Path(st.session_state.root) / "eval_set.json")
+                    evalset = generate_eval_set(
+                        st.session_state.ingestion.chunks, req, profile,
+                        groundability=guard, llm=llm,
+                        output_path=Path(st.session_state.root) / "eval_set.json",
+                    )
                     st.session_state.evalset = evalset
                 finally:
                     if llm:
@@ -108,12 +132,18 @@ if profile:
             if evalset:
                 st.metric("Test cases generated", len(evalset.cases))
                 st.json(evalset.model_dump(mode="json"))
-                st.download_button("Download evaluation JSON", evalset.model_dump_json(indent=2), "eval_set.json", "application/json")
+                st.download_button(
+                    "Download evaluation JSON", evalset.model_dump_json(indent=2),
+                    "eval_set.json", "application/json",
+                )
                 st.subheader("5 · Compile agent")
                 if st.button("Compile agent specification"):
                     llm = LLMClient(LLMConfig.from_env()) if use_llm else None
                     try:
-                        spec = compile_agent_spec(req, profile, guard, evalset, llm=llm, output_path=Path(st.session_state.root) / "agent_v0.json")
+                        spec = compile_agent_spec(
+                            req, profile, guard, evalset, llm=llm,
+                            output_path=Path(st.session_state.root) / "agent_v0.json",
+                        )
                         st.session_state.spec = spec
                     finally:
                         if llm:
@@ -122,7 +152,10 @@ if profile:
                 if spec:
                     st.success("Agent specification compiled.")
                     st.json(spec.model_dump(mode="json"))
-                    st.download_button("Download agent specification", spec.to_json(), "agent_v0.json", "application/json")
+                    st.download_button(
+                        "Download agent specification", spec.to_json(),
+                        "agent_v0.json", "application/json",
+                    )
                     st.subheader("6 · Runtime")
                     question = st.text_input("Ask the compiled agent")
                     if st.button("Ask", disabled=not question.strip()):
@@ -130,9 +163,13 @@ if profile:
                         retriever.add_chunks(st.session_state.ingestion.chunks)
                         llm = LLMClient(LLMConfig.from_env())
                         try:
-                            runtime = AgentRuntime(spec, retriever, llm, documents_root=st.session_state.root)
+                            runtime = AgentRuntime(
+                                spec, retriever, llm, documents_root=st.session_state.root
+                            )
                             response = runtime.ask(question)
-                            st.session_state.history = st.session_state.get("history", []) + [{"question": question, "response": response.model_dump(mode="json")}]
+                            st.session_state.history = st.session_state.get("history", []) + [
+                                {"question": question, "response": response.model_dump(mode="json")}
+                            ]
                         finally:
                             llm.close()
                             retriever.close()

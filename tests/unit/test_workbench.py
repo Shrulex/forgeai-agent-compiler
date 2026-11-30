@@ -1,4 +1,5 @@
 """Tests for the M6 workbench helpers."""
+
 from src.workbench import safe_upload_name
 
 

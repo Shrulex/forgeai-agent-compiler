@@ -1,4 +1,5 @@
 """Small helpers shared by the M6 workbench and its tests."""
+
 from pathlib import Path
 
 
