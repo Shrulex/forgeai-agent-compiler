@@ -24,6 +24,7 @@ st.caption(
     "Build, ground, compile and query a document-specific agent through the compiler pipeline."
 )
 
+
 def reset_pipeline() -> None:
     for key in (
         "root",
@@ -37,6 +38,7 @@ def reset_pipeline() -> None:
         "history",
     ):
         st.session_state.pop(key, None)
+
 
 uploads = st.file_uploader(
     "Upload your corpus (PDF, CSV, TXT, Markdown)",
