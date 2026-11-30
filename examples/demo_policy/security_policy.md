@@ -1,0 +1,3 @@
+# Security and Access Policy
+
+Employees must use multi-factor authentication for company accounts. Passwords must contain at least twelve characters. Access to sensitive files is restricted to authorized staff. Employees must report suspected phishing to the security team. Company devices must use approved endpoint protection. Data exports require documented business justification. Shared accounts are prohibited unless an exception is approved. Access reviews occur quarterly. Employees must lock their workstation when unattended. Security incidents should be reported through the incident portal.

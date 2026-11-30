@@ -1,0 +1,9 @@
+item,category,stock,unit_price,warehouse
+Laptop,Electronics,12,65000,Chennai
+Monitor,Electronics,30,14000,Chennai
+Keyboard,Accessories,50,1200,Bengaluru
+Mouse,Accessories,80,800,Bengaluru
+Router,Networking,15,4500,Chennai
+Switch,Networking,8,12000,Bengaluru
+Tablet,Electronics,20,28000,Chennai
+Dock,Accessories,10,9000,Bengaluru
