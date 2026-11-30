@@ -430,11 +430,27 @@ def _build_multi_drafts(
 def _is_generic_refusal_topic(topic: str) -> bool:
     normalized = re.sub(r"[_\W]+", " ", topic.casefold()).strip()
     generic = {
+        "document",
+        "documents",
         "document question answering",
         "multi document synthesis",
         "tabular lookup",
         "numeric analysis",
         "csv lookup",
+        "question",
+        "answer",
+        "assistant",
+        "system",
+        "source",
+        "data",
+        "information",
+        "content",
+        "corpus",
+        "file",
+        "files",
+        "request",
+        "evidence",
+        "tool",
         "any request without evidence",
     }
     return normalized in generic or normalized.startswith("any request without evidence")
