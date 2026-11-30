@@ -6,7 +6,7 @@ The product is the **factory that builds and tests agents**, not a domain-specif
 
 ## Project status
 
-The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic CLI, hybrid evaluation/optimization, SQLite run persistence and three synthetic demo corpora. The current closeout branch adds a 28-check acceptance matrix and generated demo bundles; see **docs/BUILD_STATUS.md** for the exact CI and external-deployment verification boundary.
+The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic compile/chat CLI, hybrid evaluation/optimization, SQLite run persistence and three required synthetic demo domains plus a logistics regression corpus. The 28-check acceptance matrix and CI-generated demo artifacts are documented in **docs/BUILD_STATUS.md**.
 
 ## Architecture
 
@@ -138,7 +138,7 @@ The client supports Ollama, Groq, and OpenRouter through their OpenAI-compatible
 | M4 | Generic runtime and CLI | Any valid agent definition can be loaded and run |
 | M5 | Hybrid judge, optimizer and reporter | Failure classification, prompt diffs and regression tests |
 | M6 | Streamlit workbench | AppTest and browser E2E tests |
-| M7 | HR and procurement demos plus third-domain generalization | Three source corpora committed; CI generates auditable compile-only artifact bundles; provider-backed scores remain external |
+| M7 | HR and procurement demos plus third-domain generalization | Three required source corpora plus logistics regression fixture; CI prepares auditable compile-only artifact bundles; provider-backed scores remain external |
 | M8 | Public hosting | Streamlit Community Cloud/Render configuration and optional hosted smoke test; public URL requires external deployment |
 
 See the original OceanAI assignment for the mandatory acceptance criteria. Engineering enhancements never replace those nine requirements.
