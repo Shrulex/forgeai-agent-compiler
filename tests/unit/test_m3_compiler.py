@@ -42,7 +42,12 @@ def _corpus(tmp_path: Path):
         brief="Build an inventory and procurement assistant.",
         agent_role="Inventory assistant",
         audience="Procurement analysts",
-        supported_scope=["CSV lookup", "calculate numeric values", "inventory records"],
+        supported_scope=[
+            "CSV lookup",
+            "calculate numeric values",
+            "inventory records",
+            "multi_document_synthesis",
+        ],
         must_answer_topics=["inventory register", "reserve policy"],
         must_refuse_topics=["live external market prices"],
         requested_tools=["csv_lookup", "calculator"],
