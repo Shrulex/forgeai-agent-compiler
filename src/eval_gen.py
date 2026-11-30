@@ -147,8 +147,7 @@ def generate_eval_set(
     by_document = _facts_by_document(source_chunks)
     document_ids = sorted(by_document)
     has_multi_doc = (
-        len(document_ids) >= 2
-        and "multi_document_synthesis" in requirements.supported_scope
+        len(document_ids) >= 2 and "multi_document_synthesis" in requirements.supported_scope
     )
 
     if has_tools and has_multi_doc:
