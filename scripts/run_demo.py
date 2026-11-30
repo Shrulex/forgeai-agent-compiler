@@ -30,7 +30,9 @@ def load_demo_inputs(
     """Load and validate the immutable compiler-preparation artifacts."""
 
     if demo_id not in DEMO_CONFIGS:
-        raise ValueError(f"Unknown demo '{demo_id}'. Choose from: {', '.join(sorted(DEMO_CONFIGS))}")
+        raise ValueError(
+            f"Unknown demo '{demo_id}'. Choose from: {', '.join(sorted(DEMO_CONFIGS))}"
+        )
 
     demo_dir = Path(artifact_root).expanduser().resolve() / demo_id
     required = (
@@ -50,9 +52,7 @@ def load_demo_inputs(
     profile = CorpusProfile.model_validate_json(
         (demo_dir / "corpus_profile.json").read_text(encoding="utf-8")
     )
-    eval_set = EvalSet.model_validate_json(
-        (demo_dir / "eval_set.json").read_text(encoding="utf-8")
-    )
+    eval_set = EvalSet.model_validate_json((demo_dir / "eval_set.json").read_text(encoding="utf-8"))
     agent_spec = AgentSpec.model_validate_json(
         (demo_dir / "agent_v0.json").read_text(encoding="utf-8")
     )
