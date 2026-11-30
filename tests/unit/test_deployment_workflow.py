@@ -17,3 +17,6 @@ def test_render_deploy_requires_owner_managed_secrets_and_health_check() -> None
     assert "refs/heads/main" in workflow
     assert "api.render.com/v1/services/" in workflow
     assert "api_key =" in workflow
+    assert '"commitId": os.environ["COMMIT_SHA"]' in workflow
+    assert '"clearCache":' in workflow
+    assert '"deployMode":' not in workflow
