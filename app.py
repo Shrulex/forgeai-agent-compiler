@@ -27,6 +27,7 @@ from src.workbench import (
 )
 from tool_registry.registry import TOOL_REGISTRY
 
+
 @st.cache_resource(max_entries=2)
 def _cached_embedding_model():
     from fastembed import TextEmbedding
@@ -196,7 +197,11 @@ with factory_tab:
                         dict.fromkeys(
                             [
                                 *plan.requirements.must_answer_topics,
-                                *(line.strip() for line in extra_topics.splitlines() if line.strip()),
+                                *(
+                                    line.strip()
+                                    for line in extra_topics.splitlines()
+                                    if line.strip()
+                                ),
                             ]
                         )
                     ),
@@ -480,9 +485,7 @@ with audit_tab:
             st.json(
                 {
                     "version": spec.version,
-                    "enabled_tools": [
-                        item.model_dump(mode="json") for item in spec.enabled_tools
-                    ],
+                    "enabled_tools": [item.model_dump(mode="json") for item in spec.enabled_tools],
                     "eval_set_version": spec.eval_set_version,
                     "eval_case_count": spec.eval_case_count,
                 }
@@ -519,15 +522,14 @@ with chat_tab:
                     documents_root=st.session_state.root,
                 )
                 answer = runner.ask(runner_question)
-                st.session_state.generic_chat_history = (
-                    st.session_state.get("generic_chat_history", [])
-                    + [
-                        {
-                            "question": runner_question,
-                            "response": answer.model_dump(mode="json"),
-                        }
-                    ]
-                )
+                st.session_state.generic_chat_history = st.session_state.get(
+                    "generic_chat_history", []
+                ) + [
+                    {
+                        "question": runner_question,
+                        "response": answer.model_dump(mode="json"),
+                    }
+                ]
             except Exception as exc:
                 st.error(f"Chat request failed: {exc}")
             finally:
