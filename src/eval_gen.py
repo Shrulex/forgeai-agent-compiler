@@ -365,8 +365,8 @@ def _build_single_drafts(
                     draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                     category="single_doc_factual",
                     question=(
-                        f"What does the source say about {first_topic}, and what related "
-                        f"requirement does it state for {second_topic}?"
+                        f"What does the source say about {first_topic}, and what does it "
+                        f"require regarding {second_topic}?"
                     ),
                     facts=(first[0], second[0]),
                     source_ids=(doc_id,),
