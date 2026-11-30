@@ -60,10 +60,7 @@ def streamlit_url() -> Iterator[str]:
             process.wait(timeout=5)
 
 
-def test_workbench_initial_page_is_usable_in_a_real_browser(
-    streamlit_url: str,
-    tmp_path: Path,
-) -> None:
+def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) -> None:
     repository_root = Path(__file__).resolve().parents[2]
     inventory_csv = repository_root / "examples" / "demo_inventory" / "inventory.csv"
     with sync_playwright() as playwright:
