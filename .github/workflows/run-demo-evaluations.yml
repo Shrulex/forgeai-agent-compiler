@@ -1,6 +1,15 @@
 name: ForgeAI Provider-Backed Demo Evaluations
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/run-demo-evaluations.yml"
+      - "src/**"
+      - "scripts/**"
+      - "examples/demo_policy/**"
+      - "examples/demo_inventory/**"
+      - "demos/demo_3_unseen/**"
   workflow_dispatch:
     inputs:
       demo:
@@ -79,8 +88,8 @@ jobs:
         id: run
         shell: bash
         env:
-          SELECTED_DEMO: ${{ inputs.demo }}
-          MAX_ITERATIONS: ${{ inputs.max_iterations }}
+          SELECTED_DEMO: ${{ inputs.demo || 'all_required' }}
+          MAX_ITERATIONS: ${{ inputs.max_iterations || '3' }}
         run: |
           set +e
           if [ "$SELECTED_DEMO" = "all_required" ]; then
