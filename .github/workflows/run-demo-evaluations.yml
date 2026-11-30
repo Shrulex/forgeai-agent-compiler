@@ -1,19 +1,10 @@
 name: ForgeAI Provider-Backed Demo Evaluations
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - ".github/workflows/run-demo-evaluations.yml"
-      - "src/**"
-      - "scripts/**"
-      - "examples/demo_policy/**"
-      - "examples/demo_inventory/**"
-      - "demos/demo_3_unseen/**"
   workflow_dispatch:
     inputs:
       demo:
-        description: Select a required demo, all required demos, or the extra logistics fixture
+        description: Select one demo per run on Groq Free; all_required needs higher quota or a paid plan
         required: true
         type: choice
         options:
@@ -22,13 +13,13 @@ on:
           - inventory
           - unseen_municipal
           - logistics
-        default: all_required
+        default: policy
       max_iterations:
         description: Maximum critic-optimizer rounds (0-3)
         required: true
         type: choice
         options: ["0", "1", "2", "3"]
-        default: "3"
+        default: "1"
 
 permissions:
   contents: write
@@ -48,8 +39,10 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/free' }}
       LLM_FALLBACK_PROVIDER: ${{ vars.LLM_FALLBACK_PROVIDER }}
-      LLM_MAX_RETRIES: "2"
+      LLM_MAX_RETRIES: "3"
       LLM_TIMEOUT_SECONDS: "90"
+      GROQ_TPM: "6000"
+      GROQ_MIN_INTERVAL_SECONDS: "12"
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -88,8 +81,8 @@ jobs:
         id: run
         shell: bash
         env:
-          SELECTED_DEMO: ${{ inputs.demo || 'all_required' }}
-          MAX_ITERATIONS: ${{ inputs.max_iterations || '3' }}
+          SELECTED_DEMO: ${{ inputs.demo || 'policy' }}
+          MAX_ITERATIONS: ${{ inputs.max_iterations || '1' }}
         run: |
           set +e
           if [ "$SELECTED_DEMO" = "all_required" ]; then
