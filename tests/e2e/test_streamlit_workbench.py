@@ -99,7 +99,11 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             file_input = page.locator('[data-testid="stFileUploaderDropzone"] input[type="file"]')
             file_input.set_input_files(
                 [
-                    str(inventory_csv),
+                    {
+                        "name": inventory_csv.name,
+                        "mimeType": "text/csv",
+                        "buffer": inventory_csv.read_bytes(),
+                    },
                     {
                         "name": "stock_notes.txt",
                         "mimeType": "text/plain",
