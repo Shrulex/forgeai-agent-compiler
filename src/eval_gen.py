@@ -79,8 +79,8 @@ class EvalSet(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    version: str = "1.0"
-    prompt_version: str = "1"
+    version: str = "1.1"
+    prompt_version: str = "2"
     generated_before_agent: bool = True
     generation_method: Literal["llm_questions", "deterministic_fallback"]
     category_counts: dict[str, int]
