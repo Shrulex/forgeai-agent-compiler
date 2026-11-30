@@ -19,15 +19,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEMO_CONFIGS: dict[str, tuple[str, str]] = {
     "policy": (
         "examples/demo_policy",
-        "Build a policy assistant that answers employee questions from the supplied policies and cites sources.",
+        "Answer employee questions from the supplied policies and cite evidence.",
     ),
     "inventory": (
         "examples/demo_inventory",
-        "Build an inventory assistant that answers stock and price questions using the provided table and calculations only when supported.",
+        "Answer supported stock and price questions from the inventory table.",
     ),
     "logistics": (
         "examples/demo_logistics",
-        "Build a logistics assistant that answers dispatch and fleet-safety questions from the supplied operating guides and cites sources.",
+        "Answer dispatch and fleet-safety questions with source citations.",
     ),
 }
 
