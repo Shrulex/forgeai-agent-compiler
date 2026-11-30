@@ -68,6 +68,16 @@ def load_demo_inputs(
     return manifest, profile, eval_set, agent_spec, corpus_dir
 
 
+def persist_agent_version(output_dir: str | Path, agent: AgentSpec) -> Path:
+    """Save each evaluated agent, including candidates later rejected by regression guard."""
+
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    agent_path = destination / f"agent_v{agent.version}.json"
+    agent_path.write_text(agent.to_json(indent=2) + "\n", encoding="utf-8")
+    return agent_path
+
+
 def build_scorecard(result: OptimizerResult) -> dict[str, Any]:
     """Create comparable baseline, final and per-iteration scorecards."""
 
@@ -123,6 +133,7 @@ def run_demo(
     run_dir = demo_output / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     database_path = demo_output / "forgeai_runs.sqlite3"
+    started_at_utc = datetime.now(UTC).isoformat()
 
     config = LLMConfig.from_env()
     provider_model = config.providers[config.provider].model
@@ -151,6 +162,7 @@ def run_demo(
             database.add_document(selected_run, document)
 
         def evaluator(agent: AgentSpec, _iteration: int):
+            persist_agent_version(run_dir, agent)
             return evaluate_agent_spec(
                 agent,
                 eval_set,
@@ -202,7 +214,9 @@ def run_demo(
             "provider": config.provider,
             "model": provider_model,
             "fallback_provider": config.fallback_provider,
-            "started_at_utc": datetime.now(UTC).isoformat(),
+            "started_at_utc": started_at_utc,
+            "finished_at_utc": datetime.now(UTC).isoformat(),
+            "agent_versions": sorted(path.name for path in run_dir.glob("agent_v*.json")),
             "runtime_status": "completed",
             "best_agent_version": result.best_agent.version,
             "baseline_pass_rate": result.iterations[0].pass_rate,
