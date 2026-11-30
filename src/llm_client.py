@@ -394,13 +394,15 @@ def _load_streamlit_secrets() -> Mapping[str, Any]:
 
 
 def _setting(name: str, default: str) -> str:
-    """Give environment variables precedence over Streamlit secrets and defaults."""
+    """Give non-empty environment variables precedence over secrets and defaults."""
 
     value = os.getenv(name)
-    if value is not None:
+    if value is not None and value.strip():
         return value
     secret_value = _load_streamlit_secrets().get(name, default)
-    return str(secret_value) if secret_value is not None else default
+    if secret_value is not None and str(secret_value).strip():
+        return str(secret_value)
+    return default
 
 
 def _int_env(name: str, default: int) -> int:
