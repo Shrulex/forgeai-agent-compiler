@@ -297,9 +297,6 @@ def test_hybrid_judge_checks_expected_tool_execution_name_and_count() -> None:
     assert passed.passed is True
     assert failed.failure_type == "tool_misuse"
 
-
-
-
 def test_hybrid_judge_rejects_wrong_tool_arguments() -> None:
     case = _case(
         expected_tool="calculator",
@@ -338,10 +335,7 @@ def test_targeted_prompt_patch_changes_only_selected_block() -> None:
     candidate = apply_targeted_patch(spec, patch)
 
     assert candidate.version == 1
-    assert (
-        candidate.system_prompt_blocks.grounding_rules
-        != spec.system_prompt_blocks.grounding_rules
-    )
+    assert candidate.system_prompt_blocks.grounding_rules != spec.system_prompt_blocks.grounding_rules
     assert candidate.system_prompt_blocks.tool_rules == spec.system_prompt_blocks.tool_rules
     assert (
         candidate.system_prompt_blocks.scope_boundaries
