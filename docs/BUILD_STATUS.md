@@ -48,7 +48,7 @@ Render service:
 - Health path: /_stcore/health
 - Plan: Free; filesystem and SQLite history are ephemeral.
 
-Render currently has PROVIDER, GROQ_BASE_URL, GROQ_MODEL, GROQ_TPM, and GROQ_MIN_INTERVAL_SECONDS configured. Add GROQ_API_KEY as a Render secret before expecting live inference inside the hosted app. Do not copy or expose the GitHub Actions secret in repository files; GitHub and Render maintain separate secret stores. GitHub Actions secrets and Render service secrets are separate stores.
+Render currently has PROVIDER, GROQ_BASE_URL, GROQ_MODEL, GROQ_TPM, and GROQ_MIN_INTERVAL_SECONDS configured. Add GROQ_API_KEY as a Render secret before expecting live inference inside the hosted app. Do not copy or expose the GitHub Actions secret in repository files; GitHub and Render maintain separate secret stores.
 
 ## Release verification links
 
