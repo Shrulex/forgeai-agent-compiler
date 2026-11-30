@@ -1,67 +1,53 @@
-%PDF-1.3
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%PDF-1.4
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
 endobj
 4 0 obj
-<<
-/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF ]
->> /Rotate 0 /Trans <<
->> /Type /Page
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
-endobj
-6 0 obj
-<<
-/Author (ForgeAI synthetic demo generator) /CreationDate (D:20261130022810+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261130022810+00'00') /Producer (ReportLab PDF Library - \(opensource\)) /Subject (unspecified) /Title (Chennai Systems Distribution - Synthetic Supplier Terms) /Trapped /False
->>
-endobj
-7 0 obj
-<<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
->>
-endobj
-8 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 789
->>
+<< /Length 775 >>
 stream
-Gas2Gc#28i;:9M#MESC:X\//6Dm$48!KoF(QpZF2BPJO9eYq1.U*2lZj,o+&;_1ht4G"I+o1W'?)qBb*-1]ZDNI(`)o8V'm'9VMit436'0:f"&'lEb0o^Ri)d@QK)9R-G-.>h>ngQVd>*@:N^jXYY"L3N3bk9%,eCPcN2'!CbVKH\hqDR`9dXp)DZI'/G,M+NBb(8K&&^io^F@Og3Xu4QbDk;kDfX%h)Q@0\EJZC;<#L)6=t,<d.A&4[.`YAiX[GDR01'pC&`[bbJ;@Cp`CE<"9=;BM]$5#4#_S@Te.eN7'\VNT)2b<_EhoZsJ$j7Fb!LYe"kYg`SS`:9%sRC>VOJnZtZK%/dt^<H;#)bPUctk61tf/VO\SA0Bd)56</"M.Ui31^.hAY]X'"<!OuY;VU.FjCAkIdt$5B&e-"-qLC9u'$%pE=A!3tKKl"Q1l&LqU?34WqpW@8f$Nq"G!.]UCq4OogkI?YN91I,>t4'dk)(eZjT/'dV6n0W\Iq%^STV/(K"'J/NF&H^V1LG7C@gH8%%HjGUnL-WAa?MgiaoKa"C@+k1[9?<'.Tc3Ub\,%JTn9J7fMKm_p[8aYD?^<#*GOc/dF1K/_ei8\TkXnT.]/;o%mH*L#L2I+@n^a>5?Ch95HG=l-7P</3Z_&BNK1>K8.o*Q@bX;*iS<cNg<&*(l`BnY:iEs[&Tp9Jo=0T8V!S[ks_!N^<#Pfe*bWBAbu%`XnT*21@Y('$6%RV=mRXf]Go]J<ROMBV8Ef8Y[$>q(TFAaHEW"l/S@VXEu9<"#Cc5q<r~>endstream
+BT
+/F1 10 Tf
+50 750 Td
+(Chennai Systems - Synthetic Supplier Terms) Tj
+0 -18 Td
+(Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.) Tj
+0 -18 Td
+(Payment is due 30 calendar days after the accepted invoice date.) Tj
+0 -18 Td
+(Orders above 5000 credits require a manager-approved purchase order.) Tj
+0 -18 Td
+(Delivery discrepancies must be reported within 3 working days after receipt.) Tj
+0 -18 Td
+(Returns require a return-material authorization before goods are shipped back.) Tj
+0 -18 Td
+(Standard warranty is 12 months from delivery for manufacturing defects only.) Tj
+0 -18 Td
+(Supplier confirms a delivery date within 2 working days after complete purchase order.) Tj
+0 -18 Td
+(This document is synthetic and is not a real contract.) Tj
+ET
+endstream
 endobj
+
 xref
-0 9
+0 6
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000514 00000 n 
-0000000582 00000 n 
-0000000916 00000 n 
-0000000975 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
 trailer
-<<
-/ID 
-[<91ec348bbf83d1175c61f975f9d29afa><91ec348bbf83d1175c61f975f9d29afa>]
-/Info 6 0 R /Root 5 0 R /Size 9 
->>
+<< /Size 6 /Root 1 0 R >>
 startxref
-1854
+990
 %%EOF
