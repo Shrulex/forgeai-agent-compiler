@@ -207,14 +207,58 @@ def _generate_prompt_blocks(
     return _default_prompt_blocks(requirements, tools)
 
 
+def _concrete_refusal_topics(requirements: IntakeRequirements) -> list[str]:
+    """Keep capability labels out of the agent's domain-specific refusal list."""
+
+    generic = {
+        "document",
+        "documents",
+        "document question answering",
+        "multi document synthesis",
+        "tabular lookup",
+        "numeric analysis",
+        "csv lookup",
+        "question",
+        "answer",
+        "assistant",
+        "system",
+        "source",
+        "data",
+        "information",
+        "content",
+        "corpus",
+        "file",
+        "files",
+        "request",
+        "evidence",
+        "tool",
+        "any request without evidence",
+    }
+    candidates = [
+        *requirements.must_refuse_topics,
+        *requirements.flagged_unsupported,
+    ]
+    result: list[str] = []
+    for item in candidates:
+        normalized = re.sub(r"[_\\W]+", " ", item.casefold()).strip()
+        if not normalized or normalized in generic:
+            continue
+        if normalized.startswith("any request without evidence"):
+            continue
+        if item not in result:
+            result.append(item)
+    return result
+
+
 def _default_prompt_blocks(
     requirements: IntakeRequirements,
     tools: list[ToolBinding],
 ) -> PromptBlocks:
     supported = "\n".join(f"- {item}" for item in requirements.supported_scope) or "- None"
+    refusal_topics = _concrete_refusal_topics(requirements)
     refused = (
-        "\n".join(f"- {item}" for item in requirements.must_refuse_topics)
-        or "- Any request without evidence"
+        "\n".join(f"- {item}" for item in refusal_topics)
+        or "- Any request that cannot be supported by the supplied documents or enabled tools"
     )
     allowed_tools = (
         "\n".join(f"- {item.name}: {item.justification}" for item in tools)
@@ -304,7 +348,7 @@ def _generate_blocks_with_llm(
         "tone": requirements.tone,
         "supported_scope": requirements.supported_scope,
         "must_answer_topics": requirements.must_answer_topics,
-        "must_refuse_topics": requirements.must_refuse_topics,
+        "must_refuse_topics": _concrete_refusal_topics(requirements),
         "corpus_profile": compact_profile,
         "coverage_matrix": coverage,
         "allowed_tools": [item.model_dump() for item in tools],
