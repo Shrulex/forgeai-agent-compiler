@@ -112,3 +112,42 @@ def test_compile_only_rejects_empty_brief_without_creating_quality_claim(
 
     assert exit_code == 1
     assert "brief must not be empty" in output.getvalue()
+
+
+def test_cli_compiles_unseen_demo_three_without_provider_credentials(tmp_path: Path) -> None:
+    output_dir = tmp_path / "unseen-parking-run"
+    database_path = tmp_path / "unseen.sqlite3"
+    output = StringIO()
+    unseen_docs = REPOSITORY_ROOT / "demos" / "demo_3_unseen" / "docs"
+
+    exit_code = main(
+        [
+            "compile",
+            "--brief",
+            (
+                "Build a municipal parking assistant that answers questions about permits, "
+                "fees, loading limits and appeal procedures."
+            ),
+            "--docs",
+            str(unseen_docs),
+            "--output",
+            str(output_dir),
+            "--db",
+            str(database_path),
+            "--compile-only",
+            "--auto-answer",
+            "--no-dense",
+        ],
+        output=output,
+    )
+
+    assert exit_code == 0, output.getvalue()
+    summary = json.loads((output_dir / "pipeline_summary.json").read_text(encoding="utf-8"))
+    suite = json.loads((output_dir / "eval_set.json").read_text(encoding="utf-8"))
+    assert summary["evaluated"] is False
+    assert summary["evaluation_cases"] == 24
+    assert suite["category_counts"] == {
+        "multi_doc_synthesis": 6,
+        "near_miss_refusal": 6,
+        "single_doc_factual": 12,
+    }
