@@ -3,7 +3,7 @@
 Three synthetic corpora exercise domain portability:
 
 - **Policy:** three policy documents in `examples/demo_policy/`.
-- **Inventory:** a stock CSV and field guide in `examples/demo_inventory/`.
+- **Inventory:** a structured stock CSV in `examples/demo_inventory/`. The CSV-only corpus is intentional so the compiler exercises the one-document, table-lookup and calculator path.
 - **Logistics:** dispatch and fleet-safety guides in `examples/demo_logistics/` (third-domain generalisation corpus).
 
 ## Prepare compiler artifacts

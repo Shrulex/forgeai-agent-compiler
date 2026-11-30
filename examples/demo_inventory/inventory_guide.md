@@ -1,3 +1,0 @@
-# Inventory Data Guide
-
-The inventory table records one item per row. The item field is the unique stock identifier. The category field groups similar goods. Stock is the number of units currently available. Unit price is expressed in rupees per item. Warehouse identifies the storage location. A stock lookup should filter by the exact item name. Reorder decisions should consider the stock count and the item's category. Monetary totals must use the unit price and stock fields from the same row. A calculation must identify the source row used. Records should not be combined across warehouses unless the question explicitly asks for a network-wide total.
