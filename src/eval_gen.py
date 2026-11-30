@@ -411,7 +411,8 @@ def _build_multi_drafts(
                     draft_id=f"MULTI-{len(drafts) + 1:03d}",
                     category="multi_doc_synthesis",
                     question=(
-                        f"Compare the two sources' information about {left_topic} and {right_topic}."
+                        f"Compare the two sources' information about {left_topic} "
+                        f"and {right_topic}."
                     ),
                     facts=(left_fact, right_fact),
                     source_ids=(first_doc, second_doc),
