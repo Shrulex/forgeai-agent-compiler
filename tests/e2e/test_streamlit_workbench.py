@@ -87,9 +87,9 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
                         "name": "stock_notes.txt",
                         "mimeType": "text/plain",
                         "buffer": (
-                            b"Inventory transfer requests require an approved receiving site.\\n"
-                            b"Damaged stock must be isolated before reconciliation.\\n"
-                            b"Cycle counts are recorded against the part identifier.\\n"
+                            b"Inventory transfer requests require an approved receiving site.\n"
+                            b"Damaged stock must be isolated before reconciliation.\n"
+                            b"Cycle counts are recorded against the part identifier.\n"
                         ),
                     },
                 ]
