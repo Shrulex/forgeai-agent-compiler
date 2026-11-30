@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import socket
 import subprocess
 import sys
@@ -17,6 +18,20 @@ from playwright.sync_api import sync_playwright
 
 @pytest.fixture
 def streamlit_url() -> Iterator[str]:
+    hosted_url = os.getenv("FORGEAI_HOSTED_URL", "").strip().rstrip("/")
+    if hosted_url:
+        deadline = time.monotonic() + 120
+        health_url = f"{hosted_url}/_stcore/health"
+        while time.monotonic() < deadline:
+            try:
+                with urllib.request.urlopen(health_url, timeout=5) as response:
+                    if response.status == 200:
+                        yield hosted_url
+                        return
+            except (OSError, urllib.error.URLError):
+                time.sleep(2)
+        pytest.fail(f"Hosted Streamlit app did not become healthy: {health_url}")
+
     repository_root = Path(__file__).resolve().parents[2]
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
