@@ -36,7 +36,7 @@ def _make_pdf(path: Path, pages: list[list[list[str]]]) -> None:
 def test_pdf_heading_detector_ignores_sentence_lines() -> None:
     assert (
         _first_pdf_heading(
-            "Security and Access Policy\\nEmployees must use multi-factor authentication."
+            "Security and Access Policy\nEmployees must use multi-factor authentication."
         )
         == "Security and Access Policy"
     )
