@@ -41,7 +41,7 @@ The hosted application is a Streamlit workbench. Three synthetic corpora are bun
 | Streamlit workbench M6 | Implemented; AppTest and Playwright coverage |
 | Three demonstration corpora M7 | Reproducible 24-case suites prepared |
 | Provider-backed M7 scoring | Initial baseline scorecards archived; optimized acceptance still pending because the Groq Free daily quota was reached |
-| Render deployment M8 | Public service created; Render reports it live |
+| Render deployment M8 | Public service live; hosted health/browser and Docker acceptance passed; Render-specific provider key still needs confirmation |
 | Hosted browser acceptance | Passed in main CI #46364525199; production Docker build and non-root container smoke test also passed |
 
 **Evidence:** [CI runs](https://github.com/Shrulex/forgeai-agent-compiler/actions) · [Provider-backed evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml) · [Render dashboard](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g).
@@ -87,7 +87,7 @@ Or open [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://gi
 
 **Groq Free-tier quota:** Groq publishes a 200,000-token/day limit for GPT-OSS 20B. The archived first baseline pass used 211,045 tokens across all three domains (72,638 HR + 60,978 procurement + 77,429 municipal), exceeding that daily allowance. Run one domain per quota window with one optimizer round, or use a higher-quota provider plan. See [Groq rate limits](https://console.groq.com/docs/rate-limits). The evaluation workflow is manually dispatchable and also schedules one unfinished required domain per day at 07:15 UTC to respect the Groq Free quota.
 
-The workflow checks credentials, prepares the locked suites, runs the selected demo, uploads evidence, and commits results under artifacts/demo_runs/. It also schedules one unfinished required domain per day at 07:15 UTC and stops scheduling model work once all three completed manifests exist. A compile-only manifest is preparation evidence, not a model-quality score.
+The workflow checks credentials, prepares the locked suites, runs the selected demo, uploads evidence, and commits refreshed suites under artifacts/demo_preparation/ and provider-backed results under artifacts/demo_runs/. It also schedules one unfinished required domain per day at 07:15 UTC and stops scheduling model work once all three completed manifests exist. A compile-only manifest is preparation evidence, not a model-quality score.
 
 ## Technology stack
 
