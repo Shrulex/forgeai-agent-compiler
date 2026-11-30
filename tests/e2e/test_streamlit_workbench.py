@@ -95,7 +95,12 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             tab_buttons.nth(1).click()
             page.get_by_role("heading", name="Evaluation and Diff Audit").wait_for()
             tab_buttons.nth(0).click()
-            assert page.get_by_text("Upload your corpus", exact=False).is_visible()
+            upload_label = page.get_by_text(
+                "Upload your corpus (PDF, CSV, TXT, Markdown)",
+                exact=True,
+            )
+            upload_label.wait_for(state="visible", timeout=15_000)
+            assert upload_label.is_visible()
             file_input = page.locator('[data-testid="stFileUploaderDropzone"] input[type="file"]')
             file_input.set_input_files(
                 [
