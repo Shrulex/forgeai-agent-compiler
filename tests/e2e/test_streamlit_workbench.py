@@ -88,12 +88,13 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
                 state="visible",
                 timeout=30_000,
             )
-            tabs = page.get_by_role("tab")
-            tabs.first.wait_for(state="visible", timeout=15_000)
-            assert tabs.count() == 4
-            page.get_by_role("tab", name="2 · Evaluation & Diff Audit").click()
+            page.get_by_text("4 · System Diagnostics", exact=True).wait_for(
+                state="visible",
+                timeout=15_000,
+            )
+            page.get_by_text("2 · Evaluation & Diff Audit", exact=True).click()
             page.get_by_role("heading", name="Evaluation and Diff Audit").wait_for()
-            page.get_by_role("tab", name="1 · Factory Compiler").click()
+            page.get_by_text("1 · Factory Compiler", exact=True).click()
             assert page.get_by_text("Upload your corpus", exact=False).is_visible()
             file_input = page.locator('[data-testid="stFileUploaderDropzone"] input[type="file"]')
             file_input.set_input_files(
