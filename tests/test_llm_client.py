@@ -84,9 +84,7 @@ def test_daily_token_quota_error_is_reported_without_retries() -> None:
         return httpx.Response(
             429,
             json={
-                "error": {
-                    "message": "Rate limit reached for tokens per day (TPD): limit 200000."
-                }
+                "error": {"message": "Rate limit reached for tokens per day (TPD): limit 200000."}
             },
             headers={
                 "x-ratelimit-remaining-tokens": "0",
