@@ -75,6 +75,39 @@ def test_retries_429_using_retry_after_and_records_usage() -> None:
     client.close()
 
 
+def test_daily_token_quota_error_is_reported_without_retries() -> None:
+    calls = 0
+
+    def daily_quota(_request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(
+            429,
+            json={
+                "error": {
+                    "message": "Rate limit reached for tokens per day (TPD): limit 200000."
+                }
+            },
+            headers={
+                "x-ratelimit-remaining-tokens": "0",
+                "x-ratelimit-reset-requests": "17h",
+            },
+        )
+
+    client = httpx.Client(transport=httpx.MockTransport(daily_quota))
+    with LLMClient(
+        make_config(max_retries=3),
+        clients={"groq": client},
+        sleep=lambda _seconds: None,
+        monotonic=lambda: 10.0,
+    ) as llm:
+        with pytest.raises(LLMError, match="tokens per day"):
+            llm.generate([{"role": "user", "content": "Check one fact."}])
+
+    assert calls == 1
+    client.close()
+
+
 def test_falls_back_after_rate_limit_retries_are_exhausted() -> None:
     primary = httpx.Client(
         transport=httpx.MockTransport(
