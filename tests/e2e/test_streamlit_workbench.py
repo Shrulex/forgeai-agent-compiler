@@ -88,7 +88,8 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
                 state="visible",
                 timeout=30_000,
             )
-            tabs = page.locator('[data-baseweb="tab"]')
+            tabs = page.get_by_role("tab")
+            tabs.first.wait_for(state="visible", timeout=15_000)
             assert tabs.count() == 4
             page.get_by_role("tab", name="2 · Evaluation & Diff Audit").click()
             page.get_by_role("heading", name="Evaluation and Diff Audit").wait_for()
