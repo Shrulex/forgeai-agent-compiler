@@ -114,9 +114,7 @@ def test_intake_respects_descriptive_only_table_scope(tmp_path: Path) -> None:
 
 
 def test_intake_can_disable_cross_document_synthesis(tmp_path: Path) -> None:
-    (tmp_path / "first.txt").write_text(
-        "Leave policy requires manager approval.", encoding="utf-8"
-    )
+    (tmp_path / "first.txt").write_text("Leave policy requires manager approval.", encoding="utf-8")
     (tmp_path / "second.txt").write_text(
         "Expense policy requires receipts for expenses.", encoding="utf-8"
     )
