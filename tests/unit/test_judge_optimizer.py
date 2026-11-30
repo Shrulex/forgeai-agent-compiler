@@ -80,8 +80,7 @@ def _response(
     *,
     status: str = "ANSWERED",
     answer: str = (
-        "Annual leave requires manager approval. "
-        "Employees submit requests through the HR portal."
+        "Annual leave requires manager approval. Employees submit requests through the HR portal."
     ),
     quote: str = "Annual leave requires manager approval.",
     doc_id: str = "doc-1",
@@ -174,9 +173,7 @@ def _report(
             )
         )
     failed = total - passed
-    deterministic_passed = passed + (
-        failed if failure_type == "hallucination" else 0
-    )
+    deterministic_passed = passed + (failed if failure_type == "hallucination" else 0)
     return JudgeSuiteResult(
         case_results=results,
         test_count=total,
