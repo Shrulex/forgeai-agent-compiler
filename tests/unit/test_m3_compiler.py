@@ -228,8 +228,9 @@ def test_llm_generated_prompt_cannot_remove_mandatory_tool_rules(tmp_path: Path)
 
     assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
     assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
-    assert "document_question_answering" not in llm.user_payload
-    assert "live external market prices" in llm.user_payload
+    prompt_payload = json.loads(llm.user_payload)
+    assert "document_question_answering" not in prompt_payload["must_refuse_topics"]
+    assert "live external market prices" in prompt_payload["must_refuse_topics"]
 
 
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
