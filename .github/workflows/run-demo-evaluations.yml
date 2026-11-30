@@ -172,6 +172,7 @@ jobs:
             exit 0
           fi
           git commit -m "docs(demos): record provider-backed evaluation runs"
+          git pull --rebase origin main
           git push origin HEAD:main
       - name: Fail if one or more provider-backed evaluations failed
         if: steps.run.outputs.failed == '1'
