@@ -1,0 +1,84 @@
+{
+  "root": "demos/demo_3_unseen/docs",
+  "file_count": 2,
+  "extracted_file_count": 2,
+  "chunk_count": 2,
+  "total_words": 426,
+  "file_types": {
+    "md": 2
+  },
+  "documents": [
+    {
+      "doc_id": "067e86b4cb13e730-curbside_operations",
+      "source_path": "curbside_operations.md",
+      "file_name": "curbside_operations.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 217,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Harborlight City Curbside and Loading Operations"
+      ],
+      "columns": {},
+      "numeric_density": 0.0507,
+      "warnings": []
+    },
+    {
+      "doc_id": "808e29217469a013-parking_permits",
+      "source_path": "parking_permits.md",
+      "file_name": "parking_permits.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 209,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Harborlight City Parking Permit Schedule"
+      ],
+      "columns": {},
+      "numeric_density": 0.0478,
+      "warnings": []
+    }
+  ],
+  "top_terms": [
+    "permit",
+    "loading",
+    "parking",
+    "vehicle",
+    "costs",
+    "credits",
+    "harbor",
+    "harbor credits",
+    "city",
+    "bay",
+    "minutes",
+    "00",
+    "days",
+    "harborlight",
+    "harborlight city",
+    "daily",
+    "daily permit",
+    "resident",
+    "active",
+    "bays"
+  ],
+  "available_capabilities": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "recommended_tools": [],
+  "chunking": {
+    "strategy": "narrative",
+    "chunk_size": 512,
+    "overlap": 76,
+    "retriever_mode": "hybrid",
+    "top_k": 5,
+    "rationale": [
+      "Narrative or mixed text benefits from larger overlapping context windows."
+    ]
+  },
+  "warnings": []
+}

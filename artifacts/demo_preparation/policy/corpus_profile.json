@@ -1,13 +1,31 @@
 {
   "root": "examples/demo_policy",
-  "file_count": 3,
-  "extracted_file_count": 3,
-  "chunk_count": 3,
-  "total_words": 266,
+  "file_count": 4,
+  "extracted_file_count": 4,
+  "chunk_count": 4,
+  "total_words": 396,
   "file_types": {
-    "md": 3
+    "md": 3,
+    "pdf": 1
   },
   "documents": [
+    {
+      "doc_id": "9a84d3e87bfd0f67-employee_handbook",
+      "source_path": "employee_handbook.pdf",
+      "file_name": "employee_handbook.pdf",
+      "file_type": "pdf",
+      "status": "extracted",
+      "word_count": 130,
+      "page_count": 1,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Northstar Labs Employee Handbook — Synthetic Demo 1 Source"
+      ],
+      "columns": {},
+      "numeric_density": 0.0385,
+      "warnings": []
+    },
     {
       "doc_id": "923c4d86ff399907-expense_policy",
       "source_path": "expense_policy.md",
@@ -63,24 +81,24 @@
   "top_terms": [
     "leave",
     "days",
-    "claims",
-    "employees",
-    "access",
-    "security",
     "working",
     "working days",
+    "employees",
+    "claims",
+    "annual",
+    "hr",
+    "approval",
+    "manager",
+    "manager approval",
+    "access",
+    "security",
     "expenses",
     "finance",
     "reimbursement",
     "portal",
-    "approved",
-    "business",
-    "company",
-    "accounts",
-    "use",
-    "submitted",
-    "business travel",
-    "claims submitted"
+    "calendar",
+    "required",
+    "annual leave"
   ],
   "available_capabilities": [
     "document_question_answering",

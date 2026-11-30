@@ -1,0 +1,203 @@
+{
+  "coverage_matrix": [
+    {
+      "requirement": "permit",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "permit"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "loading",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md"
+      ],
+      "evidence_terms": [
+        "loading"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "parking",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "parking"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "vehicle",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "vehicle"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "costs",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "costs"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "credits",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "credits"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "harbor",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "harbor"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "harbor credits",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "credits",
+        "harbor"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "Answer questions about fictional parking permits, fees, loading limits and appeals.",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "and",
+        "appeals",
+        "fees",
+        "fictional",
+        "loading",
+        "parking",
+        "permits"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "document_question_answering",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "document"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "multi_document_synthesis",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "evidence_paths": [
+        "curbside_operations.md",
+        "parking_permits.md"
+      ],
+      "evidence_terms": [
+        "document"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    }
+  ],
+  "flagged_unsupported": [],
+  "must_refuse_topics": [],
+  "supported_requirements": [
+    "permit",
+    "loading",
+    "parking",
+    "vehicle",
+    "costs",
+    "credits",
+    "harbor",
+    "harbor credits",
+    "Answer questions about fictional parking permits, fees, loading limits and appeals.",
+    "document_question_answering",
+    "multi_document_synthesis"
+  ]
+}

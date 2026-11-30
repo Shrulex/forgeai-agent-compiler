@@ -3,5 +3,10 @@
     "id": "tabular_scope",
     "question": "Should the agent answer only descriptive questions about the tables, or also calculate values from numeric columns?",
     "reason": "The corpus contains structured CSV data."
+  },
+  {
+    "id": "cross_document",
+    "question": "Should answers combine evidence across documents when needed?",
+    "reason": "Multiple documents are available for synthesis."
   }
 ]

@@ -49,10 +49,12 @@
       "requirement": "unit_price",
       "status": "supported",
       "evidence_doc_ids": [
-        "6e6ff2199890a429-inventory"
+        "6e6ff2199890a429-inventory",
+        "8cde5a2ae5896bff-supplier_quote"
       ],
       "evidence_paths": [
-        "inventory.csv"
+        "inventory.csv",
+        "supplier_quote.pdf"
       ],
       "evidence_terms": [
         "price",
@@ -77,47 +79,50 @@
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
-      "requirement": "bengaluru",
+      "requirement": "days",
       "status": "supported",
       "evidence_doc_ids": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms",
+        "8cde5a2ae5896bff-supplier_quote"
       ],
       "evidence_paths": [
-        "inventory.csv"
+        "supplier_terms.pdf",
+        "supplier_quote.pdf"
       ],
       "evidence_terms": [
-        "bengaluru"
+        "days"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
-      "requirement": "chennai",
+      "requirement": "terms",
       "status": "supported",
       "evidence_doc_ids": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "evidence_paths": [
-        "inventory.csv"
+        "supplier_terms.pdf"
       ],
       "evidence_terms": [
-        "chennai"
+        "terms"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
-      "requirement": "chennai item",
+      "requirement": "supplier",
       "status": "supported",
       "evidence_doc_ids": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms",
+        "8cde5a2ae5896bff-supplier_quote"
       ],
       "evidence_paths": [
-        "inventory.csv"
+        "supplier_terms.pdf",
+        "supplier_quote.pdf"
       ],
       "evidence_terms": [
-        "chennai",
-        "item"
+        "supplier"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
@@ -126,14 +131,21 @@
       "requirement": "Answer supported stock and price questions from the inventory table.",
       "status": "supported",
       "evidence_doc_ids": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms",
+        "6e6ff2199890a429-inventory",
+        "8cde5a2ae5896bff-supplier_quote"
       ],
       "evidence_paths": [
-        "inventory.csv"
+        "supplier_terms.pdf",
+        "inventory.csv",
+        "supplier_quote.pdf"
       ],
       "evidence_terms": [
+        "and",
+        "from",
         "price",
-        "stock"
+        "stock",
+        "the"
       ],
       "supporting_tools": [
         "csv_lookup"
@@ -142,12 +154,33 @@
     },
     {
       "requirement": "document_question_answering",
-      "status": "unsupported",
-      "evidence_doc_ids": [],
-      "evidence_paths": [],
-      "evidence_terms": [],
+      "status": "supported",
+      "evidence_doc_ids": [
+        "3e5f9cc591829f2e-supplier_terms"
+      ],
+      "evidence_paths": [
+        "supplier_terms.pdf"
+      ],
+      "evidence_terms": [
+        "document"
+      ],
       "supporting_tools": [],
-      "rationale": "No lexical evidence was found in extracted documents and no relevant requested tool is registered."
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "multi_document_synthesis",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "3e5f9cc591829f2e-supplier_terms"
+      ],
+      "evidence_paths": [
+        "supplier_terms.pdf"
+      ],
+      "evidence_terms": [
+        "document"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
       "requirement": "tabular_lookup",
@@ -170,25 +203,47 @@
         "calculator"
       ],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "CSV lookup",
+      "status": "supported",
+      "evidence_doc_ids": [],
+      "evidence_paths": [],
+      "evidence_terms": [],
+      "supporting_tools": [
+        "csv_lookup"
+      ],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "numeric calculations",
+      "status": "supported",
+      "evidence_doc_ids": [],
+      "evidence_paths": [],
+      "evidence_terms": [],
+      "supporting_tools": [
+        "calculator"
+      ],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
     }
   ],
-  "flagged_unsupported": [
-    "document_question_answering"
-  ],
-  "must_refuse_topics": [
-    "document_question_answering"
-  ],
+  "flagged_unsupported": [],
+  "must_refuse_topics": [],
   "supported_requirements": [
     "category",
     "item",
     "stock",
     "unit_price",
     "warehouse",
-    "bengaluru",
-    "chennai",
-    "chennai item",
+    "days",
+    "terms",
+    "supplier",
     "Answer supported stock and price questions from the inventory table.",
+    "document_question_answering",
+    "multi_document_synthesis",
     "tabular_lookup",
-    "numeric_analysis"
+    "numeric_analysis",
+    "CSV lookup",
+    "numeric calculations"
   ]
 }

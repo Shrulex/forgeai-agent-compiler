@@ -6,8 +6,11 @@
   "supported_scope": [
     "Answer supported stock and price questions from the inventory table.",
     "document_question_answering",
+    "multi_document_synthesis",
     "tabular_lookup",
-    "numeric_analysis"
+    "numeric_analysis",
+    "CSV lookup",
+    "numeric calculations"
   ],
   "must_answer_topics": [
     "category",
@@ -15,19 +18,15 @@
     "stock",
     "unit_price",
     "warehouse",
-    "bengaluru",
-    "chennai",
-    "chennai item"
+    "days",
+    "terms",
+    "supplier"
   ],
-  "must_refuse_topics": [
-    "document_question_answering"
-  ],
+  "must_refuse_topics": [],
   "requested_tools": [
     "csv_lookup",
     "calculator"
   ],
   "qa_transcript": [],
-  "flagged_unsupported": [
-    "document_question_answering"
-  ]
+  "flagged_unsupported": []
 }

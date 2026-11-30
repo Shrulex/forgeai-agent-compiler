@@ -11,12 +11,12 @@
   "must_answer_topics": [
     "leave",
     "days",
-    "claims",
-    "employees",
-    "access",
-    "security",
     "working",
-    "working days"
+    "working days",
+    "employees",
+    "claims",
+    "annual",
+    "hr"
   ],
   "must_refuse_topics": [
     "document_question_answering"

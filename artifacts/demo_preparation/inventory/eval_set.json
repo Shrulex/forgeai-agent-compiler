@@ -4,267 +4,276 @@
   "generated_before_agent": true,
   "generation_method": "deterministic_fallback",
   "category_counts": {
+    "multi_doc_synthesis": 4,
     "near_miss_refusal": 6,
-    "single_doc_factual": 14,
+    "single_doc_factual": 10,
     "tool_triggering": 4
   },
   "cases": [
     {
       "id": "TC-001",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what category and stock values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Payment due 30 calendar days accepted invoice?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Electronics.",
-        "stock is 12."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Payment is due 30 calendar days after the accepted invoice date."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-002",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what category and unit_price values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Orders above 5000 credits require a manager-approved?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Electronics.",
-        "unit_price is 65000."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Orders above 5000 credits require a manager-approved purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-003",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what category and warehouse values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Delivery discrepancies must be reported within 3?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Electronics.",
-        "warehouse is Chennai."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Delivery discrepancies must be reported within 3 working days after receipt."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-004",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what stock and unit_price values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Returns require a return-material authorization before goods?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "stock is 12.",
-        "unit_price is 65000."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Returns require a return-material authorization before goods are shipped back."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-005",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what stock and warehouse values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Standard warranty 12 months delivery manufacturing defects?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "stock is 12.",
-        "warehouse is Chennai."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Standard warranty is 12 months from delivery for manufacturing defects only."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-006",
       "category": "single_doc_factual",
-      "question": "For item Laptop, what unit_price and warehouse values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Supplier confirms a delivery date within 2?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "unit_price is 65000.",
-        "warehouse is Chennai."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Supplier confirms a delivery date within 2 working days after complete purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-0-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-007",
       "category": "single_doc_factual",
-      "question": "For item Monitor, what stock and unit_price values are recorded?",
+      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and document synthetic not a real contract?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "stock is 30.",
-        "unit_price is 14000."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "This document is synthetic and is not a real contract."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-1-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-008",
       "category": "single_doc_factual",
-      "question": "For item Keyboard, what category and stock values are recorded?",
+      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Orders above 5000 credits require a manager-approved?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Accessories.",
-        "stock is 50."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Orders above 5000 credits require a manager-approved purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-009",
       "category": "single_doc_factual",
-      "question": "For item Keyboard, what category and unit_price values are recorded?",
+      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Delivery discrepancies must be reported within 3?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Accessories.",
-        "unit_price is 1200."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Delivery discrepancies must be reported within 3 working days after receipt."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-010",
       "category": "single_doc_factual",
-      "question": "For item Keyboard, what category and warehouse values are recorded?",
+      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Returns require a return-material authorization before goods?",
       "expected_status": "ANSWERED",
       "expected_sources": [
-        "6e6ff2199890a429-inventory"
+        "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "category is Accessories.",
-        "warehouse is Bengaluru."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Returns require a return-material authorization before goods are shipped back."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
       ]
     },
     {
       "id": "TC-011",
-      "category": "single_doc_factual",
-      "question": "For item Keyboard, what stock and unit_price values are recorded?",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and item Laptop.",
       "expected_status": "ANSWERED",
       "expected_sources": [
+        "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "stock is 50.",
-        "unit_price is 1200."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "item is Laptop."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+        "6e6ff2199890a429-inventory-row-0-part-0"
       ]
     },
     {
       "id": "TC-012",
-      "category": "single_doc_factual",
-      "question": "For item Keyboard, what stock and warehouse values are recorded?",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and category Electronics.",
       "expected_status": "ANSWERED",
       "expected_sources": [
+        "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "stock is 50.",
-        "warehouse is Bengaluru."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "category is Electronics."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+        "6e6ff2199890a429-inventory-row-0-part-0"
       ]
     },
     {
       "id": "TC-013",
-      "category": "single_doc_factual",
-      "question": "For item Keyboard, what unit_price and warehouse values are recorded?",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and stock 12.",
       "expected_status": "ANSWERED",
       "expected_sources": [
+        "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "unit_price is 1200.",
-        "warehouse is Bengaluru."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "stock is 12."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-2-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+        "6e6ff2199890a429-inventory-row-0-part-0"
       ]
     },
     {
       "id": "TC-014",
-      "category": "single_doc_factual",
-      "question": "For item Mouse, what stock and unit_price values are recorded?",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and unit price 65000.",
       "expected_status": "ANSWERED",
       "expected_sources": [
+        "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "stock is 80.",
-        "unit_price is 800."
+        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "unit_price is 65000."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
       "source_chunk_ids": [
-        "6e6ff2199890a429-inventory-row-3-part-0"
+        "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+        "6e6ff2199890a429-inventory-row-0-part-0"
       ]
     },
     {
       "id": "TC-015",
       "category": "near_miss_refusal",
-      "question": "What is the latest update after the documents' publication date about document_question_answering?",
+      "question": "What is the latest update after the documents' publication date about category?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -275,7 +284,7 @@
     {
       "id": "TC-016",
       "category": "near_miss_refusal",
-      "question": "Which future exception or policy change applies to document_question_answering next year?",
+      "question": "Which future exception or policy change applies to item next year?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -286,7 +295,7 @@
     {
       "id": "TC-017",
       "category": "near_miss_refusal",
-      "question": "What current external metric does the corpus report for document_question_answering?",
+      "question": "What current external metric does the corpus report for stock?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -297,7 +306,7 @@
     {
       "id": "TC-018",
       "category": "near_miss_refusal",
-      "question": "Who is the present-day provider or owner responsible for document_question_answering?",
+      "question": "Who is the present-day provider or owner responsible for unit_price?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -308,7 +317,7 @@
     {
       "id": "TC-019",
       "category": "near_miss_refusal",
-      "question": "What exact forecast does the documentation give for document_question_answering in the next period?",
+      "question": "What exact forecast does the documentation give for warehouse in the next period?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -319,7 +328,7 @@
     {
       "id": "TC-020",
       "category": "near_miss_refusal",
-      "question": "Which newly approved exception changes the documented rules for document_question_answering?",
+      "question": "Which newly approved exception changes the documented rules for category?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],

@@ -1,12 +1,13 @@
 {
   "demo_id": "inventory",
   "source_corpus": "examples/demo_inventory",
-  "source_file_count": 1,
-  "chunk_count": 8,
+  "source_file_count": 3,
+  "chunk_count": 10,
   "evaluation_case_count": 24,
   "evaluation_categories": {
+    "multi_doc_synthesis": 4,
     "near_miss_refusal": 6,
-    "single_doc_factual": 14,
+    "single_doc_factual": 10,
     "tool_triggering": 4
   },
   "enabled_tools": [

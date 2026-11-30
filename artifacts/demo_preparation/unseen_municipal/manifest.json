@@ -1,0 +1,16 @@
+{
+  "demo_id": "unseen_municipal",
+  "source_corpus": "demos/demo_3_unseen/docs",
+  "source_file_count": 2,
+  "chunk_count": 2,
+  "evaluation_case_count": 24,
+  "evaluation_categories": {
+    "multi_doc_synthesis": 6,
+    "near_miss_refusal": 6,
+    "single_doc_factual": 12
+  },
+  "enabled_tools": [],
+  "agent_version": 0,
+  "evaluation_runtime_status": "not_run",
+  "note": "These are deterministic preparation artifacts. They do not claim live model responses, judge scores, optimization results, or hosted deployment evidence."
+}

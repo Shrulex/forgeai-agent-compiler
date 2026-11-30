@@ -1,0 +1,25 @@
+{
+  "brief": "Answer questions about fictional parking permits, fees, loading limits and appeals.",
+  "agent_role": "Answer questions about fictional parking permits, fees, loading limits and appeals",
+  "audience": "Not specified",
+  "tone": "Clear and factual",
+  "supported_scope": [
+    "Answer questions about fictional parking permits, fees, loading limits and appeals.",
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "must_answer_topics": [
+    "permit",
+    "loading",
+    "parking",
+    "vehicle",
+    "costs",
+    "credits",
+    "harbor",
+    "harbor credits"
+  ],
+  "must_refuse_topics": [],
+  "requested_tools": [],
+  "qa_transcript": [],
+  "flagged_unsupported": []
+}

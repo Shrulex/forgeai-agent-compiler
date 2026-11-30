@@ -1,11 +1,12 @@
 {
   "root": "examples/demo_inventory",
-  "file_count": 1,
-  "extracted_file_count": 1,
-  "chunk_count": 8,
-  "total_words": 80,
+  "file_count": 3,
+  "extracted_file_count": 3,
+  "chunk_count": 10,
+  "total_words": 252,
   "file_types": {
-    "csv": 1
+    "csv": 1,
+    "pdf": 2
   },
   "documents": [
     {
@@ -28,6 +29,40 @@
       },
       "numeric_density": 0.2,
       "warnings": []
+    },
+    {
+      "doc_id": "8cde5a2ae5896bff-supplier_quote",
+      "source_path": "supplier_quote.pdf",
+      "file_name": "supplier_quote.pdf",
+      "file_type": "pdf",
+      "status": "extracted",
+      "word_count": 83,
+      "page_count": 1,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Apex Components - Synthetic Supplier Quote"
+      ],
+      "columns": {},
+      "numeric_density": 0.1687,
+      "warnings": []
+    },
+    {
+      "doc_id": "3e5f9cc591829f2e-supplier_terms",
+      "source_path": "supplier_terms.pdf",
+      "file_name": "supplier_terms.pdf",
+      "file_type": "pdf",
+      "status": "extracted",
+      "word_count": 89,
+      "page_count": 1,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Chennai Systems - Synthetic Supplier Terms"
+      ],
+      "columns": {},
+      "numeric_density": 0.0562,
+      "warnings": []
     }
   ],
   "top_terms": [
@@ -36,24 +71,25 @@
     "stock",
     "unit_price",
     "warehouse",
-    "bengaluru",
-    "chennai",
-    "chennai item",
-    "warehouse bengaluru",
-    "warehouse chennai",
-    "accessories",
-    "accessories stock",
-    "bengaluru item",
-    "category accessories",
-    "category electronics",
-    "electronics",
-    "electronics stock",
-    "category networking",
-    "networking",
-    "networking stock"
+    "days",
+    "terms",
+    "supplier",
+    "working",
+    "working days",
+    "credits",
+    "delivery",
+    "synthetic",
+    "credits minimum",
+    "lead",
+    "lead time",
+    "minimum",
+    "minimum quantity",
+    "price",
+    "quantity"
   ],
   "available_capabilities": [
     "document_question_answering",
+    "multi_document_synthesis",
     "tabular_lookup",
     "numeric_analysis"
   ],

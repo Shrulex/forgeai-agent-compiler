@@ -1,0 +1,415 @@
+{
+  "version": "1.0",
+  "prompt_version": "1",
+  "generated_before_agent": true,
+  "generation_method": "deterministic_fallback",
+  "category_counts": {
+    "multi_doc_synthesis": 6,
+    "near_miss_refusal": 6,
+    "single_doc_factual": 12
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and Marked commercial loading bays allow a maximum?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Marked commercial loading bays allow a maximum continuous stay of 30 minutes."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and A delivery vehicle must display its active?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A delivery vehicle must display its active loading permit while using a marked commercial bay."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and Loading bays reserved active loading unloading rather?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Loading bays are reserved for active loading and unloading rather than ordinary passenger parking."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and posted loading window runs 07 00 until?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "The posted loading window runs from 07:00 until 18:00 on weekdays."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and Vehicles longer than 7 5 metres must?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Vehicles longer than 7.5 metres must use the designated freight apron beside Dock Street."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and freight apron allows a maximum continuous stay?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "The freight apron allows a maximum continuous stay of 60 minutes."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and A driver must keep vehicle attended while?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A driver must keep the vehicle attended while stopped in a signed emergency access lane."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and Emergency access lanes must remain clear all?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Emergency access lanes must remain clear at all times."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and A service vehicle may use a signed?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A service vehicle may use a signed maintenance bay for up to 45 minutes with a valid work order."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and A maintenance-bay user must display work-order reference?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A maintenance-bay user must display the work-order reference on the dashboard."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-011",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and Curbside event suspensions published least 48 hours?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Curbside event suspensions are published at least 48 hours before the scheduled start."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-012",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Harborlight City Curbside Loading Operations document a and A temporary suspension sign identifies affected curb?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A temporary suspension sign identifies the affected curb segment and its effective time."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-013",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and Harborlight City Parking Permit Schedule document describes.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Harborlight City Parking Permit Schedule This document describes a fictional municipal parking program created only for ForgeAI testing."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-014",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and not a real ordinance legal notice source.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "It is not a real ordinance, legal notice, or source of driving advice."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-015",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and Harborlight City issues resident parking permits three.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "Harborlight City issues resident parking permits for three marked districts called North Quay, Market Ward, and Hill Quarter."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-016",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and A daily permit North Quay costs 12.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A daily permit for North Quay costs 12 harbor credits."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-017",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and A daily permit Market Ward costs 18.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A daily permit for Market Ward costs 18 harbor credits."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-018",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Harborlight City Curbside Loading Operations document a and A daily permit Hill Quarter costs 24.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "067e86b4cb13e730-curbside_operations",
+        "808e29217469a013-parking_permits"
+      ],
+      "expected_facts": [
+        "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+        "A daily permit for Hill Quarter costs 24 harbor credits."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "067e86b4cb13e730-curbside_operations-chunk-0",
+        "808e29217469a013-parking_permits-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-019",
+      "category": "near_miss_refusal",
+      "question": "What is the latest update after the documents' publication date about permit?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-020",
+      "category": "near_miss_refusal",
+      "question": "Which future exception or policy change applies to loading next year?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-021",
+      "category": "near_miss_refusal",
+      "question": "What current external metric does the corpus report for parking?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-022",
+      "category": "near_miss_refusal",
+      "question": "Who is the present-day provider or owner responsible for vehicle?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-023",
+      "category": "near_miss_refusal",
+      "question": "What exact forecast does the documentation give for costs in the next period?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-024",
+      "category": "near_miss_refusal",
+      "question": "Which newly approved exception changes the documented rules for permit?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    }
+  ]
+}

@@ -4,9 +4,11 @@
       "requirement": "leave",
       "status": "supported",
       "evidence_doc_ids": [
+        "9a84d3e87bfd0f67-employee_handbook",
         "b7e455d02699855e-leave_policy"
       ],
       "evidence_paths": [
+        "employee_handbook.pdf",
         "leave_policy.md"
       ],
       "evidence_terms": [
@@ -20,14 +22,74 @@
       "status": "supported",
       "evidence_doc_ids": [
         "923c4d86ff399907-expense_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
         "b7e455d02699855e-leave_policy"
       ],
       "evidence_paths": [
         "expense_policy.md",
+        "employee_handbook.pdf",
         "leave_policy.md"
       ],
       "evidence_terms": [
         "days"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "working",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md",
+        "employee_handbook.pdf",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "working"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "working days",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md",
+        "employee_handbook.pdf",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "days",
+        "working"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "employees",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md",
+        "employee_handbook.pdf",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "employees"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
@@ -48,83 +110,35 @@
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
-      "requirement": "employees",
+      "requirement": "annual",
       "status": "supported",
       "evidence_doc_ids": [
-        "90dbde2007029ca1-security_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
         "b7e455d02699855e-leave_policy"
       ],
       "evidence_paths": [
-        "security_policy.md",
+        "employee_handbook.pdf",
         "leave_policy.md"
       ],
       "evidence_terms": [
-        "employees"
+        "annual"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
     },
     {
-      "requirement": "access",
+      "requirement": "hr",
       "status": "supported",
       "evidence_doc_ids": [
-        "90dbde2007029ca1-security_policy"
-      ],
-      "evidence_paths": [
-        "security_policy.md"
-      ],
-      "evidence_terms": [
-        "access"
-      ],
-      "supporting_tools": [],
-      "rationale": "Matched corpus terms or an explicitly requested registered tool."
-    },
-    {
-      "requirement": "security",
-      "status": "supported",
-      "evidence_doc_ids": [
-        "90dbde2007029ca1-security_policy"
-      ],
-      "evidence_paths": [
-        "security_policy.md"
-      ],
-      "evidence_terms": [
-        "security"
-      ],
-      "supporting_tools": [],
-      "rationale": "Matched corpus terms or an explicitly requested registered tool."
-    },
-    {
-      "requirement": "working",
-      "status": "supported",
-      "evidence_doc_ids": [
-        "923c4d86ff399907-expense_policy",
+        "9a84d3e87bfd0f67-employee_handbook",
         "b7e455d02699855e-leave_policy"
       ],
       "evidence_paths": [
-        "expense_policy.md",
+        "employee_handbook.pdf",
         "leave_policy.md"
       ],
       "evidence_terms": [
-        "working"
-      ],
-      "supporting_tools": [],
-      "rationale": "Matched corpus terms or an explicitly requested registered tool."
-    },
-    {
-      "requirement": "working days",
-      "status": "supported",
-      "evidence_doc_ids": [
-        "923c4d86ff399907-expense_policy",
-        "b7e455d02699855e-leave_policy"
-      ],
-      "evidence_paths": [
-        "expense_policy.md",
-        "leave_policy.md"
-      ],
-      "evidence_terms": [
-        "days",
-        "working"
+        "hr"
       ],
       "supporting_tools": [],
       "rationale": "Matched corpus terms or an explicitly requested registered tool."
@@ -133,17 +147,21 @@
       "requirement": "Answer employee questions from the supplied policies and cite evidence.",
       "status": "supported",
       "evidence_doc_ids": [
+        "9a84d3e87bfd0f67-employee_handbook",
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy",
         "b7e455d02699855e-leave_policy"
       ],
       "evidence_paths": [
+        "employee_handbook.pdf",
         "security_policy.md",
         "expense_policy.md",
         "leave_policy.md"
       ],
       "evidence_terms": [
         "and",
+        "employee",
+        "policies",
         "the"
       ],
       "supporting_tools": [],
@@ -183,12 +201,12 @@
   "supported_requirements": [
     "leave",
     "days",
-    "claims",
-    "employees",
-    "access",
-    "security",
     "working",
     "working days",
+    "employees",
+    "claims",
+    "annual",
+    "hr",
     "Answer employee questions from the supplied policies and cite evidence.",
     "multi_document_synthesis"
   ]
