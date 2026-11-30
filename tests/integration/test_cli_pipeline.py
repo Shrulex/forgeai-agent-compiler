@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from io import StringIO
 import json
+from io import StringIO
 from pathlib import Path
 
 from cli import build_parser, main
