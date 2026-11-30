@@ -386,7 +386,9 @@ def _load_streamlit_secrets() -> Mapping[str, Any]:
     try:
         import streamlit as st
 
-        return st.secrets
+        # Streamlit raises while parsing the secrets mapping when no secrets file
+        # exists. Materialize it inside the guard so local/CI runs stay optional.
+        return dict(st.secrets)
     except Exception:
         return {}
 
