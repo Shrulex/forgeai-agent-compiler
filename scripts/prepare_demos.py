@@ -69,7 +69,7 @@ def prepare_demo(demo_id: str, output_root: str | Path) -> dict[str, Any]:
                         ]
                     )
                 ),
-                "requested_tools": list(profile.recommended_tools),
+                "requested_tools": ["csv_lookup", "calculator"],
             }
         )
     elif demo_id == "unseen_municipal":
