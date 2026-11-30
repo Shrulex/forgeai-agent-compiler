@@ -66,15 +66,25 @@ def conduct_intake(
         if question.id in answer_map and answer_map[question.id].strip()
     ]
     role = _infer_role(clean_brief)
+    supported_scope = _unique([clean_brief, *profile.available_capabilities])
+    if _declines_cross_document_scope(answer_map.get("cross_document", "")):
+        supported_scope = [
+            item for item in supported_scope if item != "multi_document_synthesis"
+        ]
+
+    requested_tools = list(profile.recommended_tools)
+    if _declines_calculations(answer_map.get("tabular_scope", "")):
+        requested_tools = [name for name in requested_tools if name != "calculator"]
+
     requirements = IntakeRequirements(
         brief=clean_brief,
         agent_role=role,
         audience=_answer(answer_map, "audience", "Not specified"),
         tone=_answer(answer_map, "tone", "Clear and factual"),
-        supported_scope=_unique([clean_brief, *profile.available_capabilities]),
+        supported_scope=supported_scope,
         must_answer_topics=_unique(profile.top_terms[:8]),
         must_refuse_topics=[],
-        requested_tools=list(profile.recommended_tools),
+        requested_tools=requested_tools,
         qa_transcript=transcript,
     )
     return IntakePlan(questions=questions, requirements=requirements)
@@ -187,6 +197,40 @@ def _infer_role(brief: str) -> str:
 
 def _answer(answers: Mapping[str, str], key: str, default: str) -> str:
     return answers.get(key, default).strip() or default
+
+
+def _declines_calculations(answer: str) -> bool:
+    normalized = answer.casefold().strip()
+    return any(
+        phrase in normalized
+        for phrase in (
+            "only descriptive",
+            "descriptive only",
+            "no calculation",
+            "without calculation",
+            "do not calculate",
+            "don't calculate",
+            "not calculate",
+            "no numeric",
+            "no arithmetic",
+        )
+    )
+
+
+def _declines_cross_document_scope(answer: str) -> bool:
+    normalized = answer.casefold().strip()
+    return (
+        normalized.startswith(("no", "do not", "don't"))
+        or any(
+            phrase in normalized
+            for phrase in (
+                "single document",
+                "one document at a time",
+                "separate documents",
+                "independent documents",
+            )
+        )
+    )
 
 
 def _unique(items: list[str]) -> list[str]:
