@@ -99,7 +99,7 @@ def test_intake_rejects_empty_brief(tmp_path: Path) -> None:
 
 def test_intake_respects_descriptive_only_table_scope(tmp_path: Path) -> None:
     (tmp_path / "inventory.csv").write_text(
-        "part_id,quantity,unit_price\\nA-1,12,19.5\\nB-2,3,125.0\\n",
+        "part_id,quantity,unit_price\nA-1,12,19.5\nB-2,3,125.0\n",
         encoding="utf-8",
     )
     profile = profile_folder(tmp_path)
