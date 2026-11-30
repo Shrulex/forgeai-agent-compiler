@@ -49,3 +49,32 @@ jobs:
           retention-days: 30
       - name: Build production container
         run: docker build --tag forgeai-agent-compiler:ci .
+  publish-demo-artifacts:
+    name: Commit deterministic demo preparation artifacts
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download prepared demo bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: forgeai-demo-preparation
+          path: artifacts/demo_preparation
+      - name: Commit reproducible artifacts
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f artifacts/demo_preparation
+          if git diff --cached --quiet; then
+            echo "Demo preparation artifacts are already up to date."
+            exit 0
+          fi
+          git commit -m "docs(demos): commit deterministic preparation artifacts"
+          git push origin HEAD:main
