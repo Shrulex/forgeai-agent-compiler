@@ -62,14 +62,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker run --detach --name forgeai-container-smoke \\
-            --publish 127.0.0.1:10000:10000 forgeai-agent-compiler:ci
+          docker run --detach --name forgeai-container-smoke --publish 127.0.0.1:10000:10000 forgeai-agent-compiler:ci
           cleanup() { docker rm --force forgeai-container-smoke >/dev/null 2>&1 || true; }
           trap cleanup EXIT
           export FORGEAI_HOSTED_URL=http://127.0.0.1:10000
           pytest -q tests/e2e/test_streamlit_workbench.py
-          docker exec forgeai-container-smoke sh -c \\
-            'test -w /app/data && touch /app/data/.container-write-test && rm /app/data/.container-write-test'
+          docker exec forgeai-container-smoke sh -c 'test -w /app/data && touch /app/data/.container-write-test && rm /app/data/.container-write-test'
   publish-demo-artifacts:
     name: Commit deterministic demo preparation artifacts
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
