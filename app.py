@@ -38,6 +38,7 @@ def reset_pipeline() -> None:
     ):
         st.session_state.pop(key, None)
 
+
 uploads = st.file_uploader(
     "Upload your corpus (PDF, CSV, TXT, Markdown)",
     type=["pdf", "csv", "txt", "md", "markdown"],
