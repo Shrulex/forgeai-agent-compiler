@@ -1,0 +1,10 @@
+{
+  "run_id": "a59bbf7619c94f0593237b6bf7bca87a",
+  "runtime_status": "incomplete",
+  "baseline_evaluation_status": "completed",
+  "optimizer_status": "not_run",
+  "optimizer_stop_reason": "token_budget_reached",
+  "error_type": "TypeError",
+  "error": "The run reporter called LLMClient.usage as a function while writing the final manifest; usage is a property. The runner fix is included in PR #34.",
+  "note": "The baseline scorecard is retained for comparison but this run is not an optimized M7 completion result."
+}
