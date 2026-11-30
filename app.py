@@ -27,6 +27,22 @@ from src.workbench import (
 )
 from tool_registry.registry import TOOL_REGISTRY
 
+@st.cache_resource(max_entries=2)
+def _cached_embedding_model():
+    from fastembed import TextEmbedding
+
+    return TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
+
+
+def _create_retriever(dense_enabled: bool) -> HybridRetriever:
+    if dense_enabled:
+        return HybridRetriever(
+            dense_enabled=True,
+            embedding_model=_cached_embedding_model(),
+        )
+    return HybridRetriever(dense_enabled=False)
+
+
 st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
 st.title("ForgeAI Agent Compiler")
 st.caption(
@@ -294,7 +310,7 @@ with factory_tab:
                         question = st.text_input("Ask the compiled agent")
                         ask_disabled = not question.strip() or not use_llm
                         if st.button("Ask", disabled=ask_disabled):
-                            retriever = HybridRetriever(dense_enabled=dense)
+                            retriever = _create_retriever(dense)
                             llm = LLMClient(LLMConfig.from_env())
                             try:
                                 retriever.add_chunks(st.session_state.ingestion.chunks)
@@ -341,7 +357,7 @@ with factory_tab:
                             disabled=not use_llm,
                         ):
                             llm = LLMClient(LLMConfig.from_env())
-                            retriever = HybridRetriever(dense_enabled=dense)
+                            retriever = _create_retriever(dense)
                             try:
                                 retriever.add_chunks(st.session_state.ingestion.chunks)
 
@@ -492,7 +508,7 @@ with chat_tab:
             key="generic_runner_submit",
             disabled=not bool(runner_question.strip()) or not use_llm,
         ):
-            runner_retriever = HybridRetriever(dense_enabled=dense)
+            runner_retriever = _create_retriever(dense)
             runner_llm = LLMClient(LLMConfig.from_env())
             try:
                 runner_retriever.add_chunks(runner_ingestion.chunks)
