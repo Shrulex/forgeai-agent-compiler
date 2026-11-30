@@ -171,9 +171,9 @@ if profile:
             "artifact_paths",
         ):
             st.session_state.pop(key, None)
-        st.rerun()
-
-    req = st.session_state.get("requirements")
+        req = requirements
+    else:
+        req = st.session_state.get("requirements")
     if req:
         st.json(req.model_dump(mode="json"))
         st.subheader("3 · Groundability guard")
