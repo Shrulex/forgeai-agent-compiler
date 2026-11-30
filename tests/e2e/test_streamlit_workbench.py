@@ -90,8 +90,6 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
             page.get_by_text("Test cases generated", exact=True).wait_for(timeout=30_000)
             assert page.get_by_text("24", exact=True).is_visible()
             page.get_by_role("button", name="Compile agent specification").click()
-            page.get_by_text("Agent specification compiled.", exact=True).wait_for(
-                timeout=30_000
-            )
+            page.get_by_text("Agent specification compiled.", exact=True).wait_for(timeout=30_000)
         finally:
             browser.close()
