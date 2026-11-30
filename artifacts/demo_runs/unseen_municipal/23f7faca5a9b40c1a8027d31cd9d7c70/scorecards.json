@@ -1,0 +1,454 @@
+{
+  "test_suite_size": 24,
+  "baseline": {
+    "agent_version": 0,
+    "passed_count": 6,
+    "test_count": 24,
+    "pass_rate": 0.25,
+    "deterministic_pass_rate": 0.7916666666666666,
+    "failure_counts": {
+      "hallucination": 13,
+      "wrong_refusal": 5
+    },
+    "tokens_used": 77429,
+    "average_latency_ms": 24560.732389208333
+  },
+  "selected_best": {
+    "agent_version": 0,
+    "passed_count": 6,
+    "test_count": 24,
+    "pass_rate": 0.25,
+    "deterministic_pass_rate": 0.7916666666666666,
+    "failure_counts": {
+      "hallucination": 13,
+      "wrong_refusal": 5
+    },
+    "tokens_used": 77429,
+    "average_latency_ms": 24560.732389208333
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "agent_version": 0,
+      "pass_rate": 0.25,
+      "deterministic_pass_rate": 0.7916666666666666,
+      "passed_count": 6,
+      "test_count": 24,
+      "total_tokens": 77429,
+      "average_latency_ms": 24560.732389208333,
+      "accepted": true,
+      "pareto_best": true,
+      "failure_counts": {
+        "hallucination": 13,
+        "wrong_refusal": 5
+      },
+      "failures": [
+        {
+          "case_id": "TC-001",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-002",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "A delivery vehicle must display its active loading permit while using a marked commercial bay."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-003",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "Loading bays are reserved for active loading and unloading rather than ordinary passenger parking."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-004",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-005",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-006",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "The freight apron allows a maximum continuous stay of 60 minutes."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-007",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-008",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "Emergency access lanes must remain clear at all times."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-009",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "A service vehicle may use a signed maintenance bay for up to 45 minutes with a valid work order."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-010",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "A maintenance-bay user must display the work-order reference on the dashboard."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-011",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-012",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "A temporary suspension sign identifies the affected curb segment and its effective time."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-013",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-014",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Harborlight City Curbside and Loading Operations This document is a fictional operational companion for the synthetic Harborlight City parking corpus.",
+              "It is not a real ordinance, legal notice, or source of driving advice."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-015",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "808e29217469a013-parking_permits-chunk-0",
+              "067e86b4cb13e730-curbside_operations-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-016",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-017",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-018",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "067e86b4cb13e730-curbside_operations",
+              "808e29217469a013-parking_permits"
+            ],
+            "expected_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "067e86b4cb13e730-curbside_operations-chunk-0",
+              "808e29217469a013-parking_permits-chunk-0"
+            ],
+            "tool_results": []
+          }
+        }
+      ],
+      "diff_patch": "",
+      "rationale": ""
+    }
+  ],
+  "stopped_reason": "token_budget_reached",
+  "total_tokens_including_critic": 77429
+}

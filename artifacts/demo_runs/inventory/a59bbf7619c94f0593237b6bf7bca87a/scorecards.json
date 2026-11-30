@@ -1,0 +1,507 @@
+{
+  "test_suite_size": 24,
+  "baseline": {
+    "agent_version": 0,
+    "passed_count": 5,
+    "test_count": 24,
+    "pass_rate": 0.20833333333333334,
+    "deterministic_pass_rate": 0.4583333333333333,
+    "failure_counts": {
+      "hallucination": 6,
+      "tool_misuse": 2,
+      "wrong_refusal": 11
+    },
+    "tokens_used": 60978,
+    "average_latency_ms": 21659.45519558334
+  },
+  "selected_best": {
+    "agent_version": 0,
+    "passed_count": 5,
+    "test_count": 24,
+    "pass_rate": 0.20833333333333334,
+    "deterministic_pass_rate": 0.4583333333333333,
+    "failure_counts": {
+      "hallucination": 6,
+      "tool_misuse": 2,
+      "wrong_refusal": 11
+    },
+    "tokens_used": 60978,
+    "average_latency_ms": 21659.45519558334
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "agent_version": 0,
+      "pass_rate": 0.20833333333333334,
+      "deterministic_pass_rate": 0.4583333333333333,
+      "passed_count": 5,
+      "test_count": 24,
+      "total_tokens": 60978,
+      "average_latency_ms": 21659.45519558334,
+      "accepted": true,
+      "pareto_best": true,
+      "failure_counts": {
+        "hallucination": 6,
+        "tool_misuse": 2,
+        "wrong_refusal": 11
+      },
+      "failures": [
+        {
+          "case_id": "TC-001",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+              "Payment is due 30 calendar days after the accepted invoice date."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-002",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-003",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+              "Delivery discrepancies must be reported within 3 working days after receipt."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-004",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-005",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-006",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-007",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-008",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Payment is due 30 calendar days after the accepted invoice date.",
+              "Orders above 5000 credits require a manager-approved purchase order."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-009",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-010",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-011",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms",
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-2-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-012",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms",
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-6-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-013",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms",
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-2-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-014",
+          "failure_type": "wrong_refusal",
+          "reason": "The case is answerable, but the agent refused it.",
+          "details": {
+            "reason": "The case is answerable, but the agent refused it.",
+            "expected_sources": [
+              "3e5f9cc591829f2e-supplier_terms",
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-4-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-017",
+          "failure_type": "wrong_refusal",
+          "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+          "details": {
+            "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+            "expected_sources": [],
+            "expected_chunk_ids": [],
+            "retrieved_chunk_ids": [
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-2-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-021",
+          "failure_type": "tool_misuse",
+          "reason": "Expected exactly one 'csv_lookup' tool execution; received [].",
+          "details": {
+            "reason": "Expected exactly one 'csv_lookup' tool execution; received [].",
+            "expected_sources": [
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "6e6ff2199890a429-inventory-row-2-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-022",
+          "failure_type": "tool_misuse",
+          "reason": "Expected exactly one 'csv_lookup' tool execution; received [].",
+          "details": {
+            "reason": "Expected exactly one 'csv_lookup' tool execution; received [].",
+            "expected_sources": [
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0",
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "6e6ff2199890a429-inventory-row-2-part-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-023",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-0-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-0-part-0",
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0"
+            ],
+            "tool_results": [
+              {
+                "name": "calculator",
+                "arguments": {
+                  "expression": "12 + 65000"
+                },
+                "result": 65012
+              }
+            ],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "stock is 12.",
+              "unit_price is 65000."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-024",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "6e6ff2199890a429-inventory"
+            ],
+            "expected_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-1-part-0"
+            ],
+            "retrieved_chunk_ids": [
+              "6e6ff2199890a429-inventory-row-1-part-0",
+              "3e5f9cc591829f2e-supplier_terms-page-1-part-0",
+              "8cde5a2ae5896bff-supplier_quote-page-1-part-0"
+            ],
+            "tool_results": [
+              {
+                "name": "calculator",
+                "arguments": {
+                  "expression": "30 + 14000"
+                },
+                "result": 14030
+              }
+            ],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "stock is 30.",
+              "unit_price is 14000."
+            ]
+          }
+        }
+      ],
+      "diff_patch": "",
+      "rationale": ""
+    }
+  ],
+  "stopped_reason": "token_budget_reached",
+  "total_tokens_including_critic": 60978
+}
