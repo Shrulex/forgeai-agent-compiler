@@ -15,7 +15,8 @@ def test_render_deploy_requires_owner_managed_secrets_and_health_check() -> None
     assert "${{ secrets.RENDER_SERVICE_ID }}" in workflow
     assert "/_stcore/health" in workflow
     assert "refs/heads/main" in workflow
-    assert "api.render.com/v1/services/" in workflow
+    assert 'base_url = "https://api.render.com/v1"' in workflow
+    assert 'f"{base_url}/services/{service_id}/deploys"' in workflow
     assert "api_key =" in workflow
     assert '"commitId": os.environ["COMMIT_SHA"]' in workflow
     assert '"clearCache":' in workflow

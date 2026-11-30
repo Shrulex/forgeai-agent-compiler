@@ -82,6 +82,7 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
                 "Build an inventory assistant that answers stock and price questions "
                 "and calculates totals from the supplied inventory table."
             )
+            page.get_by_role("textbox", name="Agent brief").press("Control+Enter")
             profile_button = page.get_by_role("button", name="Profile corpus")
             try:
                 profile_button.wait_for(state="visible", timeout=15_000)
