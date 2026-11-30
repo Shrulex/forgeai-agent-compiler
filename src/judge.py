@@ -368,7 +368,10 @@ class HybridJudge:
                         order_a=verdict,
                         order_b=verdict,
                         passed=verdict == "YES",
-                        rationale="Deterministic normalized-text fallback; no semantic judge configured.",
+                        rationale=(
+                            "Deterministic normalized-text fallback; "
+                            "no semantic judge configured."
+                        ),
                     )
                 )
                 continue

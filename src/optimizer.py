@@ -356,7 +356,10 @@ def _default_rule(failure_type: FailureType) -> tuple[str, str]:
         "hallucination": (
             "Before answering, verify that each material claim is entailed by retrieved "
             "evidence or an executed enabled tool. If evidence is missing, return UNSUPPORTED.",
-            "Strengthen evidence entailment and remove unsupported claims; set temperature to zero.",
+            (
+                "Strengthen evidence entailment and remove unsupported claims; "
+                "set temperature to zero."
+            ),
         ),
         "wrong_refusal": (
             "When retrieved evidence directly supports a request within the declared scope, "
@@ -412,7 +415,10 @@ def _critic_rule(
             [
                 {
                     "role": "system",
-                    "content": "You are a conservative prompt critic. Follow the target block exactly.",
+                    "content": (
+                        "You are a conservative prompt critic. "
+                        "Follow the target block exactly."
+                    ),
                 },
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
             ],
