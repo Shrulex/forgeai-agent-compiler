@@ -245,7 +245,8 @@ def test_eval_generator_writes_a_versioned_json_artifact(tmp_path: Path) -> None
     )
 
     payload = json.loads(destination.read_text(encoding="utf-8"))
-    assert payload["version"] == "1.0"
+    assert payload["version"] == "1.1"
+    assert payload["prompt_version"] == "2"
     assert payload["generated_before_agent"] is True
     assert len(payload["cases"]) == 24
     assert payload["category_counts"] == suite.category_counts
