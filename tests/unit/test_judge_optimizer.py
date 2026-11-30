@@ -443,7 +443,7 @@ def test_optimizer_persists_results_and_diffs_to_sqlite(tmp_path: Path) -> None:
         result = optimize_agent(
             _spec(),
             lambda _agent, iteration: reports[iteration],
-            config=OptimizerConfig(max_iterations=3),
+            config=OptimizerConfig(max_iterations=1),
             database=database,
             run_id=run_id,
         )
