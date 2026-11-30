@@ -68,9 +68,7 @@ def conduct_intake(
     role = _infer_role(clean_brief)
     supported_scope = _unique([clean_brief, *profile.available_capabilities])
     if _declines_cross_document_scope(answer_map.get("cross_document", "")):
-        supported_scope = [
-            item for item in supported_scope if item != "multi_document_synthesis"
-        ]
+        supported_scope = [item for item in supported_scope if item != "multi_document_synthesis"]
 
     requested_tools = list(profile.recommended_tools)
     if _declines_calculations(answer_map.get("tabular_scope", "")):
@@ -219,16 +217,13 @@ def _declines_calculations(answer: str) -> bool:
 
 def _declines_cross_document_scope(answer: str) -> bool:
     normalized = answer.casefold().strip()
-    return (
-        normalized.startswith(("no", "do not", "don't"))
-        or any(
-            phrase in normalized
-            for phrase in (
-                "single document",
-                "one document at a time",
-                "separate documents",
-                "independent documents",
-            )
+    return normalized.startswith(("no", "do not", "don't")) or any(
+        phrase in normalized
+        for phrase in (
+            "single document",
+            "one document at a time",
+            "separate documents",
+            "independent documents",
         )
     )
 
