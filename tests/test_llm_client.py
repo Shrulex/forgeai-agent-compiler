@@ -187,6 +187,19 @@ def test_from_env_loads_local_dotenv_file(monkeypatch, tmp_path) -> None:
     assert config.providers["groq"].api_key == "local-test-token"
 
 
+def test_from_env_uses_default_model_when_environment_variable_is_empty(monkeypatch) -> None:
+    from src import llm_client
+
+    monkeypatch.setenv("PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.setenv("GROQ_MODEL", "")
+    monkeypatch.setattr(llm_client, "_load_streamlit_secrets", lambda: {})
+
+    config = LLMConfig.from_env()
+
+    assert config.providers["groq"].model == "openai/gpt-oss-20b"
+
+
 def test_from_env_reads_streamlit_cloud_secrets(monkeypatch) -> None:
     from src import llm_client
 
