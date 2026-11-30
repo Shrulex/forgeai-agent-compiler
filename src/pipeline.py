@@ -115,15 +115,9 @@ def compile_project(
             if auto_answer:
                 for question in question_plan.questions:
                     defaults = {
-                        "tabular_scope": (
-                            "Include descriptive lookups and numeric calculations."
-                        ),
-                        "cross_document": (
-                            "Yes, combine evidence across documents when needed."
-                        ),
-                        "empty_docs": (
-                            "Exclude files without extractable text."
-                        ),
+                        "tabular_scope": ("Include descriptive lookups and numeric calculations."),
+                        "cross_document": ("Yes, combine evidence across documents when needed."),
+                        "empty_docs": ("Exclude files without extractable text."),
                     }
                     selected_answers.setdefault(
                         question.id,
@@ -153,8 +147,7 @@ def compile_project(
                     {
                         **requirements.model_dump(mode="json"),
                         "coverage_matrix": [
-                            item.model_dump(mode="json")
-                            for item in groundability.coverage_matrix
+                            item.model_dump(mode="json") for item in groundability.coverage_matrix
                         ],
                     },
                     indent=2,
@@ -266,9 +259,7 @@ def compile_project(
                 "optimizer_rounds": (
                     max(0, len(optimizer_result.iterations) - 1) if optimizer_result else 0
                 ),
-                "artifacts": sorted(
-                    path.name for path in destination.iterdir() if path.is_file()
-                ),
+                "artifacts": sorted(path.name for path in destination.iterdir() if path.is_file()),
             }
             (destination / "pipeline_summary.json").write_text(
                 json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
