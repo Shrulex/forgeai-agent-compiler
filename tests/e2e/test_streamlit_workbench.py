@@ -120,10 +120,12 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             status_widget = page.locator('[data-testid="stStatusWidget"]')
             if status_widget.count():
                 status_widget.wait_for(state="hidden", timeout=30_000)
-            page.get_by_role("textbox", name="Agent brief").fill(
+            brief_input = page.get_by_role("textbox", name="Agent brief")
+            brief_input.fill(
                 "Build an inventory assistant that answers stock and price questions "
                 "and calculates totals from the supplied inventory table."
             )
+            brief_input.press("Control+Enter")
             profile_button = page.get_by_role("button", name="Profile corpus")
             try:
                 profile_button.wait_for(timeout=30_000)
