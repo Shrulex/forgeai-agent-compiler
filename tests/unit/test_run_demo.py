@@ -13,7 +13,7 @@ def test_demo_runner_rejects_unknown_domain(tmp_path) -> None:
 
 
 def test_demo_runner_requires_prepared_immutable_artifacts(tmp_path) -> None:
-    with pytest.raises(FileNotFoundError, match="prepare first"):
+    with pytest.raises(FileNotFoundError, match="scripts\\.prepare_demos first"):
         load_demo_inputs("policy", tmp_path)
 
 
