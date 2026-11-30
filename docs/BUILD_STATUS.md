@@ -14,7 +14,7 @@ This tracker separates implementation, automated test evidence, live provider ev
 | M5 — Hybrid judge, optimizer, reporter | Implemented | Deterministic and semantic judging, targeted prompt/config patches, bounded three-round optimizer, regression protection, scorecards, and audit output. |
 | M6 — Streamlit workbench | Implemented | Four-tab workbench, built-in corpus selector, manual multi-file upload, AppTest, and Playwright browser acceptance. |
 | M7 — Demonstrations | Preparation implemented; optimized acceptance pending | Baseline scorecards exist: HR 9/24 (37.5%, 72,638 tokens), procurement 5/24 (20.8%, 60,978 tokens), municipal 6/24 (25%, 77,429 tokens). All three baseline runs stopped before optimization because the 32k token budget was too small. PR #34 fixed the LLM usage-property crash and raised the budget. The next run hit Groq HTTP 429 after the three baselines had consumed 211,045 tokens, exceeding the published 200k/day Free quota. PR #35 improves fact extraction, refusal-topic generation, mandatory tool rules, and manual one-demo-at-a-time quota-safe runs. |
-| M8 — Hosting | Render service created and reports live | Render Docker build/deploy reached live. Hosted health and browser acceptance run in main CI. The Render service still needs its own GROQ_API_KEY secret for live model calls. |
+| M8 — Hosting | Render service live; hosted browser acceptance pending | Docker permission fix is deployed and the non-root container smoke test passes locally in CI. The first hosted browser run still timed out waiting for the page heading after 30 seconds; PR #35 adds three retries and page diagnostics. The Render service still needs its own GROQ_API_KEY secret for live model calls. |
 
 ## Automated acceptance matrix
 
