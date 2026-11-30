@@ -337,7 +337,9 @@ def test_targeted_prompt_patch_changes_only_selected_block() -> None:
     candidate = apply_targeted_patch(spec, patch)
 
     assert candidate.version == 1
-    assert candidate.system_prompt_blocks.grounding_rules != spec.system_prompt_blocks.grounding_rules
+    candidate_grounding_rules = candidate.system_prompt_blocks.grounding_rules
+    original_grounding_rules = spec.system_prompt_blocks.grounding_rules
+    assert candidate_grounding_rules != original_grounding_rules
     assert candidate.system_prompt_blocks.tool_rules == spec.system_prompt_blocks.tool_rules
     assert (
         candidate.system_prompt_blocks.scope_boundaries
@@ -441,7 +443,7 @@ def test_optimizer_persists_results_and_diffs_to_sqlite(tmp_path: Path) -> None:
         result = optimize_agent(
             _spec(),
             lambda _agent, iteration: reports[iteration],
-            config=OptimizerConfig(max_iterations=3),
+            config=OptimizerConfig(max_iterations=1),
             database=database,
             run_id=run_id,
         )

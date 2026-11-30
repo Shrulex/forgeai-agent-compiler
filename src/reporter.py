@@ -38,7 +38,10 @@ def build_final_report(result: OptimizerResult) -> str:
         "",
         "## Iteration scorecards",
         "",
-        "| Iteration | Agent | Passed | Pass rate | Deterministic | Accepted | Pareto best | Tokens |",
+        (
+            "| Iteration | Agent | Passed | Pass rate | "
+            "Deterministic | Accepted | Pareto best | Tokens |"
+        ),
         "|---:|---:|---:|---:|---:|---|---|---:|",
     ]
     for item in result.iterations:
@@ -55,7 +58,10 @@ def build_final_report(result: OptimizerResult) -> str:
             "",
             "## Tool hygiene",
             "",
-            "Only the tools listed below are enabled in the best agent. Each has a written justification.",
+            (
+                "Only the tools listed below are enabled in the best agent. "
+                "Each has a written justification."
+            ),
             *(enabled or ["- No tools are enabled."]),
             "",
             "## Applied unified diffs",
@@ -99,9 +105,14 @@ def build_final_report(result: OptimizerResult) -> str:
         [
             "## Interpretation",
             "",
-            "The best agent is selected using the aggregate pass rate with a no-regression gate. "
-            "The Pareto frontier also tracks deterministic pass rate, token usage, and latency. "
-            "Unresolved cases are reported explicitly; they are not silently removed from the suite.",
+            (
+                "The best agent is selected using the aggregate pass rate "
+                + "with a no-regression gate. "
+                + "The Pareto frontier also tracks deterministic pass rate, "
+                + "token usage, and latency. "
+                + "Unresolved cases are reported explicitly; "
+                + "they are not silently removed from the suite."
+            ),
             "",
         ]
     )

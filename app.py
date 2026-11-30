@@ -24,6 +24,7 @@ st.caption(
     "Build, ground, compile and query a document-specific agent through the compiler pipeline."
 )
 
+
 def reset_pipeline() -> None:
     for key in (
         "root",
