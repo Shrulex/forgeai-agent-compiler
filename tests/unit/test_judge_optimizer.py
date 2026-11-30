@@ -297,6 +297,7 @@ def test_hybrid_judge_checks_expected_tool_execution_name_and_count() -> None:
     assert passed.passed is True
     assert failed.failure_type == "tool_misuse"
 
+
 def test_hybrid_judge_rejects_wrong_tool_arguments() -> None:
     case = _case(
         expected_tool="calculator",
@@ -317,6 +318,7 @@ def test_hybrid_judge_rejects_wrong_tool_arguments() -> None:
     assert result.passed is False
     assert result.failure_type == "tool_misuse"
     assert "arguments" in result.details["reason"]
+
 
 def test_failure_classifier_groups_only_failed_test_results() -> None:
     report = _report(2, total=4, failure_type="retrieval_miss")
