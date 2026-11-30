@@ -1,0 +1,3 @@
+# Expense Reimbursement Policy
+
+Business travel expenses require manager approval before booking. Reimbursement claims must be submitted within 30 calendar days of the expense. Receipts are required for expenses above 500 rupees. Taxi fares are reimbursed when public transport is unavailable or impractical. Meal expenses during approved business travel are reimbursable within the daily allowance. Personal purchases are not reimbursed. Claims are submitted through the finance portal. Duplicate claims are rejected. Finance reviews complete claims within ten working days. The reimbursement status is visible in the finance portal.

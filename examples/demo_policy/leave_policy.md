@@ -1,0 +1,3 @@
+# Leave Policy
+
+Annual leave entitlement is 18 working days per calendar year. Employees must request leave at least five working days in advance. Manager approval is required before leave is confirmed. Leave requests are submitted through the HR portal. Unused annual leave may carry forward up to five days, subject to manager approval. Sick leave entitlement is six working days per year. A medical certificate is required for sick leave exceeding two consecutive working days. Public holidays are listed in the company holiday calendar. Part-time employees receive leave on a prorated basis. Leave balances are available in the HR portal.
