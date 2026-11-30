@@ -86,7 +86,7 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
             try:
                 profile_button.wait_for(state="visible", timeout=15_000)
             except Exception as exc:
-                pytest.fail(
+                raise AssertionError(
                     "Profile action did not appear after upload and brief entry. "
                     f"Visible page text: {page.locator('body').inner_text()[:2500]}"
                 ) from exc
