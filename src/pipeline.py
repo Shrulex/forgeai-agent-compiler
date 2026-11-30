@@ -191,7 +191,7 @@ def compile_project(
                     def evaluator(candidate: AgentSpec, _iteration: int):
                         candidate_path = destination / f"agent_v{candidate.version}.json"
                         candidate_path.write_text(
-                            candidate.to_json() + "\\n",
+                            candidate.to_json() + "\n",
                             encoding="utf-8",
                         )
                         return evaluate_agent_spec(
