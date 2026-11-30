@@ -78,8 +78,9 @@ def test_cli_compile_only_writes_versioned_audit_artifacts(tmp_path: Path) -> No
     assert "coverage_matrix" in requirements
     assert len(suite["cases"]) == 24
     assert suite["category_counts"] == {
+        "multi_doc_synthesis": 4,
         "near_miss_refusal": 6,
-        "single_doc_factual": 14,
+        "single_doc_factual": 10,
         "tool_triggering": 4,
     }
     assert agent["eval_case_count"] == 24
