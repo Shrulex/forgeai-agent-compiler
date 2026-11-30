@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://forgeai-agent-compiler-bj0a.onrender.com"><strong>🚀 Open the live ForgeAI workbench</strong></a>
+  · <a href="LIVE_DEMO.url">Windows desktop shortcut</a>
   · <a href="LIVE_DEMO.md">Live demo guide</a>
   · <a href="docs/PROJECT_REPORT.md">First-person project report</a>
 </p>
