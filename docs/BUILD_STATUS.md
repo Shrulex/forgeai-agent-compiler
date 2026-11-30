@@ -34,7 +34,7 @@ Required configuration:
 
 The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits scorecards and audit files under artifacts/demo_runs/. It is manual-only; on Groq Free, run one demo per quota window with one optimizer round.
 
-The workflow is manual-only to avoid repeatedly consuming the provider quota on code pushes. It defaults to the HR Policy demo and one optimizer round. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
+The workflow does not run on every code push. It defaults to the HR Policy demo and one optimizer round for manual runs, and schedules one unfinished required domain per day at 00:15 UTC. It stops scheduled model work once all three completed manifests exist. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
 
 An earlier 404 caused by an empty model environment value was fixed in PR #32. The later baseline runs generated scorecards but stopped at token_budget_reached, and the report writer was corrected in PR #34. A subsequent rerun received HTTP 429 after the three baseline reports totalled 211,045 tokens, above Groq Free's published 200,000-token/day allowance for GPT-OSS 20B. PR #35 adds conservative pacing, explicit quota diagnostics, and evaluation-case/tool-prompt corrections. M7 remains open until one optimized run per domain completes.
 
