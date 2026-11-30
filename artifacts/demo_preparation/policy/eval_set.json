@@ -12,7 +12,7 @@
     {
       "id": "TC-001",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Passwords contain least twelve characters?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding twelve characters?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -30,7 +30,7 @@
     {
       "id": "TC-002",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Access sensitive files restricted authorized?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding restricted authorized staff?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -48,7 +48,7 @@
     {
       "id": "TC-003",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Employees report suspected phishing security?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding report suspected phishing security team?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -66,7 +66,7 @@
     {
       "id": "TC-004",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to devices approved endpoint protection?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding approved endpoint protection?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -84,7 +84,7 @@
     {
       "id": "TC-005",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Data exports documented business justification?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding documented business justification?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -102,7 +102,7 @@
     {
       "id": "TC-006",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Shared accounts prohibited unless an?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding approved?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -120,7 +120,7 @@
     {
       "id": "TC-007",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Employees lock workstation when unattended?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding lock workstation when unattended?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -138,7 +138,7 @@
     {
       "id": "TC-008",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Security incidents be reported through?",
+      "question": "What does the source say about multi-factor authentication accounts, and what does it require regarding be reported through incident portal?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -156,7 +156,7 @@
     {
       "id": "TC-009",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Access sensitive files restricted authorized?",
+      "question": "What does the source say about twelve characters, and what does it require regarding restricted authorized staff?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -174,7 +174,7 @@
     {
       "id": "TC-010",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Employees report suspected phishing security?",
+      "question": "What does the source say about twelve characters, and what does it require regarding report suspected phishing security team?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -192,7 +192,7 @@
     {
       "id": "TC-011",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to devices approved endpoint protection?",
+      "question": "What does the source say about twelve characters, and what does it require regarding approved endpoint protection?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -210,7 +210,7 @@
     {
       "id": "TC-012",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Data exports documented business justification?",
+      "question": "What does the source say about twelve characters, and what does it require regarding documented business justification?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -228,7 +228,7 @@
     {
       "id": "TC-013",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Business travel expenses manager approval.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and manager approval before booking.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
@@ -248,7 +248,7 @@
     {
       "id": "TC-014",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Reimbursement claims be submitted within.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and be submitted within 30 calendar.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
@@ -268,7 +268,7 @@
     {
       "id": "TC-015",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Receipts required expenses above 500.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and Receipts expenses above 500 rupees.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
@@ -288,7 +288,7 @@
     {
       "id": "TC-016",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Taxi fares reimbursed when public.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and unavailable impractical.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
@@ -308,7 +308,7 @@
     {
       "id": "TC-017",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Meal expenses during approved business.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and Meal expenses during approved business.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
@@ -328,7 +328,7 @@
     {
       "id": "TC-018",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Personal purchases not reimbursed.",
+      "question": "Compare the two sources' information about multi-factor authentication accounts and Personal purchases not reimbursed.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",

@@ -12,7 +12,7 @@
     {
       "id": "TC-001",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to dispatch coordinator confirms delivery address?",
+      "question": "What does the source say about selected, and what does it require regarding dispatch coordinator confirms delivery address?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -30,7 +30,7 @@
     {
       "id": "TC-002",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to Urgent orders prioritized ahead standard?",
+      "question": "What does the source say about selected, and what does it require regarding Urgent orders prioritized ahead standard?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -48,7 +48,7 @@
     {
       "id": "TC-003",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to A dispatch record includes an?",
+      "question": "What does the source say about selected, and what does it require regarding an order identifier destination assigned?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -66,7 +66,7 @@
     {
       "id": "TC-004",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to Drivers acknowledge assigned route before?",
+      "question": "What does the source say about selected, and what does it require regarding acknowledge assigned route before departure?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -84,7 +84,7 @@
     {
       "id": "TC-005",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to Delivery completion recorded receiver confirms?",
+      "question": "What does the source say about selected, and what does it require regarding recorded receiver confirms shipment?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -102,7 +102,7 @@
     {
       "id": "TC-006",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to Delayed deliveries be reported regional?",
+      "question": "What does the source say about selected, and what does it require regarding be reported regional coordinator?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -120,7 +120,7 @@
     {
       "id": "TC-007",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to A route change coordinator approval?",
+      "question": "What does the source say about selected, and what does it require regarding coordinator approval?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -138,7 +138,7 @@
     {
       "id": "TC-008",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to dispatch team reviews unresolved deliveries?",
+      "question": "What does the source say about selected, and what does it require regarding dispatch team reviews unresolved deliveries?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -156,7 +156,7 @@
     {
       "id": "TC-009",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about Dispatch orders assigned a regional, and what related requirement applies to Customer delivery notes attached order?",
+      "question": "What does the source say about selected, and what does it require regarding Customer delivery notes attached order?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -174,7 +174,7 @@
     {
       "id": "TC-010",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about dispatch coordinator confirms delivery address, and what related requirement applies to Urgent orders prioritized ahead standard?",
+      "question": "What does the source say about dispatch coordinator confirms delivery address, and what does it require regarding Urgent orders prioritized ahead standard?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -192,7 +192,7 @@
     {
       "id": "TC-011",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about dispatch coordinator confirms delivery address, and what related requirement applies to A dispatch record includes an?",
+      "question": "What does the source say about dispatch coordinator confirms delivery address, and what does it require regarding an order identifier destination assigned?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -210,7 +210,7 @@
     {
       "id": "TC-012",
       "category": "single_doc_factual",
-      "question": "What rule does the source give about dispatch coordinator confirms delivery address, and what related requirement applies to Drivers acknowledge assigned route before?",
+      "question": "What does the source say about dispatch coordinator confirms delivery address, and what does it require regarding acknowledge assigned route before departure?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide"
@@ -228,7 +228,7 @@
     {
       "id": "TC-013",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and Drivers complete a vehicle inspection.",
+      "question": "Compare the two sources' information about selected and complete a vehicle inspection before.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
@@ -248,7 +248,7 @@
     {
       "id": "TC-014",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and Brake defects be reported before.",
+      "question": "Compare the two sources' information about selected and be reported before a vehicle.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
@@ -268,7 +268,7 @@
     {
       "id": "TC-015",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and Tyres meet inspection standard stated.",
+      "question": "Compare the two sources' information about selected and meet inspection standard stated maintenance.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
@@ -288,7 +288,7 @@
     {
       "id": "TC-016",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and A vehicle an unresolved critical.",
+      "question": "Compare the two sources' information about selected and out service.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
@@ -308,7 +308,7 @@
     {
       "id": "TC-017",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and Drivers follow posted speed limits.",
+      "question": "Compare the two sources' information about selected and follow posted speed limits applicable.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
@@ -328,7 +328,7 @@
     {
       "id": "TC-018",
       "category": "multi_doc_synthesis",
-      "question": "Compare the two sources' information about Dispatch orders assigned a regional and Rest breaks be recorded driver.",
+      "question": "Compare the two sources' information about selected and be recorded driver log.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "1c42da25a76160db-dispatch_guide",
