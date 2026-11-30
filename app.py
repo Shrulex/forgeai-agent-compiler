@@ -18,7 +18,11 @@ from src.profiler import profile_folder
 from src.reporter import write_optimizer_artifacts
 from src.retriever import HybridRetriever
 from src.runtime import AgentRuntime
-from src.workbench import allocate_upload_path, evaluate_agent_spec
+from src.workbench import (
+    allocate_upload_path,
+    cleanup_workbench_directory,
+    evaluate_agent_spec,
+)
 
 st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
 st.title("ForgeAI Agent Compiler")
@@ -29,7 +33,10 @@ st.caption(
 
 
 def reset_pipeline() -> None:
-    """Clear all project state so a new corpus cannot reuse stale artifacts."""
+    """Clear all project state and remove temporary corpus data."""
+    previous_root = st.session_state.get("root")
+    if previous_root:
+        cleanup_workbench_directory(previous_root)
     for key in (
         "root",
         "brief",
@@ -122,6 +129,11 @@ if profile:
         )
         refusal_topics = st.text_area(
             "Topics the agent must always refuse (one per line)", value=""
+        )
+        selected_tools = st.multiselect(
+            "Requested tools (only evidence-justified tools will be enabled)",
+            options=profile.recommended_tools,
+            default=profile.recommended_tools,
         )
         submitted = st.form_submit_button("Confirm requirements")
     if submitted:
