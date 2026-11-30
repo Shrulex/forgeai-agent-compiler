@@ -9,6 +9,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from scripts.prepare_demos import DEMO_CONFIGS, REPO_ROOT
+
 from src.db import Database
 from src.eval_gen import EvalSet
 from src.generator import AgentSpec
@@ -18,7 +20,6 @@ from src.optimizer import OptimizerConfig, OptimizerResult, optimize_agent
 from src.profiler import CorpusProfile
 from src.reporter import write_optimizer_artifacts
 from src.retriever import HybridRetriever
-from scripts.prepare_demos import DEMO_CONFIGS, REPO_ROOT
 from src.workbench import evaluate_agent_spec
 
 
