@@ -417,7 +417,7 @@ def _critic_rule(
                     "role": "system",
                     "content": (
                         "You are a conservative prompt critic. "
-                        "Follow the target block exactly."
+                        + "Follow the target block exactly."
                     ),
                 },
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
