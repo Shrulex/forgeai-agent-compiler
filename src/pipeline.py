@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 
 from src.db import Database
 from src.eval_gen import EvalSet, generate_eval_set
@@ -73,7 +73,8 @@ def compile_project(
         raise NotADirectoryError(f"Documents folder does not exist: {source_root}")
     if evaluate and llm is None:
         raise ValueError(
-            "Full compilation requires an LLM client; use compile-only mode for offline compilation."
+            "Full compilation requires an LLM client; use compile-only mode "
+            "for offline compilation."
         )
     if max_iterations < 0 or max_iterations > 3:
         raise ValueError("max_iterations must be between zero and three")
