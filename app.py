@@ -113,9 +113,7 @@ if profile:
     with st.form("requirements"):
         answers = {}
         for question in plan.questions:
-            answers[question.id] = st.text_input(
-                question.question, help=question.reason
-            )
+            answers[question.id] = st.text_input(question.question, help=question.reason)
         audience = st.text_input("Audience", value="General users")
         tone = st.text_input("Response tone", value="Clear and factual")
         extra_topics = st.text_area(
@@ -327,10 +325,7 @@ if profile:
                         m4.metric("Judge tokens", optimization.total_tokens)
                         st.write("Stop reason:", optimization.stopped_reason)
                         st.dataframe(
-                            [
-                                item.model_dump(mode="json")
-                                for item in optimization.iterations
-                            ],
+                            [item.model_dump(mode="json") for item in optimization.iterations],
                             use_container_width=True,
                         )
                         artifact_names = {
