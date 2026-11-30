@@ -215,7 +215,11 @@ def _ingest_one(
         warnings.extend(pdf_warnings)
         extracted_text = "\n\n".join(text for _, text in page_texts if text.strip())
         for page_number, page_text in page_texts:
+            page_heading = _first_pdf_heading(page_text)
             for part_index, part in enumerate(chunk_text(page_text, chunk_size, overlap)):
+                metadata: dict[str, Any] = {"page": page_number, "file_type": "pdf"}
+                if page_heading:
+                    metadata["page_heading"] = page_heading
                 chunks.append(
                     DocumentChunk(
                         chunk_id=f"{doc_id}-page-{page_number}-part-{part_index}",
@@ -223,7 +227,7 @@ def _ingest_one(
                         source_path=relative_path,
                         text=part,
                         chunk_index=len(chunks),
-                        metadata={"page": page_number, "file_type": "pdf"},
+                        metadata=metadata,
                     )
                 )
     else:
@@ -270,6 +274,18 @@ def _ingest_one(
         warnings=warnings,
     )
     return record, chunks
+
+
+def _first_pdf_heading(page_text: str) -> str | None:
+    """Return a short, heading-like first PDF line for evaluation metadata."""
+
+    lines = [re.sub(r"\\s+", " ", line).strip() for line in page_text.splitlines()]
+    first = next((line for line in lines if line), "")
+    if not first or len(first.split()) > 10 or re.search(r"[.!?]\\s*$", first):
+        return None
+    if not any(character.isalpha() for character in first):
+        return None
+    return first
 
 
 def _extract_pdf(path: Path) -> tuple[list[tuple[int, str]], int, int, list[str]]:
