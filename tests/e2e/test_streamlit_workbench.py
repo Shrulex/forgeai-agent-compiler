@@ -79,9 +79,7 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             page.get_by_role("heading", name="Evaluation and Diff Audit").wait_for()
             page.get_by_role("tab", name="1 · Factory Compiler").click()
             assert page.get_by_text("Upload your corpus", exact=False).is_visible()
-            file_input = page.locator(
-                '[data-testid="stFileUploaderDropzone"] input[type="file"]'
-            )
+            file_input = page.locator('[data-testid="stFileUploaderDropzone"] input[type="file"]')
             file_input.set_input_files(
                 [
                     str(inventory_csv),
@@ -124,8 +122,6 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             page.get_by_role("button", name="Compile agent specification").click()
             page.get_by_text("Agent specification compiled.", exact=True).wait_for(timeout=30_000)
             page.set_viewport_size({"width": 390, "height": 844})
-            assert page.evaluate(
-                "document.documentElement.scrollWidth <= window.innerWidth"
-            )
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         finally:
             browser.close()
