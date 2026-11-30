@@ -123,8 +123,8 @@ jobs:
               if response.status != 200:
                   raise SystemExit(f"Health endpoint returned HTTP {response.status}.")
               print(f"ForgeAI health check passed: {health_url}")
-              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                  output.write(f"service_url={service_url}\\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"service_url={service_url}\n")
           PY
 
       - name: Check out the deployed commit
