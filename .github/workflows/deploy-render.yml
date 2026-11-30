@@ -16,7 +16,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
       RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
@@ -30,6 +30,7 @@ jobs:
           test -n "$RENDER_SERVICE_ID" || { echo "::error::Add the RENDER_SERVICE_ID repository secret."; exit 1; }
 
       - name: Trigger deploy and verify health
+        id: deploy
         shell: bash
         run: |
           python - <<'PY'
@@ -122,4 +123,22 @@ jobs:
               if response.status != 200:
                   raise SystemExit(f"Health endpoint returned HTTP {response.status}.")
               print(f"ForgeAI health check passed: {health_url}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"service_url={service_url}\n")
           PY
+
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+      - name: Set up Python for hosted browser acceptance
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install remote browser test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify the live workbench with a real browser
+        env:
+          FORGEAI_HOSTED_URL: ${{ steps.deploy.outputs.service_url }}
+        run: pytest -q tests/e2e/test_streamlit_workbench.py
