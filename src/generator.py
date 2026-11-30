@@ -240,7 +240,7 @@ def _concrete_refusal_topics(requirements: IntakeRequirements) -> list[str]:
     ]
     result: list[str] = []
     for item in candidates:
-        normalized = re.sub(r"[_\\W]+", " ", item.casefold()).strip()
+        normalized = re.sub(r"[_\W]+", " ", item.casefold()).strip()
         if not normalized or normalized in generic:
             continue
         if normalized.startswith("any request without evidence"):
