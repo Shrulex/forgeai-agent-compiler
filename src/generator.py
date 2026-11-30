@@ -276,7 +276,8 @@ def _mandatory_tool_use_rules(tools: list[ToolBinding]) -> list[str]:
     if "calculator" in enabled:
         rules.append(
             "Whenever a request asks for arithmetic or a derived numeric result, you MUST call "
-            "calculator. Do not calculate totals, differences, percentages, or other arithmetic mentally."
+            "calculator. Do not calculate totals, differences, percentages, "
+            "or other arithmetic mentally."
         )
     return rules
 
