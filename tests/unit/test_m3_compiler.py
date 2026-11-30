@@ -268,9 +268,7 @@ def test_eval_generator_respects_disabled_cross_document_scope(tmp_path: Path) -
     requirements = requirements.model_copy(
         update={
             "supported_scope": [
-                item
-                for item in requirements.supported_scope
-                if item != "multi_document_synthesis"
+                item for item in requirements.supported_scope if item != "multi_document_synthesis"
             ]
         }
     )
