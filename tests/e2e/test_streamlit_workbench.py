@@ -67,14 +67,37 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
         browser = playwright.chromium.launch()
         try:
             page = browser.new_page()
+            page.set_viewport_size({"width": 1280, "height": 800})
             page.goto(streamlit_url, wait_until="domcontentloaded", timeout=30_000)
             page.get_by_role("heading", name="ForgeAI Agent Compiler").wait_for(
                 state="visible",
                 timeout=30_000,
             )
+            tabs = page.locator('[data-baseweb="tab"]')
+            assert tabs.count() == 4
+            page.get_by_role("tab", name="2 · Evaluation & Diff Audit").click()
+            page.get_by_role("heading", name="Evaluation and Diff Audit").wait_for()
+            page.get_by_role("tab", name="1 · Factory Compiler").click()
             assert page.get_by_text("Upload your corpus", exact=False).is_visible()
-            page.locator('input[type="file"]').first.set_input_files(str(inventory_csv))
+            file_input = page.locator(
+                '[data-testid="stFileUploaderDropzone"] input[type="file"]'
+            )
+            file_input.set_input_files(
+                [
+                    str(inventory_csv),
+                    {
+                        "name": "stock_notes.txt",
+                        "mimeType": "text/plain",
+                        "buffer": (
+                            b"Inventory transfer requests require an approved receiving site.\\n"
+                            b"Damaged stock must be isolated before reconciliation.\\n"
+                            b"Cycle counts are recorded against the part identifier.\\n"
+                        ),
+                    },
+                ]
+            )
             page.get_by_text("inventory.csv", exact=False).wait_for(timeout=30_000)
+            page.get_by_text("stock_notes.txt", exact=False).wait_for(timeout=30_000)
             status_widget = page.locator('[data-testid="stStatusWidget"]')
             if status_widget.count():
                 status_widget.wait_for(state="hidden", timeout=30_000)
@@ -100,5 +123,9 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
             page.get_by_text("Test cases generated", exact=True).wait_for(timeout=30_000)
             page.get_by_role("button", name="Compile agent specification").click()
             page.get_by_text("Agent specification compiled.", exact=True).wait_for(timeout=30_000)
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate(
+                "document.documentElement.scrollWidth <= window.innerWidth"
+            )
         finally:
             browser.close()
