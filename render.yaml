@@ -3,6 +3,7 @@ services:
     name: forgeai-agent-compiler
     runtime: docker
     plan: free
+    autoDeployTrigger: off
     healthCheckPath: /_stcore/health
     envVars:
       - key: PORT

@@ -20,3 +20,7 @@ def test_render_deploy_requires_owner_managed_secrets_and_health_check() -> None
     assert '"commitId": os.environ["COMMIT_SHA"]' in workflow
     assert '"clearCache":' in workflow
     assert '"deployMode":' not in workflow
+    assert "deploys?limit=20" in workflow
+    assert 'entry.get("deploy", {})' in workflow
+    render_blueprint = (REPOSITORY_ROOT / "render.yaml").read_text(encoding="utf-8")
+    assert "autoDeployTrigger: off" in render_blueprint

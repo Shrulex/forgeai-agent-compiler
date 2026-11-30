@@ -51,7 +51,8 @@ jobs:
               data = json.dumps(body).encode("utf-8") if body is not None else None
               request = urllib.request.Request(url, data=data, headers=headers, method=method)
               with urllib.request.urlopen(request, timeout=60) as response:
-                  return json.load(response)
+                  payload = response.read()
+                  return json.loads(payload) if payload else {"_http_status": response.status}
 
           deploy = request_json(
               f"{base_url}/services/{service_id}/deploys",
@@ -61,8 +62,33 @@ jobs:
                   "clearCache": "clear" if os.environ["CLEAR_CACHE"].lower() == "true" else "do_not_clear",
               },
           )
-          deploy_id = deploy["id"]
-          print(f"Triggered Render deploy {deploy_id} for commit {os.environ['COMMIT_SHA']}.")
+          deploy_id = deploy.get("id")
+          if not deploy_id:
+              # Render returns 202 with no body when a deploy is queued behind an
+              # in-progress deploy. Resolve the newest deploy for this commit from
+              # the documented list endpoint, whose items contain {deploy, cursor}.
+              for _attempt in range(20):
+                  entries = request_json(
+                      f"{base_url}/services/{service_id}/deploys?limit=20"
+                  )
+                  matches = [
+                      entry.get("deploy", {})
+                      for entry in entries
+                      if entry.get("deploy", {}).get("commit", {}).get("id")
+                      == os.environ["COMMIT_SHA"]
+                  ]
+                  if matches:
+                      matches.sort(key=lambda item: item.get("createdAt", ""), reverse=True)
+                      deploy_id = matches[0].get("id")
+                      if deploy_id:
+                          break
+                  time.sleep(3)
+          if not deploy_id:
+              raise SystemExit(
+                  "Render accepted or queued the request but no matching deploy ID "
+                  "was found in the service deploy history."
+              )
+          print(f"Tracking Render deploy {deploy_id} for commit {os.environ['COMMIT_SHA']}.")
 
           terminal_failures = {
               "build_failed",
