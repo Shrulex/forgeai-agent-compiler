@@ -184,6 +184,8 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert "<refusal_protocol>" in spec.system_prompt
     assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
     assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
+    assert "document_question_answering" not in spec.system_prompt_blocks.refusal_protocol
+    assert "live external market prices" in spec.system_prompt_blocks.refusal_protocol
 
 
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
