@@ -4,7 +4,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.prepare_demos import DEMO_CONFIGS
 from scripts.run_demo import build_scorecard, load_demo_inputs
 
 

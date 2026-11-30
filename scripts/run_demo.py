@@ -18,9 +18,8 @@ from src.optimizer import OptimizerConfig, OptimizerResult, optimize_agent
 from src.profiler import CorpusProfile
 from src.reporter import write_optimizer_artifacts
 from src.retriever import HybridRetriever
-from src.workbench import evaluate_agent_spec
-
 from scripts.prepare_demos import DEMO_CONFIGS, REPO_ROOT
+from src.workbench import evaluate_agent_spec
 
 
 def load_demo_inputs(
