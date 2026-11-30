@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -186,6 +187,49 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
     assert "document_question_answering" not in spec.system_prompt_blocks.refusal_protocol
     assert "live external market prices" in spec.system_prompt_blocks.refusal_protocol
+
+
+def test_llm_generated_prompt_cannot_remove_mandatory_tool_rules(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    class PromptLLM:
+        def __init__(self) -> None:
+            self.user_payload = ""
+
+        def generate(self, messages, **_kwargs):
+            self.user_payload = messages[1]["content"]
+            return SimpleNamespace(
+                content=json.dumps(
+                    {
+                        "identity": "You are an inventory assistant.",
+                        "scope_boundaries": "Answer supported inventory questions.",
+                        "grounding_rules": "Use only supplied evidence.",
+                        "tool_rules": "Tools are available when appropriate.",
+                        "refusal_protocol": "Refuse unsupported requests.",
+                        "output_format": "Return the required JSON response.",
+                    }
+                )
+            )
+
+    llm = PromptLLM()
+    spec = compile_agent_spec(
+        requirements,
+        profile,
+        groundability,
+        suite,
+        llm=llm,
+    )
+
+    assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
+    assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
+    assert "document_question_answering" not in llm.user_payload
+    assert "live external market prices" in llm.user_payload
 
 
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
