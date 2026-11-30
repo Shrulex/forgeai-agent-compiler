@@ -359,6 +359,10 @@ def test_retrieval_patch_changes_top_k_without_editing_prompt_blocks() -> None:
     assert candidate.system_prompt_blocks == spec.system_prompt_blocks
 
 
+def test_optimizer_default_token_budget_covers_a_full_baseline_suite() -> None:
+    assert OptimizerConfig().token_budget == 180_000
+
+
 def test_optimizer_rejects_aggregate_pass_rate_regression() -> None:
     reports = [_report(2), _report(1)]
     result = optimize_agent(
