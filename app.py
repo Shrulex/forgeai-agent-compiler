@@ -572,8 +572,8 @@ with diagnostics_tab:
         [
             {
                 "tool": name,
-                "description": metadata.get("description", ""),
-                "schema": metadata.get("parameters", {}),
+                "description": metadata.description,
+                "schema": metadata.parameters,
             }
             for name, metadata in TOOL_REGISTRY.items()
         ],
