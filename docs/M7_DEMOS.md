@@ -67,13 +67,13 @@ For OpenRouter, use PROVIDER=openrouter and OPENROUTER_API_KEY. Run one domain a
     python -m scripts.run_demo --demo inventory --max-iterations 1 --token-budget 180000 --no-dense
     python -m scripts.run_demo --demo unseen_municipal --max-iterations 1 --token-budget 180000 --no-dense
 
-Alternatively, use [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml). The workflow is manual-only and defaults to one HR Policy run with one optimizer round. Select inventory or unseen_municipal in subsequent runs. The all_required option is available for accounts with sufficient quota.
+Alternatively, use [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml). The workflow supports manual runs and schedules one unfinished required domain per day at 07:15 UTC. Manual runs default to one HR Policy run with one optimizer round. Select inventory or unseen_municipal for manual runs; all_required is available for accounts with sufficient quota.
 
 ### Groq Free-tier quota planning
 
 Groq publishes a 200,000-token/day limit for GPT-OSS 20B. The archived baseline evaluations used 211,045 tokens across the three domains: HR 72,638, procurement 60,978, and municipal 77,429. This exceeded the published daily allowance and the following run received HTTP 429. Run one demo per quota window with one optimizer round, or use a higher-quota provider plan. Exact limits are account-specific; check the [Groq rate-limits page](https://console.groq.com/docs/rate-limits).
 
-The workflow applies conservative pacing (6,000 tokens/minute and a 12-second minimum request interval), preserves provider error details, and stops immediately when the response identifies a daily quota exhaustion. It schedules one unfinished required domain per day at 00:15 UTC, then skips future scheduled model work after all three completed manifests exist. Manual runs remain available. It uploads evidence and commits results under artifacts/demo_runs/.
+The workflow applies conservative pacing (6,000 tokens/minute and a 12-second minimum request interval), preserves provider error details, and stops immediately when the response identifies a daily quota exhaustion. It schedules one unfinished required domain per day at 07:15 UTC, then skips future scheduled model work after all three completed manifests exist. Manual runs remain available. It uploads evidence and commits refreshed suites under artifacts/demo_preparation/ plus provider-backed results under artifacts/demo_runs/.
 
 A completed run should preserve versioned agent specs, baseline/best scorecards, optimizer iteration logs, final reports, provider/model/token/latency metadata, and SQLite iteration summaries/diffs.
 

@@ -365,8 +365,8 @@ def _build_single_drafts(
                     draft_id=f"SINGLE-{len(drafts) + 1:03d}",
                     category="single_doc_factual",
                     question=(
-                        f"What rule does the source give about {first_topic}, and what related "
-                        f"requirement applies to {second_topic}?"
+                        f"What does the source say about {first_topic}, and what does it "
+                        f"require regarding {second_topic}?"
                     ),
                     facts=(first[0], second[0]),
                     source_ids=(doc_id,),
@@ -630,23 +630,37 @@ def _anchor(fact: str, limit: int = 5) -> str:
         "by",
         "can",
         "company",
+        "contain",
+        "contains",
         "document",
         "does",
         "for",
         "from",
         "has",
         "have",
+        "include",
+        "includes",
         "in",
+        "issued",
+        "least",
         "is",
         "it",
         "must",
         "of",
         "on",
         "or",
+        "permitted",
         "policy",
+        "provide",
+        "provides",
+        "required",
+        "remain",
+        "remains",
         "require",
         "requires",
         "should",
+        "state",
+        "states",
         "that",
         "the",
         "their",
@@ -658,11 +672,69 @@ def _anchor(fact: str, limit: int = 5) -> str:
         "were",
         "with",
     }
-    words = [
-        word
-        for word in re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]*", fact)
-        if word.casefold() not in stop_words
-    ]
+    raw_words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]*", fact)
+    verb_markers = {
+        "allow",
+        "allows",
+        "apply",
+        "applies",
+        "be",
+        "can",
+        "contain",
+        "contains",
+        "cost",
+        "costs",
+        "cover",
+        "covers",
+        "do",
+        "does",
+        "grant",
+        "grants",
+        "had",
+        "has",
+        "have",
+        "include",
+        "includes",
+        "is",
+        "issue",
+        "issued",
+        "issues",
+        "limit",
+        "limits",
+        "may",
+        "must",
+        "need",
+        "needs",
+        "permit",
+        "permits",
+        "provide",
+        "provides",
+        "prohibit",
+        "prohibits",
+        "remain",
+        "remains",
+        "require",
+        "requires",
+        "request",
+        "requests",
+        "shall",
+        "should",
+        "state",
+        "states",
+        "submit",
+        "submits",
+        "use",
+        "uses",
+        "was",
+        "were",
+    }
+    verb_index = next(
+        (index for index, word in enumerate(raw_words) if word.casefold() in verb_markers),
+        None,
+    )
+    if verb_index is not None and verb_index < len(raw_words) - 1:
+        raw_words = raw_words[verb_index + 1 :]
+    words = [word for word in raw_words if word.casefold() not in stop_words]
     return " ".join(words[:limit]) or "the documented topic"
 
 

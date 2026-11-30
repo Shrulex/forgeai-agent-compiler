@@ -19,6 +19,8 @@ The service was created from the repository Blueprint. Render reported the initi
 | PROVIDER | groq |
 | GROQ_BASE_URL | https://api.groq.com/openai/v1 |
 | GROQ_MODEL | openai/gpt-oss-20b |
+| GROQ_TPM | 6000 |
+| GROQ_MIN_INTERVAL_SECONDS | 12 |
 | GROQ_API_KEY | Must be stored as a secret in Render Environment settings |
 
 The Groq key in GitHub Actions is separate from Render's environment. Adding a GitHub repository secret does **not** copy it into the Render service. Open the [Render Environment page](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g), add GROQ_API_KEY as a secret, and save/deploy the change. Never put the key in render.yaml, README files, source code, or chat.
@@ -38,13 +40,13 @@ The hosted app supports the full compile-only journey without model credentials:
 7. Compile the agent specification.
 8. Download the evaluation JSON or AgentSpec.
 
-With the Groq key configured, enable provider use to ask runtime questions and run live evaluation/optimization. Provider calls consume the account's available quota.
+With the Groq key configured, enable provider use to ask runtime questions and run live evaluation/optimization. Provider calls consume the account's available quota. The Render service is configured with conservative Groq pacing (6,000 tokens/minute and a 12-second minimum interval).
 
 ## Hosted browser acceptance
 
 The GitHub Actions CI workflow runs tests/e2e/test_streamlit_workbench.py against the Render URL. The test waits for the hosted Streamlit health endpoint, opens the public workbench in Chromium, checks the app heading and four tabs, uploads a CSV and text file, exercises profiling, requirements, groundability, 24-case generation, compilation, and checks a narrow mobile viewport.
 
-The hosted check is a release gate: a deployment that cannot pass this browser journey must not be described as fully accepted.
+The hosted check is a release gate: a deployment that cannot pass this browser journey must not be described as fully accepted. The current main CI run [#46364525199](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46364525199) passed hosted health and browser acceptance, deterministic preparation, production Docker build, and the non-root container smoke test.
 
 ## Deployment operations
 
