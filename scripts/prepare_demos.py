@@ -76,9 +76,7 @@ def prepare_demo(demo_id: str, output_root: str | Path) -> dict[str, Any]:
         requirements = requirements.model_copy(
             update={
                 "supported_scope": list(
-                    dict.fromkeys(
-                        [*requirements.supported_scope, "multi_document_synthesis"]
-                    )
+                    dict.fromkeys([*requirements.supported_scope, "multi_document_synthesis"])
                 )
             }
         )
