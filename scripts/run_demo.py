@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 from scripts.prepare_demos import DEMO_CONFIGS, REPO_ROOT
-
 from src.db import Database
 from src.eval_gen import EvalSet
 from src.generator import AgentSpec
