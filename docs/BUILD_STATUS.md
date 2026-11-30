@@ -13,8 +13,8 @@ This tracker separates implementation, automated test evidence, live provider ev
 | M4 — Generic runtime and CLI | Implemented | Generic AgentSpec runtime, citation validation, allow-listed tool execution, and compile/chat CLI commands. |
 | M5 — Hybrid judge, optimizer, reporter | Implemented | Deterministic and semantic judging, targeted prompt/config patches, bounded three-round optimizer, regression protection, scorecards, and audit output. |
 | M6 — Streamlit workbench | Implemented | Four-tab workbench, built-in corpus selector, manual multi-file upload, AppTest, and Playwright browser acceptance. |
-| M7 — Demonstrations | Preparation implemented; live scores require successful provider-backed runs | Three 24-case suites are reproducibly prepared. The first provider run failed because the workflow passed an empty Groq model ID. PR #32 fixed blank-model fallback and passed CI; automatic retry is wired to relevant pushes on main. |
-| M8 — Hosting | Render service created and reports live | Render Docker build/deploy reached live. Hosted health and browser acceptance run in main CI. The Render service still needs its own GROQ_API_KEY secret for live model calls. |
+| M7 — Demonstrations | Preparation implemented; optimized acceptance pending | Baseline scorecards exist: HR 9/24 (37.5%, 72,638 tokens), procurement 5/24 (20.8%, 60,978 tokens), municipal 6/24 (25%, 77,429 tokens). All three baseline runs stopped before optimization because the 32k token budget was too small. PR #34 fixed the LLM usage-property crash and raised the budget. The next run hit Groq HTTP 429 after the three baselines had consumed 211,045 tokens, exceeding the published 200k/day Free quota. PR #35 improves fact extraction, refusal-topic generation, mandatory tool rules, and manual one-demo-at-a-time quota-safe runs. |
+| M8 — Hosting | Render service live; hosted browser acceptance pending | Docker permission fix is deployed and the non-root container smoke test passes locally in CI. The first hosted browser run still timed out waiting for the page heading after 30 seconds; PR #35 adds three retries and page diagnostics. The Render service still needs its own GROQ_API_KEY secret for live model calls. |
 
 ## Automated acceptance matrix
 
@@ -32,11 +32,11 @@ Required configuration:
 - Repository variable: FORGEAI_PROVIDER=groq or openrouter.
 - Optional model variables default to openai/gpt-oss-20b for Groq and openrouter/free for OpenRouter.
 
-The workflow runs the locked 24-case suites, evaluates each baseline, applies at most three optimizer rounds, enforces regression protection, and uploads/commits scorecards and audit files under artifacts/demo_runs/.
+The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits scorecards and audit files under artifacts/demo_runs/. It is manual-only; on Groq Free, run one demo per quota window with one optimizer round.
 
-The workflow runs manually and automatically after relevant pushes to main. It is not complete until all three required demo reports exist and each run has runtime_status: completed.
+The workflow does not run on every code push. It defaults to the HR Policy demo and one optimizer round for manual runs, and schedules one unfinished required domain per day at 00:15 UTC. It stops scheduled model work once all three completed manifests exist. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
 
-The previous run is retained as failure evidence: all three demo attempts returned Groq HTTP 404 because the model environment value was present but empty. The root fix treats empty environment values as unset, and the workflow now supplies explicit model defaults. The automatic retry is the evidence gate for closing M7.
+An earlier 404 caused by an empty model environment value was fixed in PR #32. The later baseline runs generated scorecards but stopped at token_budget_reached, and the report writer was corrected in PR #34. A subsequent rerun received HTTP 429 after the three baseline reports totalled 211,045 tokens, above Groq Free's published 200,000-token/day allowance for GPT-OSS 20B. PR #35 adds conservative pacing, explicit quota diagnostics, and evaluation-case/tool-prompt corrections. M7 remains open until one optimized run per domain completes.
 
 ## Hosting and runtime configuration
 

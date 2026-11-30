@@ -301,11 +301,14 @@ class LLMClient:
                 ) from exc
 
             if response.status_code in self._RETRYABLE_STATUS_CODES:
+                detail = _provider_error_detail(response)
+                if response.status_code == 429 and _is_daily_quota_exhausted(response):
+                    raise _RetryableProviderError(f"HTTP 429 daily quota exhausted: {detail}")
                 if attempt < self.config.max_retries:
                     self._sleep(_retry_delay(response, attempt))
                     continue
                 raise _RetryableProviderError(
-                    f"HTTP {response.status_code} after {attempt + 1} attempt(s)"
+                    f"HTTP {response.status_code} after {attempt + 1} attempt(s): {detail}"
                 )
             if response.is_error:
                 raise LLMAPIError(
@@ -345,6 +348,44 @@ class LLMClient:
         raise _RetryableProviderError("request exhausted retry budget")
 
 
+def _provider_error_detail(response: httpx.Response) -> str:
+    """Return safe provider diagnostics without exposing request credentials."""
+
+    try:
+        payload = response.json()
+        error = payload.get("error", {})
+        detail = error.get("message") if isinstance(error, Mapping) else None
+    except ValueError:
+        detail = None
+    detail = str(detail or response.text or "no provider error message")
+    headers = (
+        "retry-after",
+        "x-ratelimit-remaining-requests",
+        "x-ratelimit-reset-requests",
+        "x-ratelimit-remaining-tokens",
+        "x-ratelimit-reset-tokens",
+    )
+    summary = ", ".join(
+        f"{name}={response.headers[name]}" for name in headers if name in response.headers
+    )
+    return f"{detail[:500]}" + (f" ({summary})" if summary else "")
+
+
+def _is_daily_quota_exhausted(response: httpx.Response) -> bool:
+    detail = response.text.casefold()
+    return any(
+        marker in detail
+        for marker in (
+            "tokens per day",
+            "requests per day",
+            "daily token limit",
+            "daily request limit",
+            "(tpd)",
+            "(rpd)",
+        )
+    )
+
+
 def _retry_delay(response: httpx.Response, attempt: int) -> float:
     """Parse Retry-After seconds or HTTP-date; otherwise use bounded backoff."""
 
@@ -361,6 +402,8 @@ def _retry_delay(response: httpx.Response, attempt: int) -> float:
                 return min(60.0, max(0.0, delay))
             except (TypeError, ValueError, OverflowError):
                 pass
+    if response.status_code == 429:
+        return min(15.0 * (2**attempt), 120.0)
     return min(0.5 * (2**attempt), 8.0)
 
 

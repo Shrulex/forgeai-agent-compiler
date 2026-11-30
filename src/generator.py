@@ -203,8 +203,83 @@ def _generate_prompt_blocks(
             prompt_path=prompt_path,
         )
         if generated is not None:
+            mandatory = _mandatory_tool_use_rules(tools)
+            missing = [rule for rule in mandatory if rule not in generated.tool_rules]
+            if missing:
+                generated = generated.model_copy(
+                    update={
+                        "tool_rules": (
+                            generated.tool_rules
+                            + "\n\nMandatory tool-use requirements:\n- "
+                            + "\n- ".join(missing)
+                        )
+                    }
+                )
             return generated
     return _default_prompt_blocks(requirements, tools)
+
+
+def _concrete_refusal_topics(requirements: IntakeRequirements) -> list[str]:
+    """Keep capability labels out of the agent's domain-specific refusal list."""
+
+    generic = {
+        "document",
+        "documents",
+        "document question answering",
+        "multi document synthesis",
+        "tabular lookup",
+        "numeric analysis",
+        "csv lookup",
+        "question",
+        "answer",
+        "assistant",
+        "system",
+        "source",
+        "data",
+        "information",
+        "content",
+        "corpus",
+        "file",
+        "files",
+        "request",
+        "evidence",
+        "tool",
+        "any request without evidence",
+    }
+    candidates = [
+        *requirements.must_refuse_topics,
+        *requirements.flagged_unsupported,
+    ]
+    result: list[str] = []
+    for item in candidates:
+        normalized = re.sub(r"[_\W]+", " ", item.casefold()).strip()
+        if not normalized or normalized in generic:
+            continue
+        if normalized.startswith("any request without evidence"):
+            continue
+        if item not in result:
+            result.append(item)
+    return result
+
+
+def _mandatory_tool_use_rules(tools: list[ToolBinding]) -> list[str]:
+    """Return non-optional tool rules for tools with deterministic responsibilities."""
+
+    enabled = {item.name for item in tools}
+    rules: list[str] = []
+    if "csv_lookup" in enabled:
+        rules.append(
+            "Whenever a request asks for a CSV/table record or field values, you MUST call "
+            "csv_lookup with the matching row filters and requested columns before answering. "
+            "Do not substitute retrieved CSV chunks for a required CSV lookup."
+        )
+    if "calculator" in enabled:
+        rules.append(
+            "Whenever a request asks for arithmetic or a derived numeric result, you MUST call "
+            "calculator. Do not calculate totals, differences, percentages, "
+            "or other arithmetic mentally."
+        )
+    return rules
 
 
 def _default_prompt_blocks(
@@ -212,13 +287,20 @@ def _default_prompt_blocks(
     tools: list[ToolBinding],
 ) -> PromptBlocks:
     supported = "\n".join(f"- {item}" for item in requirements.supported_scope) or "- None"
+    refusal_topics = _concrete_refusal_topics(requirements)
     refused = (
-        "\n".join(f"- {item}" for item in requirements.must_refuse_topics)
-        or "- Any request without evidence"
+        "\n".join(f"- {item}" for item in refusal_topics)
+        or "- Any request that cannot be supported by the supplied documents or enabled tools"
     )
     allowed_tools = (
         "\n".join(f"- {item.name}: {item.justification}" for item in tools)
         or "- No tools are enabled"
+    )
+    tool_use_rules = _mandatory_tool_use_rules(tools)
+    mandatory_tool_rules = (
+        "\nMandatory tool-use requirements:\n- " + "\n- ".join(tool_use_rules)
+        if tool_use_rules
+        else ""
     )
     return PromptBlocks(
         identity=(
@@ -236,7 +318,7 @@ def _default_prompt_blocks(
         ),
         tool_rules=(
             f"Only the following tools may be called, and only for their justified purposes:\n"
-            f"{allowed_tools}"
+            f"{allowed_tools}{mandatory_tool_rules}"
         ),
         refusal_protocol=(
             "When the supplied sources and enabled tools cannot support a request, return "
@@ -286,7 +368,7 @@ def _generate_blocks_with_llm(
         "tone": requirements.tone,
         "supported_scope": requirements.supported_scope,
         "must_answer_topics": requirements.must_answer_topics,
-        "must_refuse_topics": requirements.must_refuse_topics,
+        "must_refuse_topics": _concrete_refusal_topics(requirements),
         "corpus_profile": compact_profile,
         "coverage_matrix": coverage,
         "allowed_tools": [item.model_dump() for item in tools],

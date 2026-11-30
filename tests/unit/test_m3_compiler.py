@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from src.eval_gen import EvaluationGenerationError, generate_eval_set
+from src.eval_gen import (
+    EvaluationGenerationError,
+    _build_refusal_drafts,
+    _facts_by_document,
+    generate_eval_set,
+)
 from src.generator import compile_agent_spec
 from src.groundability import check_groundability
-from src.ingest import ingest_folder
+from src.ingest import DocumentChunk, ingest_folder
 from src.intake import IntakeRequirements
 from src.profiler import profile_folder
 
@@ -54,6 +60,75 @@ def _corpus(tmp_path: Path):
     )
     groundability = check_groundability(requirements, profile, ingestion)
     return ingestion, profile, requirements, groundability
+
+
+def test_eval_generator_strips_document_headings_and_synthetic_boilerplate() -> None:
+    chunks = [
+        DocumentChunk(
+            chunk_id="policy-pdf-page-1",
+            doc_id="policy-pdf",
+            source_path="parking_permits.pdf",
+            text=(
+                "Harborlight City Parking Permit Schedule "
+                "This document describes a fictional municipal parking program created only "
+                "for ForgeAI testing. A daily permit for North Quay costs 12 harbor credits. "
+                "Resident permits are issued for three marked districts."
+            ),
+            chunk_index=0,
+            metadata={
+                "file_type": "pdf",
+                "page_heading": "Harborlight City Parking Permit Schedule",
+            },
+        ),
+        DocumentChunk(
+            chunk_id="curbside-md-chunk-0",
+            doc_id="curbside-md",
+            source_path="curbside.md",
+            text=(
+                "# Harborlight City Curbside and Loading Operations "
+                "This document is a fictional operational companion. "
+                "Commercial loading is permitted in marked bays between 06:00 and 11:00. "
+                "Vehicles may remain in a loading bay for a maximum of 20 minutes."
+            ),
+            chunk_index=0,
+            metadata={
+                "file_type": "markdown",
+                "section": "Harborlight City Curbside and Loading Operations",
+            },
+        ),
+    ]
+
+    facts = _facts_by_document(chunks)
+
+    assert facts["policy-pdf"][0][0] == "A daily permit for North Quay costs 12 harbor credits."
+    assert facts["curbside-md"][0][0] == (
+        "Commercial loading is permitted in marked bays between 06:00 and 11:00."
+    )
+    assert all(
+        "fictional" not in fact.casefold() and "synthetic" not in fact.casefold()
+        for document_facts in facts.values()
+        for fact, _chunk_id in document_facts
+    )
+
+
+def test_refusal_drafts_use_domain_terms_not_internal_requirement_labels(tmp_path: Path) -> None:
+    _ingestion, profile, requirements, _groundability = _corpus(tmp_path)
+    requirements = requirements.model_copy(
+        update={
+            "must_refuse_topics": [
+                "document_question_answering",
+                "multi_document_synthesis",
+            ],
+            "must_answer_topics": ["inventory records"],
+        }
+    )
+
+    drafts = _build_refusal_drafts(requirements, profile, None, 6)
+
+    questions = [draft.question.casefold() for draft in drafts]
+    assert all("document question answering" not in question for question in questions)
+    assert all("multi document synthesis" not in question for question in questions)
+    assert any("inventory" in question or "stock" in question for question in questions)
 
 
 def test_eval_generator_emits_24_stratified_cases_before_agent(tmp_path: Path) -> None:
@@ -108,6 +183,54 @@ def test_agent_compiler_binds_only_justified_requested_tools(tmp_path: Path) -> 
     assert all(len(tool.justification) >= 12 for tool in spec.enabled_tools)
     assert "<identity>" in spec.system_prompt
     assert "<refusal_protocol>" in spec.system_prompt
+    assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
+    assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
+    assert "document_question_answering" not in spec.system_prompt_blocks.refusal_protocol
+    assert "live external market prices" in spec.system_prompt_blocks.refusal_protocol
+
+
+def test_llm_generated_prompt_cannot_remove_mandatory_tool_rules(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    class PromptLLM:
+        def __init__(self) -> None:
+            self.user_payload = ""
+
+        def generate(self, messages, **_kwargs):
+            self.user_payload = messages[1]["content"]
+            return SimpleNamespace(
+                content=json.dumps(
+                    {
+                        "identity": "You are an inventory assistant.",
+                        "scope_boundaries": "Answer supported inventory questions.",
+                        "grounding_rules": "Use only supplied evidence.",
+                        "tool_rules": "Tools are available when appropriate.",
+                        "refusal_protocol": "Refuse unsupported requests.",
+                        "output_format": "Return the required JSON response.",
+                    }
+                )
+            )
+
+    llm = PromptLLM()
+    spec = compile_agent_spec(
+        requirements,
+        profile,
+        groundability,
+        suite,
+        llm=llm,
+    )
+
+    assert "MUST call csv_lookup" in spec.system_prompt_blocks.tool_rules
+    assert "MUST call calculator" in spec.system_prompt_blocks.tool_rules
+    prompt_payload = json.loads(llm.user_payload)
+    assert "document_question_answering" not in prompt_payload["must_refuse_topics"]
+    assert "live external market prices" in prompt_payload["must_refuse_topics"]
 
 
 def test_eval_generator_supports_a_csv_only_corpus(tmp_path: Path) -> None:
@@ -167,7 +290,8 @@ def test_eval_generator_writes_a_versioned_json_artifact(tmp_path: Path) -> None
     )
 
     payload = json.loads(destination.read_text(encoding="utf-8"))
-    assert payload["version"] == "1.0"
+    assert payload["version"] == "1.1"
+    assert payload["prompt_version"] == "2"
     assert payload["generated_before_agent"] is True
     assert len(payload["cases"]) == 24
     assert payload["category_counts"] == suite.category_counts

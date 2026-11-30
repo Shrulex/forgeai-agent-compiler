@@ -8,6 +8,8 @@ The live ForgeAI application is hosted on Render.
 
 Render service dashboard: [forgeai-agent-compiler-bj0a](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g)
 
+Windows users can download and double-click [`LIVE_DEMO.url`](LIVE_DEMO.url) to open the deployed application directly.
+
 ## Suggested demonstration
 
 1. Open **Factory Compiler**.

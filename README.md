@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://forgeai-agent-compiler-bj0a.onrender.com"><strong>🚀 Open the live ForgeAI workbench</strong></a>
+  · <a href="LIVE_DEMO.url">Windows desktop shortcut</a>
   · <a href="LIVE_DEMO.md">Live demo guide</a>
   · <a href="docs/PROJECT_REPORT.md">First-person project report</a>
 </p>
@@ -39,9 +40,9 @@ The hosted application is a Streamlit workbench. Three synthetic corpora are bun
 | Core compiler M0–M5 | Implemented; covered by automated tests |
 | Streamlit workbench M6 | Implemented; AppTest and Playwright coverage |
 | Three demonstration corpora M7 | Reproducible 24-case suites prepared |
-| Provider-backed M7 scoring | Evaluation automation configured; see latest workflow outcome |
+| Provider-backed M7 scoring | Initial baseline scorecards archived; optimized acceptance still pending because the Groq Free daily quota was reached |
 | Render deployment M8 | Public service created; Render reports it live |
-| Hosted browser acceptance | Required CI step against the deployed URL |
+| Hosted browser acceptance | Pending final hosted pass; CI is now retrying slow Render page startup with diagnostics |
 
 **Evidence:** [CI runs](https://github.com/Shrulex/forgeai-agent-compiler/actions) · [Provider-backed evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml) · [Render dashboard](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g).
 
@@ -78,13 +79,15 @@ The municipal corpus is fictional and is not a real ordinance or legal advice.
 
     python -m scripts.prepare_demos --output artifacts/demo_preparation
 
-    python -m scripts.run_demo --demo policy --max-iterations 3 --no-dense
-    python -m scripts.run_demo --demo inventory --max-iterations 3 --no-dense
-    python -m scripts.run_demo --demo unseen_municipal --max-iterations 3 --no-dense
+    python -m scripts.run_demo --demo policy --max-iterations 1 --token-budget 180000 --no-dense
+    python -m scripts.run_demo --demo inventory --max-iterations 1 --token-budget 180000 --no-dense
+    python -m scripts.run_demo --demo unseen_municipal --max-iterations 1 --token-budget 180000 --no-dense
 
-Or open [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml), select all_required, and choose up to three optimizer rounds. The workflow checks credentials, prepares the locked suites, runs each demo, uploads evidence, and commits results under artifacts/demo_runs/.
+Or open [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml) and run one demo at a time. The workflow defaults to HR Policy and one optimizer round; choose inventory or unseen_municipal for subsequent runs. The all_required option is intended for accounts with sufficient provider quota.
 
-The provider evaluation workflow runs on demand and automatically after relevant changes to runtime, demo, script, or evaluation-workflow files reach main. A compile-only manifest is preparation evidence, not a model-quality score.
+**Groq Free-tier quota:** Groq publishes a 200,000-token/day limit for GPT-OSS 20B. The archived first baseline pass used 211,045 tokens across all three domains (72,638 HR + 60,978 procurement + 77,429 municipal), exceeding that daily allowance. Run one domain per quota window with one optimizer round, or use a higher-quota provider plan. See [Groq rate limits](https://console.groq.com/docs/rate-limits). The evaluation workflow is manual-only to avoid spending quota on every code push.
+
+The workflow checks credentials, prepares the locked suites, runs the selected demo, uploads evidence, and commits results under artifacts/demo_runs/. It also schedules one unfinished required domain per day at 00:15 UTC and stops scheduling model work once all three completed manifests exist. A compile-only manifest is preparation evidence, not a model-quality score.
 
 ## Technology stack
 
