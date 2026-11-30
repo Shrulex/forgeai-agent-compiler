@@ -174,9 +174,7 @@ def _report(
             )
         )
     failed = total - passed
-    deterministic_passed = passed + (
-        failed if failure_type == "hallucination" else 0
-    )
+    deterministic_passed = passed + (failed if failure_type == "hallucination" else 0)
     return JudgeSuiteResult(
         case_results=results,
         test_count=total,
@@ -341,10 +339,7 @@ def test_targeted_prompt_patch_changes_only_selected_block() -> None:
     candidate = apply_targeted_patch(spec, patch)
 
     assert candidate.version == 1
-    assert (
-        candidate.system_prompt_blocks.grounding_rules
-        != spec.system_prompt_blocks.grounding_rules
-    )
+    assert candidate.system_prompt_blocks.grounding_rules != spec.system_prompt_blocks.grounding_rules
     assert candidate.system_prompt_blocks.tool_rules == spec.system_prompt_blocks.tool_rules
     assert (
         candidate.system_prompt_blocks.scope_boundaries

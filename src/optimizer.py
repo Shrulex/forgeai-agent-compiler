@@ -201,12 +201,12 @@ def apply_targeted_patch(spec: AgentSpec, patch: PatchPlan) -> AgentSpec:
 def unified_spec_diff(before: AgentSpec, after: AgentSpec) -> str:
     """Return a stable unified diff of two JSON agent versions."""
 
-    left = json.dumps(before.model_dump(mode="json"), indent=2, sort_keys=True).splitlines(
-        keepends=True
-    )
-    right = json.dumps(after.model_dump(mode="json"), indent=2, sort_keys=True).splitlines(
-        keepends=True
-    )
+    left = json.dumps(
+        before.model_dump(mode="json"), indent=2, sort_keys=True
+    ).splitlines(keepends=True)
+    right = json.dumps(
+        after.model_dump(mode="json"), indent=2, sort_keys=True
+    ).splitlines(keepends=True)
     return "".join(
         difflib.unified_diff(
             left,
