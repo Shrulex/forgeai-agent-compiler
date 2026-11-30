@@ -97,9 +97,9 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
             page.on("pageerror", lambda error: console_errors.append(str(error)))
             page.on(
                 "console",
-                lambda message: console_errors.append(message.text)
-                if message.type == "error"
-                else None,
+                lambda message: (
+                    console_errors.append(message.text) if message.type == "error" else None
+                ),
             )
             page.get_by_role("button", name="Confirm requirements").click()
             try:
