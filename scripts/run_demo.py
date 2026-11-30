@@ -74,7 +74,7 @@ def persist_agent_version(output_dir: str | Path, agent: AgentSpec) -> Path:
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     agent_path = destination / f"agent_v{agent.version}.json"
-    agent_path.write_text(agent.to_json(indent=2) + "\\n", encoding="utf-8")
+    agent_path.write_text(agent.to_json(indent=2) + "\n", encoding="utf-8")
     return agent_path
 
 

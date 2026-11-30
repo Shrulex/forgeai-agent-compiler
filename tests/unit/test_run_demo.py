@@ -1,5 +1,6 @@
 """Unit checks for safe demo-runner preconditions and scorecard structure."""
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -70,7 +71,7 @@ def test_persist_agent_version_writes_valid_versioned_json(tmp_path) -> None:
 
     assert artifact.name == "agent_v3.json"
     assert json.loads(artifact.read_text(encoding="utf-8")) == {"version": 3}
-    assert artifact.read_text(encoding="utf-8").endswith("\\n")
+    assert artifact.read_text(encoding="utf-8").endswith("\n")
 
 
 def test_prepared_inventory_bundle_is_consumable_by_runtime_runner(tmp_path) -> None:
