@@ -6,7 +6,7 @@ The product is the **factory that builds and tests agents**, not a domain-specif
 
 ## Project status
 
-The repository is being built milestone by milestone against the nine mandatory OceanAI requirements and the M0–M8 engineering plan. See **docs/BUILD_STATUS.md** for verified progress. A milestone is not complete until its tests have run successfully.
+The core compiler milestones M0–M5 are implemented and merged. The Streamlit workbench exposes compilation, runtime, hybrid evaluation, bounded optimization and report downloads; automated acceptance tests cover the two synthetic demo corpora. See **docs/BUILD_STATUS.md** for the exact verification boundary. A public host deployment and live provider-backed demo scores are not claimed until those external steps are performed.
 
 ## Architecture
 
