@@ -4,7 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.run_demo import build_scorecard, load_demo_inputs
+from scripts.prepare_demos import prepare_demo
+from scripts.run_demo import (
+    build_scorecard,
+    load_demo_inputs,
+    persist_agent_version,
+)
 
 
 def test_demo_runner_rejects_unknown_domain(tmp_path) -> None:
@@ -52,3 +57,40 @@ def test_scorecard_contains_baseline_best_and_each_iteration() -> None:
     assert card["selected_best"]["pass_rate"] == 0.75
     assert card["iterations"] == [{"iteration": 0, "pass_rate": 0.75}]
     assert card["stopped_reason"] == "all_cases_passed"
+
+
+
+def test_persist_agent_version_writes_valid_versioned_json(tmp_path) -> None:
+    agent = SimpleNamespace(
+        version=3,
+        to_json=lambda indent=2: '{"version": 3}',
+    )
+
+    artifact = persist_agent_version(tmp_path, agent)
+
+    assert artifact.name == "agent_v3.json"
+    assert json.loads(artifact.read_text(encoding="utf-8")) == {"version": 3}
+    assert artifact.read_text(encoding="utf-8").endswith("\\n")
+
+
+def test_prepared_inventory_bundle_is_consumable_by_runtime_runner(tmp_path) -> None:
+    output_root = tmp_path / "prepared"
+    manifest = prepare_demo("inventory", output_root)
+
+    loaded_manifest, profile, eval_set, agent_spec, corpus_dir = load_demo_inputs(
+        "inventory",
+        output_root,
+    )
+
+    assert manifest["evaluation_case_count"] == 24
+    assert loaded_manifest["source_corpus"] == "examples/demo_inventory"
+    assert len(eval_set.cases) == 24
+    assert eval_set.category_counts == {
+        "single_doc_factual": 10,
+        "multi_doc_synthesis": 4,
+        "near_miss_refusal": 6,
+        "tool_triggering": 4,
+    }
+    assert {tool.name for tool in agent_spec.enabled_tools} == {"csv_lookup", "calculator"}
+    assert profile.chunking.chunk_size > 0
+    assert corpus_dir.is_dir()

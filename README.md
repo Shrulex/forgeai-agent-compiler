@@ -6,7 +6,7 @@ The product is the **factory that builds and tests agents**, not a domain-specif
 
 ## Project status
 
-The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic compile/chat CLI, hybrid evaluation/optimization, SQLite run persistence and three required synthetic demo domains plus a logistics regression corpus. The 28-check acceptance matrix and CI-generated demo artifacts are documented in **docs/BUILD_STATUS.md**.
+The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic CLI, hybrid evaluation/optimization, SQLite run persistence and three synthetic demo domains. CI builds compile-only artifacts; a manual workflow runs provider-backed judge/optimizer demonstrations when real credentials are configured. See `docs/BUILD_STATUS.md` for verification boundaries.
 
 ## Architecture
 

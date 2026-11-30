@@ -62,6 +62,9 @@ jobs:
     name: Commit deterministic demo preparation artifacts
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: quality
+    concurrency:
+      group: forgeai-main-demo-artifact-writer
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write

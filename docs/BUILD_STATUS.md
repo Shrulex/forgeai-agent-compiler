@@ -1,49 +1,37 @@
 # ForgeAI Build Status
 
-This tracker distinguishes implementation, automated verification, and external acceptance. A code commit or deployment blueprint is not equivalent to a passing test run, a public deployment, or provider-backed model-quality evidence.
+This tracker distinguishes implemented code, automated checks, provider-backed quality evidence and live hosting.
 
 ## Milestone tracker
 
-| Milestone | Implementation | Verified evidence / remaining gate |
+| Milestone | Implementation | Evidence / external gate |
 |---|---|---|
-| M0 — Repository, CI and LLM gateway | Implemented | Previous main CI run passed provider-gateway unit tests; Streamlit Community Cloud secrets support is added on the current acceptance branch and awaits CI |
-| M1 — Ingestion, SQLite, retrieval and tools | Implemented | Unit, DB and retrieval tests exist, including CSV/path confinement, calculator safety and FastEmbed numeric retrieval |
-| M2 — Profiler, intake and groundability | Implemented | Five-question ceiling, evidence coverage and scope-boundary tests; new negative intake-scope tests await full CI |
-| M3 — Evaluation generator and agent compiler | Implemented | Locked 24-case test set generated before synthesis, evidence-grounded facts, schema/compiler tests; new exact 10/4/6/4 procurement distribution awaits CI |
-| M4 — Generic runtime and CLI | Implemented | Runtime and tool allowlist tests exist; new unattended nine-stage compile pipeline, `compile` and `chat` CLI integration tests await full CI |
-| M5 — Hybrid judge, critic-optimizer and reporter | Implemented; previously CI-verified | PR #23 merged; run [46337810106](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46337810106) passed Ruff and **69 tests** on its merge commit |
-| M6 — Streamlit workbench | Implemented; acceptance expanded | Four tabs (Factory, Audit, Generic Chat, Diagnostics), SQLite project/chat persistence, safe upload lifecycle, AppTest and Playwright corpus-to-compile flow; current expanded browser/CI tests await green run |
-| M7 — Three cross-domain demonstrations | Source corpora committed; artifact automation added | HR policy sources + PDF, procurement CSV + two supplier PDFs, unseen synthetic municipal corpus; CI prepares compile-only artifact bundles for all three and uploads them for 30 days; current workflow must pass before verification is complete |
-| M8 — Hosting | Deployment configuration implemented | Streamlit Community Cloud secrets support, Render/Docker alternative, optional hosted browser test via `FORGEAI_HOSTED_URL`; no live URL or external deployment verified yet |
+| M0 — Repository and LLM gateway | Implemented | Provider selection, retries, pacing, fallback and token-usage tests are in CI. |
+| M1 — Ingestion, storage, retrieval and tools | Implemented | Markdown, text, PDF and CSV ingestion; SQLite; hybrid retrieval; safe CSV lookup and calculator allow-list are covered by unit/integration tests. |
+| M2 — Profiler, intake and groundability | Implemented | Corpus-specific profiling, a five-question ceiling, structured requirements, evidence coverage and unsupported-scope tests are present. |
+| M3 — Evaluation generator and compiler | Implemented | 24-case suite generated before agent synthesis; procurement distribution is 10 single-document / 4 multi-document / 6 refusal / 4 tool-triggering. |
+| M4 — Generic runtime and CLI | Implemented | Agent-spec runtime plus `compile` and `chat` commands; compile-only and provider-backed paths. |
+| M5 — Hybrid judge, optimizer and reporter | Implemented | Deterministic and semantic checks, atomic-fact judging, targeted prompt patches, regression guard and maximum three optimizer rounds. |
+| M6 — Streamlit workbench | Implemented | Four-tab workbench, safe multi-file upload, run/chat persistence, evaluation review, AppTest and Playwright browser flow. |
+| M7 — Demos | Preparation implemented; live quality evidence pending | HR/policy, procurement/inventory and unseen municipal corpora, plus logistics regression fixture. CI prepares locked test sets and compile-only artifacts. Manual provider workflow executes full judge/optimizer when real provider secrets are configured. |
+| M8 — Hosting | Deployment path implemented; live hosting pending | Docker, Render deployment workflow and Streamlit secrets docs. No public deployment URL has been verified. |
 
-## Current acceptance branch
+## Automated acceptance
 
-The current closeout work is on `acceptance-closeout`. The latest run is [46340834229](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46340834229); its result must be checked before merging. Previous closeout CI runs stopped on Ruff errors before executing the expanded suite, and are not evidence of full acceptance.
+The test matrix is in `docs/ACCEPTANCE_TEST_MATRIX.md`. Main CI runs Ruff format/lint, Python unit and integration tests, Streamlit AppTest, Chromium/Playwright, all four offline demo preparations and a production Docker build. It optionally repeats the browser test against `FORGEAI_HOSTED_URL` when configured.
 
-The repository now contains `docs/ACCEPTANCE_TEST_MATRIX.md`, which maps 28 acceptance checks to named test functions and explicitly marks the hosted smoke check as external/conditional. The closeout PR must not be merged until Ruff, all unit/integration/DB/AppTest/Playwright tests, all three compile-only demo preparations, and the production Docker build pass on the same commit.
+Compile-only bundles under `artifacts/demo_preparation/` contain portable profiles, intake questions, requirements, groundability, the immutable 24-case suite, AgentSpec and manifest. They explicitly set runtime scoring to `not_run` and must not be described as quality scores.
 
-## Demo data and expected case mix
+## Provider-backed demonstrations
 
-| Demo | Source files | Target evaluation categories |
-|---|---|---|
-| HR policies | Three Markdown policy files + synthetic employee handbook PDF | 12 single-document, 6 multi-document, 6 refusal |
-| Procurement | Inventory CSV + synthetic supplier quote PDF + supplier terms PDF | 10 single-document, 4 multi-document, 6 refusal, 4 tool-triggering |
-| Unseen municipal domain | Two synthetic Harborlight City parking/curbside Markdown files | 12 single-document, 6 multi-document, 6 refusal |
+Use **Actions → ForgeAI Provider-Backed Demo Evaluations → Run workflow**. Configure repository secret `GROQ_API_KEY` or `OPENROUTER_API_KEY`. Set repository variable `FORGEAI_PROVIDER` to `groq` or `openrouter`; optional model and fallback variables are listed in `.env.example`.
 
-All examples are synthetic. They are not actual HR policy, supplier offers, municipal regulations, or legal guidance.
+Choose `all_required` to execute HR/policy, procurement/inventory and unseen municipal corpora, or select one demo. The optional logistics fixture can also be evaluated separately. Each run evaluates the immutable 24-case set, applies at most three optimization rounds, enforces the regression guard, and records versioned `agent_vN.json` files, iteration logs, best agent, final report, scorecards, token/latency metadata and SQLite iteration summaries/diffs. The workflow uploads evidence and commits it under `artifacts/demo_runs/`.
 
-## Current remaining external gates
+No provider-backed scores or improvements are claimed until this workflow has been run with real credentials and completed successfully.
 
-- **Hosted deployment:** requires an authorized Streamlit Community Cloud (or Render) account and public app URL. Set repository variable `FORGEAI_HOSTED_URL` to enable the optional remote Playwright smoke test.
-- **Provider-backed quality runs:** require real Ollama/Groq/OpenRouter credentials and a reachable provider. Each required domain needs genuine baseline/judge/optimizer outputs; compile-only artifacts intentionally record no score.
-- **Artifact retention:** CI uploads compile-only demo bundles as a 30-day workflow artifact. Long-term demo evidence should be downloaded and retained with the project/release.
+## Hosting verification still requires an external account
 
-## Known implementation boundaries
+The Render deploy workflow requires repository secrets `RENDER_API_KEY` and `RENDER_SERVICE_ID`; Streamlit Community Cloud requires creating the app and configuring secrets. Set `FORGEAI_HOSTED_URL` only after verifying the public app URL so CI can run the hosted browser smoke test.
 
-- Ingestion does not perform OCR; scanned/image-only PDFs are flagged.
-- Lexical profiling and groundability are first-pass evidence signals, not proofs of semantic entailment.
-- M3 expected facts/evidence IDs are generated deterministically from extracted source sentences; an optional LLM may propose question wording.
-- Runtime treats retrieved document text as untrusted and validates citations deterministically.
-- The LLM judge runs after deterministic checks pass; order-swapped atomic fact judgements must agree.
-- Optimizer is capped at three candidate rounds and applies regression protection; no provider-backed improvement is asserted until a live run produces evidence.
-- Dense retrieval uses CPU FastEmbed/ONNX and can be disabled for small-memory hosts.
+No public URL or live deployment is claimed by the repository configuration alone.
