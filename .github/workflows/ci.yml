@@ -7,6 +7,10 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+concurrency:
+  group: forgeai-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -30,12 +34,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
-      - name: Install Chromium for browser acceptance tests
-        run: python -m playwright install --with-deps chromium
       - name: Check formatting
         run: ruff format --check .
       - name: Lint
         run: ruff check .
+      - name: Install Chromium for browser acceptance tests
+        run: python -m playwright install --with-deps chromium
       - name: Run unit, integration and browser acceptance tests
         run: pytest -q
       - name: Build production container
