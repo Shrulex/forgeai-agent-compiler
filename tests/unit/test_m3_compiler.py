@@ -68,10 +68,7 @@ def test_eval_anchor_extracts_the_subject_after_the_rule_verb() -> None:
         _anchor("Employees must use multi-factor authentication for company accounts.")
         == "multi-factor authentication accounts"
     )
-    assert (
-        _anchor("Passwords must contain at least twelve characters.")
-        == "twelve characters"
-    )
+    assert _anchor("Passwords must contain at least twelve characters.") == "twelve characters"
 
 
 def test_eval_generator_strips_document_headings_and_synthetic_boilerplate() -> None:
