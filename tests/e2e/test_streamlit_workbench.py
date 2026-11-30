@@ -93,8 +93,23 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
                 ) from exc
             profile_button.click()
             page.get_by_text("1 · Corpus profile", exact=True).wait_for(timeout=30_000)
+            console_errors: list[str] = []
+            page.on("pageerror", lambda error: console_errors.append(str(error)))
+            page.on(
+                "console",
+                lambda message: console_errors.append(message.text)
+                if message.type == "error"
+                else None,
+            )
             page.get_by_role("button", name="Confirm requirements").click()
-            page.get_by_text("3 · Groundability guard", exact=True).wait_for(timeout=30_000)
+            try:
+                page.get_by_text("3 · Groundability guard", exact=True).wait_for(timeout=15_000)
+            except Exception as exc:
+                raise AssertionError(
+                    "Requirements confirmation did not reach the groundability stage. "
+                    f"Visible page text: {page.locator('body').inner_text()[:4000]} "
+                    f"Browser errors: {console_errors}"
+                ) from exc
             page.get_by_role("button", name="Run evidence coverage guard").click()
             page.get_by_role("button", name="Generate 24-case evaluation suite").click()
             page.get_by_text("Test cases generated", exact=True).wait_for(timeout=30_000)
