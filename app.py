@@ -26,8 +26,15 @@ st.caption(
 
 def reset_pipeline() -> None:
     for key in (
-        "root", "ingestion", "profile", "plan", "requirements", "groundability",
-        "evalset", "spec", "history",
+        "root",
+        "ingestion",
+        "profile",
+        "plan",
+        "requirements",
+        "groundability",
+        "evalset",
+        "spec",
+        "history",
     ):
         st.session_state.pop(key, None)
 
@@ -120,8 +127,11 @@ if profile:
                 llm = LLMClient(LLMConfig.from_env()) if use_llm else None
                 try:
                     evalset = generate_eval_set(
-                        st.session_state.ingestion.chunks, req, profile,
-                        groundability=guard, llm=llm,
+                        st.session_state.ingestion.chunks,
+                        req,
+                        profile,
+                        groundability=guard,
+                        llm=llm,
                         output_path=Path(st.session_state.root) / "eval_set.json",
                     )
                     st.session_state.evalset = evalset
@@ -133,15 +143,21 @@ if profile:
                 st.metric("Test cases generated", len(evalset.cases))
                 st.json(evalset.model_dump(mode="json"))
                 st.download_button(
-                    "Download evaluation JSON", evalset.model_dump_json(indent=2),
-                    "eval_set.json", "application/json",
+                    "Download evaluation JSON",
+                    evalset.model_dump_json(indent=2),
+                    "eval_set.json",
+                    "application/json",
                 )
                 st.subheader("5 · Compile agent")
                 if st.button("Compile agent specification"):
                     llm = LLMClient(LLMConfig.from_env()) if use_llm else None
                     try:
                         spec = compile_agent_spec(
-                            req, profile, guard, evalset, llm=llm,
+                            req,
+                            profile,
+                            guard,
+                            evalset,
+                            llm=llm,
                             output_path=Path(st.session_state.root) / "agent_v0.json",
                         )
                         st.session_state.spec = spec
@@ -153,8 +169,10 @@ if profile:
                     st.success("Agent specification compiled.")
                     st.json(spec.model_dump(mode="json"))
                     st.download_button(
-                        "Download agent specification", spec.to_json(),
-                        "agent_v0.json", "application/json",
+                        "Download agent specification",
+                        spec.to_json(),
+                        "agent_v0.json",
+                        "application/json",
                     )
                     st.subheader("6 · Runtime")
                     question = st.text_input("Ask the compiled agent")
