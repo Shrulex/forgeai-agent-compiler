@@ -1,70 +1,49 @@
 # ForgeAI Build Status
 
-This file records repository implementation and the evidence currently available. "Code merged" is not the same as "externally deployed" or "live model benchmark completed".
+This tracker distinguishes implementation, automated verification, and external acceptance. A code commit or deployment blueprint is not equivalent to a passing test run, a public deployment, or provider-backed model-quality evidence.
 
 ## Milestone tracker
 
-| Milestone | Status on current branch | Evidence / remaining boundary |
+| Milestone | Implementation | Verified evidence / remaining gate |
 |---|---|---|
-| M0 — Repository, CI and LLM gateway | Complete | Merged foundation; provider gateway, retry/fallback and secret-hygiene tests |
-| M1 — Ingestion, database, hybrid retrieval and tools | Complete | Parser/database/tool/retrieval coverage; local Qdrant and BM25 implementation |
-| M2 — Profiler, intake and groundability | Complete | Deterministic corpus profile, five-question ceiling, evidence coverage and unsupported-scope tests |
-| M3 — Evaluation generation and agent compiler | Complete | Test-first, versioned 24-case suites; declarative agent JSON and tool-binding tests |
-| M4 — Generic runtime and CLI | Complete | Generic AgentSpec runtime, evidence citations, scoped tool execution and CLI tests |
-| M5 — Hybrid judge, critic-optimizer and reporter | Complete; CI verified | Deterministic + atomic-fact judge, five failure classes, up to three rounds, regression guard, Pareto tracking and three artifacts |
-| M6 — Streamlit workbench | Implemented; acceptance tests added | Full UI path now includes runtime, judge, optimizer and downloads; AppTest + Playwright smoke tests are part of CI |
-| M7 — Synthetic cross-domain demonstrations | Fixtures + compiler acceptance implemented | Policy and inventory corpora are checked through 24-case generation and agent compilation; live provider-backed answer quality remains unmeasured |
-| M8 — Hosting | Container/Render configuration implemented | Docker build is validated in CI; a public Render deployment and hosted smoke tests require access to the hosting account and remain unverified |
+| M0 — Repository, CI and LLM gateway | Implemented | Previous main CI run passed provider-gateway unit tests; Streamlit Community Cloud secrets support is added on the current acceptance branch and awaits CI |
+| M1 — Ingestion, SQLite, retrieval and tools | Implemented | Unit, DB and retrieval tests exist, including CSV/path confinement, calculator safety and FastEmbed numeric retrieval |
+| M2 — Profiler, intake and groundability | Implemented | Five-question ceiling, evidence coverage and scope-boundary tests; new negative intake-scope tests await full CI |
+| M3 — Evaluation generator and agent compiler | Implemented | Locked 24-case test set generated before synthesis, evidence-grounded facts, schema/compiler tests; new exact 10/4/6/4 procurement distribution awaits CI |
+| M4 — Generic runtime and CLI | Implemented | Runtime and tool allowlist tests exist; new unattended nine-stage compile pipeline, `compile` and `chat` CLI integration tests await full CI |
+| M5 — Hybrid judge, critic-optimizer and reporter | Implemented; previously CI-verified | PR #23 merged; run [46337810106](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46337810106) passed Ruff and **69 tests** on its merge commit |
+| M6 — Streamlit workbench | Implemented; acceptance expanded | Four tabs (Factory, Audit, Generic Chat, Diagnostics), SQLite project/chat persistence, safe upload lifecycle, AppTest and Playwright corpus-to-compile flow; current expanded browser/CI tests await green run |
+| M7 — Three cross-domain demonstrations | Source corpora committed; artifact automation added | HR policy sources + PDF, procurement CSV + two supplier PDFs, unseen synthetic municipal corpus; CI prepares compile-only artifact bundles for all three and uploads them for 30 days; current workflow must pass before verification is complete |
+| M8 — Hosting | Deployment configuration implemented | Streamlit Community Cloud secrets support, Render/Docker alternative, optional hosted browser test via `FORGEAI_HOSTED_URL`; no live URL or external deployment verified yet |
 
-## Verification record
+## Current acceptance branch
 
-- M0–M4 implementation and prior milestone evidence are recorded in the original sections below.
-- M5 CI correction PR #23 was merged to `main` at `15632da80309670981fbfe7129d09d416694fd06`.
-- CI run [46337810106](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46337810106) passed on that merge commit: Ruff formatting, Ruff lint, and `pytest -q` (**69 passed**).
-- The acceptance-closeout branch adds AppTest and Playwright workbench smoke coverage, automated policy/inventory compiler checks, collision-safe uploads, and a full UI path through M5 evaluation/optimization. The new commit is not counted as CI-verified until its own workflow run passes.
+The current closeout work is on `acceptance-closeout`. The latest run is [46340834229](https://github.com/Shrulex/forgeai-agent-compiler/actions/runs/46340834229); its result must be checked before merging. Previous closeout CI runs stopped on Ruff errors before executing the expanded suite, and are not evidence of full acceptance.
 
-## M5 implementation checks
+The repository now contains `docs/ACCEPTANCE_TEST_MATRIX.md`, which maps 28 acceptance checks to named test functions and explicitly marks the hosted smoke check as external/conditional. The closeout PR must not be merged until Ruff, all unit/integration/DB/AppTest/Playwright tests, all three compile-only demo preparations, and the production Docker build pass on the same commit.
 
-- [x] Deterministic response schema, status, retrieval, citation, exact tool-name/count/argument checks.
-- [x] Binary entailment checks for each atomic expected fact, with presentation order swapped.
-- [x] Failure classification: retrieval_miss, hallucination, wrong_refusal, tool_misuse and format_defect.
-- [x] Critic targets one retrieval setting or one prompt block.
-- [x] Maximum three candidate optimization rounds, unified JSON diffs, token budget and fixed EvalSet.
-- [x] Aggregate pass-rate regression gate and Pareto frontier.
-- [x] Early stop on full pass, token budget or improvement below 2%.
-- [x] iteration_logs.json, agent_best.json and final_report.md generation.
-- [x] M5 unit tests and the 69-test Python 3.12 CI run passed.
+## Demo data and expected case mix
 
-## M6 acceptance scope
+| Demo | Source files | Target evaluation categories |
+|---|---|---|
+| HR policies | Three Markdown policy files + synthetic employee handbook PDF | 12 single-document, 6 multi-document, 6 refusal |
+| Procurement | Inventory CSV + synthetic supplier quote PDF + supplier terms PDF | 10 single-document, 4 multi-document, 6 refusal, 4 tool-triggering |
+| Unseen municipal domain | Two synthetic Harborlight City parking/curbside Markdown files | 12 single-document, 6 multi-document, 6 refusal |
 
-- [x] Profile, requirements intake, groundability and pre-compilation evaluation generation in Streamlit.
-- [x] Generic runtime query flow.
-- [x] Hybrid judge and bounded optimizer workflow exposed in the UI.
-- [x] Download of iteration log, best agent and final report.
-- [x] Upload path sanitization and duplicate-name isolation.
-- [ ] Provider-backed end-to-end UI run using a real configured model; credentials are not stored in the repository.
+All examples are synthetic. They are not actual HR policy, supplier offers, municipal regulations, or legal guidance.
 
-## M7 acceptance scope
+## Current remaining external gates
 
-- [x] Policy and inventory demo corpora committed.
-- [x] Test path verifies each corpus through ingestion, profiling, intake, groundability, 24-case evaluation generation and agent compilation.
-- [ ] Live model answers, semantic judge scores and optimizer reports from a real provider run; do not treat synthetic test fixtures as benchmark results.
-
-## M8 acceptance scope
-
-- [x] Dockerfile, .dockerignore and Render blueprint are committed.
-- [x] CI builds the production Docker image.
-- [ ] Public service deployment, live health verification, fresh-upload smoke test and boundary test; requires an authorized hosting account.
+- **Hosted deployment:** requires an authorized Streamlit Community Cloud (or Render) account and public app URL. Set repository variable `FORGEAI_HOSTED_URL` to enable the optional remote Playwright smoke test.
+- **Provider-backed quality runs:** require real Ollama/Groq/OpenRouter credentials and a reachable provider. Each required domain needs genuine baseline/judge/optimizer outputs; compile-only artifacts intentionally record no score.
+- **Artifact retention:** CI uploads compile-only demo bundles as a 30-day workflow artifact. Long-term demo evidence should be downloaded and retained with the project/release.
 
 ## Known implementation boundaries
 
-- Ingestion does not perform OCR. Scanned/image-only PDFs are explicitly flagged.
-- Profiler lexical TF-IDF and lexical groundability are conservative first-pass signals, not proof of semantic entailment.
-- M3 expected facts and evidence IDs are created in Python; optional models only propose question wording.
-- M4 runtime treats retrieved document text as untrusted data and validates citations deterministically.
-- M5's LLM judge is applied only after deterministic checks pass; both order-swapped fact judgements must agree YES. Without a judge provider, its fallback is exact normalized-text matching.
-- FastEmbed uses the CPU ONNX model BAAI/bge-small-en-v1.5; no PyTorch dependency is included.
-
-## Historical M0–M4 evidence
-
-M0–M4 were merged and validated in the prior PRs and workflow runs described in their milestone PR histories. Their detailed historical checklists remain in the original milestone documentation: `docs/M2_FRONTEND.md`, `docs/M3_EVALUATION_AND_COMPILER.md`, and `docs/M4_RUNTIME_AND_CLI.md`.
+- Ingestion does not perform OCR; scanned/image-only PDFs are flagged.
+- Lexical profiling and groundability are first-pass evidence signals, not proofs of semantic entailment.
+- M3 expected facts/evidence IDs are generated deterministically from extracted source sentences; an optional LLM may propose question wording.
+- Runtime treats retrieved document text as untrusted and validates citations deterministically.
+- The LLM judge runs after deterministic checks pass; order-swapped atomic fact judgements must agree.
+- Optimizer is capped at three candidate rounds and applies regression protection; no provider-backed improvement is asserted until a live run produces evidence.
+- Dense retrieval uses CPU FastEmbed/ONNX and can be disabled for small-memory hosts.
