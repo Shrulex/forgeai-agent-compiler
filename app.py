@@ -27,6 +27,8 @@ from src.workbench import (
 )
 from tool_registry.registry import TOOL_REGISTRY
 
+st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
+
 
 @st.cache_resource(max_entries=2)
 def _cached_embedding_model():
@@ -44,7 +46,6 @@ def _create_retriever(dense_enabled: bool) -> HybridRetriever:
     return HybridRetriever(dense_enabled=False)
 
 
-st.set_page_config(page_title="ForgeAI Workbench", page_icon="⚙️", layout="wide")
 st.title("ForgeAI Agent Compiler")
 st.caption(
     "Build, ground, compile, evaluate and query a document-specific agent "
