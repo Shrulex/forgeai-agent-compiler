@@ -70,7 +70,7 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
                 state="visible",
                 timeout=30_000,
             )
-            assert page.get_by_text("Upload a corpus", exact=False).is_visible()
+            assert page.get_by_text("Upload your corpus", exact=False).is_visible()
             assert page.get_by_text("Agent brief", exact=True).is_visible()
         finally:
             browser.close()
