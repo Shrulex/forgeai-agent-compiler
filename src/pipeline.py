@@ -108,8 +108,7 @@ def compile_project(
             question_plan = conduct_intake(
                 clean_brief,
                 profile,
-                llm=llm,
-                auto_answer=auto_answer,
+                auto_answer=True,
             )
             selected_answers = dict(answers or {})
             if auto_answer:
@@ -251,7 +250,9 @@ def compile_project(
                 "chunks": ingestion.chunk_count,
                 "evaluation_cases": len(eval_set.cases),
                 "evaluation_categories": eval_set.category_counts,
-                "agent_version": agent.version,
+                "agent_version": (
+                    optimizer_result.best_agent.version if optimizer_result else agent.version
+                ),
                 "evaluated": optimizer_result is not None,
                 "best_pass_rate": (
                     optimizer_result.best_report.pass_rate if optimizer_result else None
