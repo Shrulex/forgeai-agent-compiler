@@ -42,7 +42,12 @@ def _corpus(tmp_path: Path):
         brief="Build an inventory and procurement assistant.",
         agent_role="Inventory assistant",
         audience="Procurement analysts",
-        supported_scope=["CSV lookup", "calculate numeric values", "inventory records"],
+        supported_scope=[
+            "CSV lookup",
+            "calculate numeric values",
+            "inventory records",
+            "multi_document_synthesis",
+        ],
         must_answer_topics=["inventory register", "reserve policy"],
         must_refuse_topics=["live external market prices"],
         requested_tools=["csv_lookup", "calculator"],
@@ -255,3 +260,28 @@ def test_compiler_writes_a_json_agent_artifact(tmp_path: Path) -> None:
     assert payload["version"] == 0
     assert payload["eval_case_count"] == 24
     assert payload["system_prompt"] == spec.system_prompt
+
+
+def test_eval_generator_respects_disabled_cross_document_scope(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    requirements = requirements.model_copy(
+        update={
+            "supported_scope": [
+                item for item in requirements.supported_scope if item != "multi_document_synthesis"
+            ]
+        }
+    )
+
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    assert len(suite.cases) == 24
+    assert suite.category_counts == {
+        "near_miss_refusal": 6,
+        "single_doc_factual": 14,
+        "tool_triggering": 4,
+    }

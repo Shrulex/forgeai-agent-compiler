@@ -1,26 +1,38 @@
 # M8 Deployment
 
-The repository includes container configuration for a managed Docker web service and a manual Render deployment workflow. The Blueprint disables automatic Git-push deploys so the explicit workflow can deploy and verify a known commit after repository CI.
+The primary hosted target is Streamlit Community Cloud, matching the lightweight Streamlit product architecture. Render remains available as an alternative through the committed render.yaml blueprint and Dockerfile.
 
-## Render service setup
+## Streamlit Community Cloud
 
-1. Connect this GitHub repository to Render and create/sync the included `render.yaml` blueprint.
-2. Confirm the service is a Docker web service on the `main` branch and that its health-check path is `/_stcore/health`.
-3. In GitHub repository Settings → Secrets and variables → Actions, add:
-   - `RENDER_API_KEY`: a Render API key with permission to deploy this service.
-   - `RENDER_SERVICE_ID`: the Render service ID for this repository's web service.
-4. Add LLM provider credentials separately in Render as secret environment variables only if provider-backed answer generation and optimization are needed. Do not commit provider keys or Render API keys.
-5. Sync the Blueprint so the service uses `autoDeployTrigger: off`; only then does the repository's manual deployment workflow control the deploy cadence.
-6. Open GitHub Actions → **ForgeAI Render Deploy** → Run workflow. Select the `main` branch and choose whether to clear the build cache.
-7. The workflow triggers a deploy for the selected Git commit, handles both immediate and queued API responses, waits for Render status `live`, retrieves the service URL, and checks `/_stcore/health`.
+1. Push the repository to GitHub and create a Streamlit Community Cloud app.
+2. Select repository Shrulex/forgeai-agent-compiler, branch main, and entry point app.py.
+3. Select Python 3.12 if the deployment UI exposes a runtime selector.
+4. Add provider settings in the app's Secrets panel. Example TOML:
 
-The workflow deliberately fails with a clear message when the two Render repository secrets are absent. A configured service and credentials are required; repository code cannot create access to an external Render account by itself.
+       PROVIDER = "groq"
+       GROQ_API_KEY = "..."
+       GROQ_MODEL = "openai/gpt-oss-20b"
+       LLM_FALLBACK_PROVIDER = "openrouter"
+       OPENROUTER_API_KEY = "..."
+       OPENROUTER_MODEL = "openrouter/free"
 
-## Run locally in Docker
+   The application gateway reads these values through st.secrets; environment variables and a local .env file take precedence. Never commit or paste secret values into logs, issues, or source.
+5. Deploy and verify the public root URL, the app's upload controls, all four tabs, a small corpus compile, a grounded chat response, an unsupported/refusal response, and the 24-case artifact download.
+6. Test a fresh upload after a restart. Streamlit Community Cloud local disk is ephemeral; download the output artifacts that must be retained. Dense retrieval is optional and the ONNX model resource is cached between reruns.
 
-```bash
-docker build -t forgeai-agent-compiler .
-docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
-```
+## Render alternative
 
-The CI pipeline builds the production image on every validated change. This is separate from evidence of a public deployment: the latter is recorded only after the manual workflow succeeds and the health check passes.
+Connect the repository to Render and select render.yaml. Add LLM provider keys as secret environment variables. Verify /_stcore/health and run the same fresh-upload smoke test. The Docker image runs the Streamlit process as a non-root user.
+
+## Local container verification
+
+    docker build -t forgeai-agent-compiler .
+    docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
+
+## Hosted CI smoke test
+
+After the public Community Cloud app is live, add a GitHub repository variable named `FORGEAI_HOSTED_URL` containing its base URL (for example `https://your-app-name.streamlit.app`). The CI workflow then reruns the same Playwright path against the hosted app: health check, four tabs, two-file upload, profile, intake, groundability, 24-case generation and agent compilation. Do not set this variable to a local URL or an unverified endpoint.
+
+## Verification boundary
+
+The repository contains deployment configuration and CI builds the production image. Configuration alone is not a live deployment. No public URL, hosted fresh-upload result or hosted model response should be marked complete until an authorized hosting account is used and the URL is independently checked.

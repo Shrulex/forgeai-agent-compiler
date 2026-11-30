@@ -6,7 +6,7 @@ The product is the **factory that builds and tests agents**, not a domain-specif
 
 ## Project status
 
-The repository is being built milestone by milestone against the nine mandatory OceanAI requirements and the M0–M8 engineering plan. See **docs/BUILD_STATUS.md** for verified progress. A milestone is not complete until its tests have run successfully.
+The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic CLI, hybrid evaluation/optimization, SQLite run persistence and three synthetic demo corpora. The current closeout branch adds a 28-check acceptance matrix and generated demo bundles; see **docs/BUILD_STATUS.md** for the exact CI and external-deployment verification boundary.
 
 ## Architecture
 
@@ -37,7 +37,7 @@ The compiler is orchestrated by deterministic Python state transitions. Language
     requirements.txt
     requirements-dev.txt
 
-The generic engine and tools remain separate from demo datasets and run evidence. Generated demo artifacts are committed; local secrets, virtual environments, and scratch databases are not.
+The generic engine and tools remain separate from demo datasets. Demo source corpora are committed; generated artifacts are produced under the selected run directory and must be committed or retained separately when a provider-backed run is completed. Local secrets, virtual environments and scratch databases are not committed.
 
 ## Requirements
 
@@ -89,6 +89,27 @@ For hosted inference, set PROVIDER=groq and populate GROQ_API_KEY. An optional L
     ruff check .
     ruff format --check .
 
+
+## Run a full compiler project
+
+Compile a demo without network or model credentials (this generates the locked tests and AgentSpec but explicitly skips quality scoring):
+
+    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --compile-only --no-dense
+
+Run the full lifecycle with a configured inference provider. This evaluates the baseline, performs at most three critic-optimizer rounds, and writes the iteration log, best agent and final report:
+
+    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --max-iterations 3 --no-dense
+
+Chat with any compiled agent:
+
+    python cli.py chat --agent runs/demo_3_unseen/agent_best.json --docs demos/demo_3_unseen/docs --db data/forgeai.db
+
+Launch the four-tab workbench:
+
+    streamlit run app.py
+
+The compile-only path is suitable for offline CI and must not be presented as a model-quality evaluation. A full run needs a working Ollama service or configured Groq/OpenRouter credentials.
+
 ## Current M0 gateway API
 
     from src.llm_client import LLMClient, LLMConfig
@@ -117,7 +138,7 @@ The client supports Ollama, Groq, and OpenRouter through their OpenAI-compatible
 | M4 | Generic runtime and CLI | Any valid agent definition can be loaded and run |
 | M5 | Hybrid judge, optimizer and reporter | Failure classification, prompt diffs and regression tests |
 | M6 | Streamlit workbench | AppTest and browser E2E tests |
-| M7 | Two required demos plus third-domain generalization | Full, schema-valid artifacts committed for all runs |
-| M8 | Public hosting | Hosted smoke and fresh-upload tests |
+| M7 | HR and procurement demos plus third-domain generalization | Three source corpora committed; CI generates auditable compile-only artifact bundles; provider-backed scores remain external |
+| M8 | Public hosting | Streamlit Community Cloud/Render configuration and optional hosted smoke test; public URL requires external deployment |
 
 See the original OceanAI assignment for the mandatory acceptance criteria. Engineering enhancements never replace those nine requirements.

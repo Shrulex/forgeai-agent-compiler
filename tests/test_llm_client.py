@@ -185,3 +185,30 @@ def test_from_env_loads_local_dotenv_file(monkeypatch, tmp_path) -> None:
 
     assert config.provider == "groq"
     assert config.providers["groq"].api_key == "local-test-token"
+
+
+def test_from_env_reads_streamlit_cloud_secrets(monkeypatch) -> None:
+    from src import llm_client
+
+    monkeypatch.delenv("PROVIDER", raising=False)
+    monkeypatch.delenv("LLM_FALLBACK_PROVIDER", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    monkeypatch.setattr(
+        llm_client,
+        "_load_streamlit_secrets",
+        lambda: {
+            "PROVIDER": "groq",
+            "GROQ_API_KEY": "streamlit-secret-token",
+            "GROQ_MODEL": "openai/gpt-oss-20b",
+            "LLM_FALLBACK_PROVIDER": "openrouter",
+            "OPENROUTER_API_KEY": "router-secret-token",
+        },
+    )
+
+    config = LLMConfig.from_env()
+
+    assert config.provider == "groq"
+    assert config.providers["groq"].api_key == "streamlit-secret-token"
+    assert config.providers["openrouter"].api_key == "router-secret-token"
+    assert config.fallback_provider == "openrouter"

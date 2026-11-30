@@ -1,0 +1,48 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 629 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+(Apex Components - Synthetic Supplier Quote) Tj
+0 -18 Td
+(Quote reference AC-2026-041; fictional values for ForgeAI procurement acceptance tests.) Tj
+0 -18 Td
+(AX-100: unit price 19.50 credits; minimum quantity 10; lead time 5 working days.) Tj
+0 -18 Td
+(BX-220: unit price 125.00 credits; minimum quantity 2; lead time 8 working days.) Tj
+0 -18 Td
+(CX-310: unit price 42.75 credits; minimum quantity 5; lead time 6 working days.) Tj
+0 -18 Td
+(Freight is 35.00 credits per shipment; tax is not stated in this quote.) Tj
+0 -18 Td
+(Prices and supplier identity are synthetic and are not a real offer.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+990
+%%EOF
