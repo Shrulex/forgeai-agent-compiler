@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +33,16 @@ def allocate_upload_path(root: str | Path, name: str) -> Path:
         candidate = destination_root / f"{Path(filename).stem}_{counter}{Path(filename).suffix}"
         counter += 1
     return candidate
+
+
+def cleanup_workbench_directory(root: str | Path) -> bool:
+    """Delete only a direct ForgeAI workbench child of the system temp directory."""
+    candidate = Path(root).expanduser().resolve()
+    temp_root = Path(tempfile.gettempdir()).resolve()
+    if candidate.parent != temp_root or not candidate.name.startswith("forgeai-workbench-"):
+        return False
+    shutil.rmtree(candidate, ignore_errors=True)
+    return True
 
 
 def evaluate_agent_spec(
