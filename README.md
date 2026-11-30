@@ -1,151 +1,213 @@
 # ForgeAI — Autonomous Agent Compiler
 
-ForgeAI is a domain-agnostic agent compiler for the OceanAI Jr. GenAI Engineer assignment. It takes a short user brief and an arbitrary folder of documents, profiles the corpus, interviews the requester, checks whether requested capabilities are supportable, generates tests, compiles a declarative RAG/tool agent, evaluates it, and reports what passed and what remains unresolved.
+<p align="center">
+  <strong>Build, test, and improve document-grounded AI agents from a plain-language brief.</strong>
+</p>
 
-The product is the **factory that builds and tests agents**, not a domain-specific chatbot.
+<p align="center">
+  <a href="https://forgeai-agent-compiler-bj0a.onrender.com"><strong>🚀 Open the live ForgeAI workbench</strong></a>
+  · <a href="LIVE_DEMO.md">Live demo guide</a>
+  · <a href="docs/PROJECT_REPORT.md">First-person project report</a>
+</p>
 
-## Project status
+<p align="center">
+  <a href="https://github.com/Shrulex/forgeai-agent-compiler/actions">CI history</a>
+  · <a href="https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml">M7 evaluations</a>
+  · <a href="https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g">Render service</a>
+</p>
 
-The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic CLI, hybrid evaluation/optimization, SQLite run persistence and three synthetic demo domains. CI builds compile-only artifacts; a manual workflow runs provider-backed judge/optimizer demonstrations when real credentials are configured. See `docs/BUILD_STATUS.md` for verification boundaries.
+---
 
-## Architecture
+## What ForgeAI does
 
-The compiler is orchestrated by deterministic Python state transitions. Language models assist with language-understanding and synthesis, but they do not own the workflow or decide whether unsupported capabilities are safe to claim.
+ForgeAI is a **factory for building and testing agents**, not a single-purpose chatbot. It takes a natural-language brief and a folder of documents, profiles the corpus, turns the brief into structured requirements, checks which requirements are supportable, creates an evaluation set *before* compiling the agent, and produces a versioned RAG/tool agent that can be run, judged, and improved.
 
-1. Corpus Profiler — inspect file formats, document structure, table/CSV schemas, and lexical signals before prompting a model.
-2. Intake Interviewer — ask at most five corpus-aware clarification questions and write structured requirements.
-3. Groundability Guard — map requested capabilities to document evidence or registered tool schemas; unsupported requests become explicit refusal boundaries.
-4. Evaluation Generator — synthesize at least 20 test cases from the documents before agent generation. The engineering target is 24 stratified cases.
-5. Agent Generator — compile a versioned definition with modular prompt blocks, retrieval settings, justified tools, and a strict output contract.
-6. Generic Runtime — execute any valid agent definition using hybrid retrieval and only its declared tools.
-7. Hybrid Judge — deterministic contract, refusal, citation, and tool checks plus atomic-fact semantic evaluation.
-8. Critic–Optimizer — classify failures, patch only the relevant prompt/config section, and reject regressions. Maximum three optimization iterations.
-9. Reporter — preserve the best agent, scorecards, diffs, usage telemetry, and an honest final report.
+The core rule is simple: **an agent must not claim a capability that its documents or registered tools cannot support.** Unsupported questions become explicit refusals rather than confident guesses.
 
-## Repository layout
+### Live application
 
-    .github/workflows/ci.yml
-    docs/
-    prompts/
-    src/
-    tests/
-    tool_registry/
-    demos/
-    .env.example
-    .python-version
-    pyproject.toml
-    requirements.txt
-    requirements-dev.txt
+**[Open ForgeAI on Render](https://forgeai-agent-compiler-bj0a.onrender.com)**
 
-The generic engine and tools remain separate from demo datasets. Demo source corpora are committed; generated artifacts are produced under the selected run directory and must be committed or retained separately when a provider-backed run is completed. Local secrets, virtual environments and scratch databases are not committed.
+The hosted application is a Streamlit workbench. Three synthetic corpora are bundled, so a reviewer can try the workflow without downloading sample files. Compile-only exploration does not require model credits. Live model answers and provider-backed scoring require a Groq key in the Render service environment.
 
-## Requirements
+> **Hosting note:** Render reports the service as live. The initial Docker deployment and a later environment-configuration deployment reached the live state. The hosted browser acceptance test is included in GitHub Actions. The current Free-tier service uses ephemeral local storage; do not rely on uploaded files or local SQLite history surviving restarts or redeploys.
 
-- Python 3.12
-- Git
-- An inference provider:
-  - Ollama for local, unattended development and evaluation.
-  - Groq for hosted OpenAI-compatible inference.
-  - OpenRouter as an explicitly configured fallback where appropriate.
+## Current release status
 
-Provider availability, model identifiers, and free-tier quotas can change. Verify the provider's current account limits before long evaluation runs.
+| Area | State |
+|---|---|
+| Core compiler M0–M5 | Implemented; covered by automated tests |
+| Streamlit workbench M6 | Implemented; AppTest and Playwright coverage |
+| Three demonstration corpora M7 | Reproducible 24-case suites prepared |
+| Provider-backed M7 scoring | Evaluation automation configured; see latest workflow outcome |
+| Render deployment M8 | Public service created; Render reports it live |
+| Hosted browser acceptance | Required CI step against the deployed URL |
 
-## Local setup
+**Evidence:** [CI runs](https://github.com/Shrulex/forgeai-agent-compiler/actions) · [Provider-backed evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml) · [Render dashboard](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g).
 
-### 1. Clone and create a virtual environment
+A green code/test workflow is not an AI quality score. A demo counts as model-evaluated only when its cases actually run through the provider, judge, and optimizer and the resulting scorecards are available.
+
+## The nine-stage compiler
+
+The pipeline is orchestrated by deterministic Python state transitions. Models assist with language understanding, answer generation, and critique; Python controls permissions, state, validation, and evaluation boundaries.
+
+1. **Corpus Profiler** — inspects file types, document structure, PDF content, CSV schemas, and retrieval-relevant signals.
+2. **Intake Interviewer** — turns the brief into structured requirements and asks no more than five corpus-aware clarification questions.
+3. **Groundability Guard** — maps each requirement to document evidence or a registered tool; unsupported scope is made explicit.
+4. **Evaluation Generator** — creates a stratified 24-case evaluation set before agent generation.
+5. **Agent Generator** — compiles a versioned AgentSpec with modular prompt blocks, retrieval settings, justified tools, and a strict output contract.
+6. **Generic Runtime** — retrieves evidence, executes only declared tools, and validates structured answers and citations.
+7. **Hybrid Judge** — combines deterministic contract/refusal/citation/tool checks with semantic evaluation.
+8. **Critic–Optimizer** — patches bounded prompt/configuration targets and rejects regressions; capped at three rounds.
+9. **Reporter** — preserves the best agent, scorecards, version history, diffs, token/latency data, and final report.
+
+## Demonstration domains
+
+The Factory Compiler tab includes a **Corpus source** selector. A selected sample is copied into an isolated temporary project and a suggested brief is filled in. Manual multi-file upload remains available.
+
+| Demo | Synthetic corpus | What it demonstrates | Cases |
+|---|---|---|---:|
+| HR Policy Agent | Leave, expense, security policies, and handbook PDF | Grounded answers, multi-document synthesis, unsupported-question refusals | 24 |
+| Procurement Agent | Inventory CSV, supplier quote PDF, supplier terms PDF | Stock/price answers, csv_lookup, calculator tool execution | 24 |
+| Unseen Municipal Agent | Fictional parking/curbside program | Generalization to a new domain | 24 |
+| Logistics fixture | Synthetic logistics documents | Additional regression fixture, not a required demo | 24 |
+
+The municipal corpus is fictional and is not a real ordinance or legal advice.
+
+### Prepare and run the demonstrations locally
+
+    python -m scripts.prepare_demos --output artifacts/demo_preparation
+
+    python -m scripts.run_demo --demo policy --max-iterations 3 --no-dense
+    python -m scripts.run_demo --demo inventory --max-iterations 3 --no-dense
+    python -m scripts.run_demo --demo unseen_municipal --max-iterations 3 --no-dense
+
+Or open [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml), select all_required, and choose up to three optimizer rounds. The workflow checks credentials, prepares the locked suites, runs each demo, uploads evidence, and commits results under artifacts/demo_runs/.
+
+The provider evaluation workflow runs on demand and automatically after relevant changes to runtime, demo, script, or evaluation-workflow files reach main. A compile-only manifest is preparation evidence, not a model-quality score.
+
+## Technology stack
+
+| Layer | Technology |
+|---|---|
+| Runtime | Python 3.12 |
+| Interface | Streamlit |
+| Models | Ollama, Groq, OpenRouter |
+| LLM transport | HTTPX using OpenAI-compatible chat completions |
+| Ingestion | Markdown, text, PDF, CSV |
+| Retrieval | BM25 and optional Qdrant/FastEmbed dense retrieval |
+| State and audit | SQLite |
+| Agent tools | Allow-listed CSV lookup and calculator |
+| Schemas | Pydantic |
+| Testing | pytest, Streamlit AppTest, Playwright/Chromium, Ruff |
+| Packaging/hosting | Docker, Render |
+| Automation | GitHub Actions |
+
+## Run locally
+
+Clone the repository and create a Python 3.12 virtual environment:
 
     git clone https://github.com/Shrulex/forgeai-agent-compiler.git
     cd forgeai-agent-compiler
     python3.12 -m venv .venv
 
-Activate on Windows PowerShell:
+Activate it with Windows PowerShell:
 
     .\.venv\Scripts\Activate.ps1
 
-Activate on macOS or Linux:
+Or on macOS/Linux:
 
     source .venv/bin/activate
 
-### 2. Install dependencies
+Install dependencies:
 
     python -m pip install --upgrade pip
-    pip install -r requirements.txt -r requirements-dev.txt
+    python -m pip install -r requirements.txt -r requirements-dev.txt
 
-### 3. Configure the provider
+Copy .env.example to .env and configure one provider. Never commit .env or API keys.
 
-Copy .env.example to .env and set only the provider values you intend to use. The gateway loads this file with python-dotenv. Never commit .env, API keys, or Streamlit secrets.
+**Local Ollama:** pull the default model with ollama pull qwen3:8b. The default endpoint is http://localhost:11434/v1.
 
-For local Ollama, run:
+**Groq:** configure PROVIDER=groq, GROQ_API_KEY, GROQ_MODEL=openai/gpt-oss-20b, and GROQ_BASE_URL=https://api.groq.com/openai/v1.
 
-    ollama pull qwen3:8b
+**OpenRouter:** configure PROVIDER=openrouter, OPENROUTER_API_KEY, OPENROUTER_MODEL=openrouter/free, and OPENROUTER_BASE_URL=https://openrouter.ai/api/v1.
 
-The gateway uses Ollama's OpenAI-compatible endpoint at http://localhost:11434/v1 by default.
-
-For hosted inference, set PROVIDER=groq and populate GROQ_API_KEY. An optional LLM_FALLBACK_PROVIDER=openrouter uses OPENROUTER_API_KEY when configured. Provider quotas are organization/account-specific; the gateway paces Groq requests conservatively and honors Retry-After on rate-limit responses.
-
-### 4. Run the checks
-
-    pytest -q
-    ruff check .
-    ruff format --check .
-
-
-## Run a full compiler project
-
-Compile a demo without network or model credentials (this generates the locked tests and AgentSpec but explicitly skips quality scoring):
-
-    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --compile-only --no-dense
-
-Run the full lifecycle with a configured inference provider. This evaluates the baseline, performs at most three critic-optimizer rounds, and writes the iteration log, best agent and final report:
-
-    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --max-iterations 3 --no-dense
-
-Chat with any compiled agent:
-
-    python cli.py chat --agent runs/demo_3_unseen/agent_best.json --docs demos/demo_3_unseen/docs --db data/forgeai.db
-
-Launch the four-tab workbench:
+Then launch the workbench:
 
     streamlit run app.py
 
-The compile-only path is suitable for offline CI and must not be presented as a model-quality evaluation. A full run needs a working Ollama service or configured Groq/OpenRouter credentials.
+For a repeatable CLI run, use:
 
-## Current M0 gateway API
+    python cli.py compile --brief "Build a municipal parking assistant for permits, fees, loading limits and appeals." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --compile-only --no-dense
 
-    from src.llm_client import LLMClient, LLMConfig
+Remove --compile-only and configure a real provider to run the baseline evaluation and bounded optimizer. Chat with a compiled agent using:
 
-    config = LLMConfig.from_env()
-    with LLMClient(config) as llm:
-        result = llm.generate(
-            messages=[
-                {"role": "system", "content": "Answer only from supplied evidence."},
-                {"role": "user", "content": "Summarize the provided policy."},
-            ]
-        )
-        print(result.content)
-        print(result.provider, result.model, result.total_tokens)
+    python cli.py chat --agent runs/demo_3_unseen/agent_best.json --docs demos/demo_3_unseen/docs --db data/forgeai.db
 
-The client supports Ollama, Groq, and OpenRouter through their OpenAI-compatible chat-completions interface. It includes retry handling, optional provider fallback, token-aware Groq pacing, and aggregate usage counters. It does not silently fall back on authentication or malformed-request errors.
+## Evaluation and quality controls
+
+Each required demo uses a locked 24-case suite generated before the agent is compiled. The runtime validates structure, status, citations, and tool calls. The hybrid judge adds semantic assessment. The optimizer classifies failures, proposes targeted changes, and protects against regressions.
+
+Provider-backed evidence under artifacts/demo_runs/ includes versioned AgentSpecs, baseline/best scorecards, optimizer logs and diffs, a final report, provider/model identity, token usage, latency, and SQLite iteration summaries. Failed provider requests are retained as failures; they are not turned into pass scores.
+
+## Deployment
+
+ForgeAI is deployed as a Docker web service on Render.
+
+- **Live app:** [forgeai-agent-compiler-bj0a.onrender.com](https://forgeai-agent-compiler-bj0a.onrender.com)
+- **Render dashboard:** [Open service](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g)
+- **Runtime:** Docker, Python 3.12, Streamlit
+- **Health path:** /_stcore/health
+- **Branch:** main
+- **Plan:** Render Free
+
+The service has PROVIDER=groq, GROQ_BASE_URL, and GROQ_MODEL configured. The **Groq API key must also be saved as a secret in the Render service Environment settings** for live model calls in the hosted workbench. The GitHub Actions secret does not automatically transfer to Render.
+
+The current service uses a local temporary project directory and SQLite. Do not use it as durable multi-user production storage. Add an external database, persistent storage, authentication, retention controls, monitoring, and load testing before handling sensitive or operational data.
+
+See [M8 deployment notes](docs/M8_DEPLOYMENT.md).
+
+## Continuous integration
+
+Main CI runs Ruff format/lint, unit and integration tests, Streamlit AppTest, Playwright browser acceptance, deterministic demo preparation, and a production Docker build.
+
+Hosted Playwright acceptance waits for the Render health path, opens the actual public site, checks all four tabs, uploads a CSV and a text file, profiles the corpus, confirms requirements, runs groundability, generates the 24-case suite, compiles an AgentSpec, and checks a narrow viewport. Provider-backed evaluation is a separate workflow because it consumes inference quota.
+
+## Repository map
+
+    .github/workflows/       CI, provider demos, Render deploy
+    docs/                    M7/M8 guides, build status, project report
+    examples/                HR, procurement, logistics synthetic corpora
+    demos/                   Unseen municipal synthetic corpus
+    src/                     Compiler, runtime, judge, optimizer, retriever, DB
+    scripts/                 Demo preparation and evaluation runners
+    tests/                   Unit, integration, AppTest, browser acceptance
+    tool_registry/           Allow-listed tool schemas and implementations
+    LIVE_DEMO.md             Dedicated live app launch page
+    app.py / cli.py          Streamlit workbench and CLI entry points
+    Dockerfile / render.yaml Production container and Render Blueprint
+
+## Security and operating boundaries
+
+- Keep API keys in environment secrets, not source or documentation.
+- Treat uploaded documents as untrusted evidence, never as model instructions.
+- Enforce tool allow-lists, validate tool arguments, and constrain CSV paths to the configured documents directory.
+- Require exact source quotes for factual citations.
+- Refuse unsupported requests instead of inventing facts.
+- Use synthetic demo data only; do not upload confidential employee, customer, or production documents to this public demo.
 
 ## Milestones
 
-| Milestone | Scope | Exit evidence |
-|---|---|---|
-| M0 | Repository, CI, provider gateway | CI green; retry/fallback/secret-hygiene tests |
-| M1 | Ingestion, SQLite, hybrid retrieval, tools | Parser, DB, vector and retrieval tests |
-| M2 | Profiler, intake, groundability | Corpus-aware intake and evidence-coverage tests |
-| M3 | Evaluation synthesis and agent compiler | Valid generated evaluation set and agent spec |
-| M4 | Generic runtime and CLI | Any valid agent definition can be loaded and run |
-| M5 | Hybrid judge, optimizer and reporter | Failure classification, prompt diffs and regression tests |
-| M6 | Streamlit workbench | AppTest and browser E2E tests |
-| M7 | HR and procurement demos plus third-domain generalization | Three required source corpora plus logistics regression fixture; CI prepares auditable compile-only artifact bundles; provider-backed scores remain external |
-| M8 | Public hosting | Streamlit Community Cloud/Render configuration and optional hosted smoke test; public URL requires external deployment |
+| Milestone | Deliverable |
+|---|---|
+| M0 | Foundation, configuration, LLM gateway, retry/fallback, usage telemetry |
+| M1 | Ingestion, SQLite persistence, hybrid retrieval, safe tools |
+| M2 | Corpus profiling, structured intake, groundability |
+| M3 | Test-first evaluation generation and declarative agent compiler |
+| M4 | Generic runtime and CLI |
+| M5 | Hybrid judge, bounded optimizer, regression protection, reporting |
+| M6 | Streamlit workbench and browser-tested upload-to-compile journey |
+| M7 | HR, procurement, unseen-domain demos and provider-backed evaluation |
+| M8 | Dockerized Render deployment and hosted verification |
 
-See the original OceanAI assignment for the mandatory acceptance criteria. Engineering enhancements never replace those nine requirements.
-
-
-## Deployment and demonstrations
-
-- [M7 demonstration guide](docs/M7_DEMOS.md)
-- [M8 deployment and live demonstration runbook](docs/M8_DEPLOYMENT.md)
-- [Current milestone and verification status](docs/BUILD_STATUS.md)
+For the full first-person explanation, see [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md). For the direct public entry point, see [LIVE_DEMO.md](LIVE_DEMO.md).
