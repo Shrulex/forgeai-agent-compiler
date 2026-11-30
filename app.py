@@ -53,6 +53,8 @@ def reset_pipeline() -> None:
         "history",
         "optimization",
         "artifact_paths",
+        "run_id",
+        "generic_chat_history",
     ):
         st.session_state.pop(key, None)
 
@@ -102,6 +104,17 @@ with factory_tab:
             st.session_state.ingestion = ingestion
             st.session_state.profile = profile
             st.session_state.brief = brief
+            database_path = os.getenv("FORGEAI_DB_PATH", "data/forgeai.db")
+            with Database(database_path) as database:
+                run_id = database.create_run(
+                    profile.root,
+                    brief,
+                    status="profiled",
+                )
+                for document in ingestion.manifest()["documents"]:
+                    database.add_document(run_id, document)
+            st.session_state.run_id = run_id
+            st.session_state.db_path = database_path
             for key in (
                 "plan",
                 "requirements",
@@ -254,6 +267,13 @@ with factory_tab:
                                 output_path=Path(st.session_state.root) / "agent_v0.json",
                             )
                             st.session_state.spec = spec
+                            if st.session_state.get("run_id"):
+                                with Database(st.session_state.db_path) as database:
+                                    database.update_run(
+                                        st.session_state.run_id,
+                                        status="compiled",
+                                        best_version="agent_v0",
+                                    )
                             st.session_state.pop("history", None)
                             st.session_state.pop("optimization", None)
                             st.session_state.pop("artifact_paths", None)
@@ -285,6 +305,15 @@ with factory_tab:
                                     documents_root=st.session_state.root,
                                 )
                                 response = runtime.ask(question)
+                                if st.session_state.get("run_id"):
+                                    with Database(st.session_state.db_path) as database:
+                                        database.add_chat_log(
+                                            st.session_state.run_id,
+                                            str(spec.version),
+                                            question,
+                                            response.model_dump(mode="json"),
+                                            latency_ms=response.latency_ms,
+                                        )
                                 st.session_state.history = st.session_state.get("history", []) + [
                                     {
                                         "question": question,
@@ -325,12 +354,15 @@ with factory_tab:
                                         documents_root=st.session_state.root,
                                     )
 
-                                result = optimize_agent(
-                                    spec,
-                                    evaluator,
-                                    config=OptimizerConfig(max_iterations=3),
-                                    llm=llm,
-                                )
+                                with Database(st.session_state.db_path) as database:
+                                    result = optimize_agent(
+                                        spec,
+                                        evaluator,
+                                        config=OptimizerConfig(max_iterations=3),
+                                        llm=llm,
+                                        database=database,
+                                        run_id=st.session_state.run_id,
+                                    )
                                 artifact_dir = Path(st.session_state.root) / "artifacts"
                                 paths = write_optimizer_artifacts(result, artifact_dir)
                                 st.session_state.optimization = result
@@ -534,7 +566,7 @@ with diagnostics_tab:
         "provider_credential_detected": secret_present,
     }
     st.json(diagnostics)
-    database_path = Path("data/forgeai.db")
+    database_path = Path(os.getenv("FORGEAI_DB_PATH", "data/forgeai.db"))
     if database_path.is_file():
         with Database(database_path) as database:
             runs = database.connection.execute(
