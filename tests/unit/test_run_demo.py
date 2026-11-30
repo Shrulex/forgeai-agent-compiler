@@ -60,7 +60,6 @@ def test_scorecard_contains_baseline_best_and_each_iteration() -> None:
     assert card["stopped_reason"] == "all_cases_passed"
 
 
-
 def test_persist_agent_version_writes_valid_versioned_json(tmp_path) -> None:
     agent = SimpleNamespace(
         version=3,
