@@ -8,7 +8,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle
 
-from src.ingest import chunk_text, ingest_folder
+from src.ingest import _first_pdf_heading, chunk_text, ingest_folder
 
 
 def _make_pdf(path: Path, pages: list[list[list[str]]]) -> None:
@@ -31,6 +31,16 @@ def _make_pdf(path: Path, pages: list[list[list[str]]]) -> None:
         )
         story.append(table)
     document.build(story)
+
+
+def test_pdf_heading_detector_ignores_sentence_lines() -> None:
+    assert (
+        _first_pdf_heading(
+            "Security and Access Policy\\nEmployees must use multi-factor authentication."
+        )
+        == "Security and Access Policy"
+    )
+    assert _first_pdf_heading("Employees must use multi-factor authentication.") is None
 
 
 def test_chunk_text_validates_overlap_and_preserves_context() -> None:
