@@ -42,7 +42,7 @@ class OptimizerConfig(BaseModel):
 
     max_iterations: int = Field(default=3, ge=0, le=3)
     min_improvement: float = Field(default=0.02, ge=0.02, le=1.0)
-    token_budget: int = Field(default=32_000, ge=1)
+    token_budget: int = Field(default=180_000, ge=1)
     top_k_step: int = Field(default=2, ge=1, le=10)
 
 
