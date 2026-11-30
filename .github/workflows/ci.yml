@@ -38,5 +38,14 @@ jobs:
         run: ruff check .
       - name: Run unit, integration and browser acceptance tests
         run: pytest -q
+      - name: Prepare all deterministic demo artifacts
+        run: python -m scripts.prepare_demos --output artifacts/demo_preparation
+      - name: Upload demo preparation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: forgeai-demo-preparation
+          path: artifacts/demo_preparation/
+          if-no-files-found: error
+          retention-days: 30
       - name: Build production container
         run: docker build --tag forgeai-agent-compiler:ci .

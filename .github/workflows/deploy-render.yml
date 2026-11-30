@@ -1,0 +1,101 @@
+name: ForgeAI Render Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      clear_cache:
+        description: Clear the Render build cache before deploying
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+      RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+      CLEAR_CACHE: ${{ inputs.clear_cache }}
+      COMMIT_SHA: ${{ github.sha }}
+    steps:
+      - name: Validate Render secrets
+        shell: bash
+        run: |
+          test -n "$RENDER_API_KEY" || { echo "::error::Add the RENDER_API_KEY repository secret."; exit 1; }
+          test -n "$RENDER_SERVICE_ID" || { echo "::error::Add the RENDER_SERVICE_ID repository secret."; exit 1; }
+
+      - name: Trigger deploy and verify health
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          api_key = os.environ["RENDER_API_KEY"]
+          service_id = os.environ["RENDER_SERVICE_ID"]
+          base_url = "https://api.render.com/v1"
+          headers = {
+              "Accept": "application/json",
+              "Content-Type": "application/json",
+              "Authorization": f"Bearer {api_key}",
+          }
+
+          def request_json(url, method="GET", body=None):
+              data = json.dumps(body).encode("utf-8") if body is not None else None
+              request = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  return json.load(response)
+
+          deploy = request_json(
+              f"{base_url}/services/{service_id}/deploys",
+              method="POST",
+              body={
+                  "commitId": os.environ["COMMIT_SHA"],
+                  "clearCache": "clear" if os.environ["CLEAR_CACHE"].lower() == "true" else "do_not_clear",
+                  "deployMode": "build_and_deploy",
+              },
+          )
+          deploy_id = deploy["id"]
+          print(f"Triggered Render deploy {deploy_id} for commit {os.environ['COMMIT_SHA']}.")
+
+          terminal_failures = {
+              "build_failed",
+              "update_failed",
+              "canceled",
+              "pre_deploy_failed",
+              "deactivated",
+          }
+          for attempt in range(80):
+              state = request_json(
+                  f"{base_url}/services/{service_id}/deploys/{deploy_id}"
+              )
+              status = state.get("status", "unknown")
+              print(f"Render deploy status: {status}")
+              if status == "live":
+                  break
+              if status in terminal_failures:
+                  raise SystemExit(f"Render deployment ended in status: {status}")
+              time.sleep(15)
+          else:
+              raise SystemExit("Render deployment did not reach live within 20 minutes.")
+
+          service_payload = request_json(f"{base_url}/services/{service_id}")
+          service = service_payload.get("service", service_payload)
+          service_url = service.get("serviceDetails", {}).get("url")
+          if not service_url:
+              raise SystemExit("Render API response did not include serviceDetails.url.")
+          health_url = service_url.rstrip("/") + "/_stcore/health"
+          request = urllib.request.Request(health_url, headers={"Accept": "text/plain"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              if response.status != 200:
+                  raise SystemExit(f"Health endpoint returned HTTP {response.status}.")
+              print(f"ForgeAI health check passed: {health_url}")
+          PY
