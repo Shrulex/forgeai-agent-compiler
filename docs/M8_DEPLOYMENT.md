@@ -29,6 +29,10 @@ Connect the repository to Render and select render.yaml. Add LLM provider keys a
     docker build -t forgeai-agent-compiler .
     docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
 
+## Hosted CI smoke test
+
+After the public Community Cloud app is live, add a GitHub repository variable named `FORGEAI_HOSTED_URL` containing its base URL (for example `https://your-app-name.streamlit.app`). The CI workflow then reruns the same Playwright path against the hosted app: health check, four tabs, two-file upload, profile, intake, groundability, 24-case generation and agent compilation. Do not set this variable to a local URL or an unverified endpoint.
+
 ## Verification boundary
 
 The repository contains deployment configuration and CI builds the production image. Configuration alone is not a live deployment. No public URL, hosted fresh-upload result or hosted model response should be marked complete until an authorized hosting account is used and the URL is independently checked.
