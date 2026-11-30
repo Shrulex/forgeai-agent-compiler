@@ -1,17 +1,29 @@
 # M7 Demonstrations
 
-Two synthetic corpus demonstrations exercise portability:
+Three synthetic corpora exercise domain portability:
 
-- **Policy corpus:** three policies in `examples/demo_policy/`. Brief: `Build a policy assistant that answers employee questions from the supplied policies and cites sources.`
-- **Inventory corpus:** inventory records in `examples/demo_inventory/inventory.csv`. Brief: `Build an inventory assistant that answers stock and price questions using the provided table and calculations only when supported.`
+- **Policy:** three policy documents in `examples/demo_policy/`.
+- **Inventory:** a structured stock CSV in `examples/demo_inventory/`. The CSV-only corpus is intentional so the compiler exercises the one-document, table-lookup and calculator path.
+- **Logistics:** dispatch and fleet-safety guides in `examples/demo_logistics/` (third-domain generalisation corpus).
 
-## Walkthrough
+## Prepare compiler artifacts
+
+Run the deterministic preparation pipeline from the repository root:
+
+```bash
+python -m scripts.prepare_demos --output artifacts/demo_preparation
+```
+
+For each corpus, the command writes a corpus profile, intake questions, requirements, groundability matrix, exactly 24 source-grounded evaluation cases and an `agent_v0.json` specification. It does not call an inference provider. The manifest therefore marks `evaluation_runtime_status` as `not_run`; these files are compiler-preparation evidence, not measured answer quality or optimization results.
+
+## Guided workbench walkthrough
 
 1. Run `streamlit run app.py`.
 2. Upload one example corpus at a time.
-3. Enter the brief and profile the corpus.
-4. Confirm requirements, review coverage, generate evaluation, and compile.
-5. Ask one grounded and one unsupported question; inspect status, citations and tools.
-6. Repeat using the other corpus and fresh requirements.
+3. Enter the corresponding brief from `scripts/prepare_demos.py` and profile the corpus.
+4. Confirm requirements, review evidence coverage, generate the evaluation set and compile the agent.
+5. Configure a supported LLM provider before attempting runtime questions or semantic judging.
+6. Ask a grounded and a near-miss unsupported question; inspect the response status, citations and tool output.
+7. Repeat with the other corpora and fresh requirements. Do not reuse one agent specification across domains.
 
-Fixtures are for reproducible walkthroughs, not measured benchmarks. LLM-backed compilation/runtime require configured credentials.
+A true end-to-end runtime/optimizer demonstration still requires provider credentials and saved response/judge artifacts. Do not describe preparation-only outputs as runtime evaluation results.
