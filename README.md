@@ -86,7 +86,7 @@ Or open [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://gi
 
 **Groq Free-tier quota:** Groq publishes a 200,000-token/day limit for GPT-OSS 20B. The archived first baseline pass used 211,045 tokens across all three domains (72,638 HR + 60,978 procurement + 77,429 municipal), exceeding that daily allowance. Run one domain per quota window with one optimizer round, or use a higher-quota provider plan. See [Groq rate limits](https://console.groq.com/docs/rate-limits). The evaluation workflow is manual-only to avoid spending quota on every code push.
 
-The workflow checks credentials, prepares the locked suites, runs the selected demo, uploads evidence, and commits results under artifacts/demo_runs/. A compile-only manifest is preparation evidence, not a model-quality score.
+The workflow checks credentials, prepares the locked suites, runs the selected demo, uploads evidence, and commits results under artifacts/demo_runs/. It also schedules one unfinished required domain per day at 00:15 UTC and stops scheduling model work once all three completed manifests exist. A compile-only manifest is preparation evidence, not a model-quality score.
 
 ## Technology stack
 
