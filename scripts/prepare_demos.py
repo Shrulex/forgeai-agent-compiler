@@ -36,7 +36,8 @@ def prepare_demo(demo_id: str, output_root: str | Path) -> dict[str, Any]:
     """Compile profile, requirements, coverage, 24 tests and an AgentSpec for one corpus."""
 
     if demo_id not in DEMO_CONFIGS:
-        raise ValueError(f"Unknown demo '{demo_id}'. Choose from: {', '.join(sorted(DEMO_CONFIGS))}")
+        available_demos = ", ".join(sorted(DEMO_CONFIGS))
+        raise ValueError(f"Unknown demo '{demo_id}'. Available demos: {available_demos}")
     relative_corpus, brief = DEMO_CONFIGS[demo_id]
     corpus_dir = (REPO_ROOT / relative_corpus).resolve()
     if not corpus_dir.is_dir():
@@ -120,11 +121,10 @@ def main() -> int:
         help="prepare one corpus; default prepares all three",
     )
     args = parser.parse_args()
-    manifests = (
-        [prepare_demo(args.demo, args.output)]
-        if args.demo
-        else prepare_all_demos(args.output)
-    )
+    if args.demo:
+        manifests = [prepare_demo(args.demo, args.output)]
+    else:
+        manifests = prepare_all_demos(args.output)
     print(json.dumps(manifests, indent=2, ensure_ascii=False))
     return 0
 
