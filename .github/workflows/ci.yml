@@ -51,5 +51,10 @@ jobs:
           path: artifacts/demo_preparation/
           if-no-files-found: error
           retention-days: 30
+      - name: Run hosted app smoke test when a deployment URL is configured
+        if: ${{ vars.FORGEAI_HOSTED_URL != '' }}
+        env:
+          FORGEAI_HOSTED_URL: ${{ vars.FORGEAI_HOSTED_URL }}
+        run: pytest -q tests/e2e/test_streamlit_workbench.py
       - name: Build production container
         run: docker build --tag forgeai-agent-compiler:ci .
