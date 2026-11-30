@@ -31,7 +31,7 @@ This matrix maps the assignment's end-to-end expectations to committed automated
 | A25 | Detect refusal, retrieval, citation, format and tool failures | Hybrid judge classification and tool argument tests | Local automated |
 | A26 | Limit optimization to three rounds and reject regression | `test_optimizer_never_exceeds_three_candidate_rounds`, `test_optimizer_rejects_aggregate_pass_rate_regression` | Local automated |
 | A27 | Persist diffs, scores, chat turns and honest final artifacts | Optimizer SQLite, DB, CLI artifact and reporter tests | Local automated |
-| A28 | Run all tabs and compile a fresh multi-file corpus in a browser; optionally repeat against hosted URL | `tests/e2e/test_streamlit_workbench.py` (local CI); rerun with `FORGEAI_HOSTED_URL` configured for hosted smoke | Local automated; hosted check pending |
+| A28 | Run all tabs and compile a fresh multi-file corpus in a browser; repeat against the hosted URL | `tests/e2e/test_streamlit_workbench.py` runs locally and against the Render URL in main CI | Passed in main CI run #46365834594 (local and hosted Chromium acceptance) |
 
 ## Three demo acceptance contracts
 
@@ -43,7 +43,7 @@ All demo data is synthetic. Offline compile-only runs generate and preserve the 
 
 ## External acceptance still requiring account access
 
-- Deploy the app to Streamlit Community Cloud, register its public URL as repository variable `FORGEAI_HOSTED_URL`, and confirm the optional hosted Playwright test succeeds.
-- Configure provider credentials in Streamlit Secrets and execute the full baseline judge/optimizer demonstration on each required domain. Retain the resulting `iteration_logs.json`, `agent_best.json`, and `final_report.md` from those runs.
+- Add `GROQ_API_KEY` as a secret in the Render service Environment settings. The GitHub Actions secret is separate and is not copied to Render automatically.
+- Complete the three provider-backed 24-case judge/optimizer runs. Existing baseline scorecards are retained as diagnostics only; none of the three currently has a completed `run_manifest.json`.
 
-The local CI workflow cannot fabricate a public URL or provider scores. These two external checks remain explicitly separate from code and local acceptance.
+Hosted browser acceptance and the production-container smoke test have passed. Provider answer-quality evidence remains a separate gate from application/browser acceptance.
