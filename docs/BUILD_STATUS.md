@@ -14,7 +14,7 @@ This tracker separates implementation, automated test evidence, live provider ev
 | M5 — Hybrid judge, optimizer, reporter | Implemented | Deterministic and semantic judging, targeted prompt/config patches, bounded three-round optimizer, regression protection, scorecards, and audit output. |
 | M6 — Streamlit workbench | Implemented | Four-tab workbench, built-in corpus selector, manual multi-file upload, AppTest, and Playwright browser acceptance. |
 | M7 — Demonstrations | Preparation implemented; optimized acceptance pending | Baseline scorecards exist: HR 9/24 (37.5%, 72,638 tokens), procurement 5/24 (20.8%, 60,978 tokens), municipal 6/24 (25%, 77,429 tokens). All three baseline runs stopped before optimization because the 32k token budget was too small. PR #34 fixed the LLM usage-property crash and raised the budget. The next run hit Groq HTTP 429 after the three baselines had consumed 211,045 tokens, exceeding the published 200k/day Free quota. PR #35 improves fact extraction, refusal-topic generation, mandatory tool rules, and manual one-demo-at-a-time quota-safe runs. |
-| M8 — Hosting | Render deployment and hosted browser acceptance passed; provider secret confirmation pending | Main CI #46364525199 passed the hosted health/browser journey, deterministic demo preparation, production Docker build, and non-root container smoke test. Render is live. The service has PROVIDER, GROQ_BASE_URL, GROQ_MODEL, GROQ_TPM=6000, and GROQ_MIN_INTERVAL_SECONDS=12 configured. The Render-specific GROQ_API_KEY still needs confirmation for live inference in the hosted workbench. |
+| M8 — Hosting | Render deployment, hosted browser acceptance, Docker build, and non-root container smoke test passed; hosted inference credential still needs confirmation | Main CI #46365834594 passed formatting, lint, unit/integration and local browser tests, the hosted Playwright journey, deterministic demo preparation, production Docker build, and non-root container smoke test. Render's latest deploy `dep-dc6hc75g1s2s73cio3s0` for commit `a8cb1f1` reached `live`. The service has PROVIDER, GROQ_BASE_URL, GROQ_MODEL, GROQ_TPM=6000, and GROQ_MIN_INTERVAL_SECONDS=12 configured. The Render-specific GROQ_API_KEY still needs confirmation for live inference in the hosted workbench. |
 
 ## Automated acceptance matrix
 
@@ -32,9 +32,9 @@ Required configuration:
 - Repository variable: FORGEAI_PROVIDER=groq or openrouter.
 - Optional model variables default to openai/gpt-oss-20b for Groq and openrouter/free for OpenRouter.
 
-The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits refreshed suites under artifacts/demo_preparation/ and scorecards/audit files under artifacts/demo_runs/. It is manual-only; on Groq Free, run one demo per quota window with one optimizer round.
+The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits refreshed suites under artifacts/demo_preparation/ and artifacts/demo_runs/. It supports manual dispatch and a daily scheduled run; on Groq Free, it selects one unfinished required demo per day with one optimizer round.
 
-The workflow does not run on every code push. It defaults to the HR Policy demo and one optimizer round for manual runs, and schedules one unfinished required domain per day at 07:15 UTC. It stops scheduled model work once all three completed manifests exist. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
+The workflow does not run on every code push. It defaults to the HR Policy demo and one optimizer round for manual runs, and schedules one unfinished required domain per day at 00:15 UTC. It stops scheduled model work once all three completed manifests exist. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
 
 An earlier 404 caused by an empty model environment value was fixed in PR #32. The later baseline runs generated scorecards but stopped at token_budget_reached, and the report writer was corrected in PR #34. A subsequent rerun received HTTP 429 after the three baseline reports totalled 211,045 tokens, above Groq Free's published 200,000-token/day allowance for GPT-OSS 20B. PR #35 adds conservative pacing, explicit quota diagnostics, and evaluation-case/tool-prompt corrections. M7 remains open until one optimized run per domain completes.
 
@@ -48,7 +48,7 @@ Render service:
 - Health path: /_stcore/health
 - Plan: Free; filesystem and SQLite history are ephemeral.
 
-Render currently has PROVIDER, GROQ_BASE_URL, and GROQ_MODEL configured. Add GROQ_API_KEY as a Render secret before expecting live inference inside the hosted app. GitHub Actions secrets and Render service secrets are separate stores.
+Render currently has PROVIDER, GROQ_BASE_URL, GROQ_MODEL, GROQ_TPM, and GROQ_MIN_INTERVAL_SECONDS configured. Add GROQ_API_KEY as a Render secret before expecting live inference inside the hosted app. Do not copy or expose the GitHub Actions secret in repository files; GitHub and Render maintain separate secret stores. GitHub Actions secrets and Render service secrets are separate stores.
 
 ## Release verification links
 
