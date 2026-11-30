@@ -35,3 +35,6 @@ qdrant_storage/
 .storage/
 .DS_Store
 Thumbs.db
+
+runs/
+artifacts/

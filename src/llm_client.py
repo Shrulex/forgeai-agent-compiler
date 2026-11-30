@@ -73,25 +73,25 @@ class LLMConfig:
         load_dotenv(dotenv_path=Path.cwd() / ".env")
         providers = {
             "ollama": ProviderSettings(
-                os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1").rstrip("/"),
-                os.getenv("OLLAMA_API_KEY", "ollama"),
-                os.getenv("OLLAMA_MODEL", "qwen3:8b"),
+                _setting("OLLAMA_BASE_URL", "http://localhost:11434/v1").rstrip("/"),
+                _setting("OLLAMA_API_KEY", "ollama"),
+                _setting("OLLAMA_MODEL", "qwen3:8b"),
             ),
             "groq": ProviderSettings(
-                os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/"),
-                os.getenv("GROQ_API_KEY", ""),
-                os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+                _setting("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/"),
+                _setting("GROQ_API_KEY", ""),
+                _setting("GROQ_MODEL", "openai/gpt-oss-20b"),
             ),
             "openrouter": ProviderSettings(
-                os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"),
-                os.getenv("OPENROUTER_API_KEY", ""),
-                os.getenv("OPENROUTER_MODEL", "openrouter/free"),
+                _setting("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"),
+                _setting("OPENROUTER_API_KEY", ""),
+                _setting("OPENROUTER_MODEL", "openrouter/free"),
             ),
         }
         return cls(
-            provider=os.getenv("PROVIDER", "ollama").strip().lower(),
+            provider=_setting("PROVIDER", "ollama").strip().lower(),
             providers=providers,
-            fallback_provider=os.getenv("LLM_FALLBACK_PROVIDER", "").strip().lower() or None,
+            fallback_provider=_setting("LLM_FALLBACK_PROVIDER", "").strip().lower() or None,
             max_retries=_int_env("LLM_MAX_RETRIES", 2),
             timeout_seconds=_float_env("LLM_TIMEOUT_SECONDS", 60.0),
             groq_tokens_per_minute=_int_env("GROQ_TPM", 8_000),
@@ -380,15 +380,38 @@ def _nonnegative_int(value: Any, default: int = 0) -> int:
     return max(0, parsed)
 
 
+def _load_streamlit_secrets() -> Mapping[str, Any]:
+    """Read Streamlit Cloud secrets when running under Streamlit, without leaking errors."""
+
+    try:
+        import streamlit as st
+
+        # Streamlit raises while parsing the secrets mapping when no secrets file
+        # exists. Materialize it inside the guard so local/CI runs stay optional.
+        return dict(st.secrets)
+    except Exception:
+        return {}
+
+
+def _setting(name: str, default: str) -> str:
+    """Give environment variables precedence over Streamlit secrets and defaults."""
+
+    value = os.getenv(name)
+    if value is not None:
+        return value
+    secret_value = _load_streamlit_secrets().get(name, default)
+    return str(secret_value) if secret_value is not None else default
+
+
 def _int_env(name: str, default: int) -> int:
     try:
-        return int(os.getenv(name, str(default)))
+        return int(_setting(name, str(default)))
     except ValueError:
         return default
 
 
 def _float_env(name: str, default: float) -> float:
     try:
-        return float(os.getenv(name, str(default)))
+        return float(_setting(name, str(default)))
     except ValueError:
         return default

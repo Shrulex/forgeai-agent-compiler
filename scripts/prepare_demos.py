@@ -29,6 +29,10 @@ DEMO_CONFIGS: dict[str, tuple[str, str]] = {
         "examples/demo_logistics",
         "Answer dispatch and fleet-safety questions with source citations.",
     ),
+    "unseen_municipal": (
+        "demos/demo_3_unseen/docs",
+        "Answer questions about fictional parking permits, fees, loading limits and appeals.",
+    ),
 }
 
 
@@ -51,8 +55,33 @@ def prepare_demo(demo_id: str, output_root: str | Path) -> dict[str, Any]:
 
     profile = profile_folder(corpus_dir, ingestion=ingestion)
     intake = conduct_intake(brief, profile, auto_answer=True)
-    coverage = check_groundability(intake.requirements, profile, ingestion)
-    requirements = apply_groundability(intake.requirements, coverage)
+    requirements = intake.requirements
+    if demo_id in {"inventory"}:
+        requirements = requirements.model_copy(
+            update={
+                "supported_scope": list(
+                    dict.fromkeys(
+                        [
+                            *requirements.supported_scope,
+                            "multi_document_synthesis",
+                            "CSV lookup",
+                            "numeric calculations",
+                        ]
+                    )
+                ),
+                "requested_tools": ["csv_lookup", "calculator"],
+            }
+        )
+    elif demo_id == "unseen_municipal":
+        requirements = requirements.model_copy(
+            update={
+                "supported_scope": list(
+                    dict.fromkeys([*requirements.supported_scope, "multi_document_synthesis"])
+                )
+            }
+        )
+    coverage = check_groundability(requirements, profile, ingestion)
+    requirements = apply_groundability(requirements, coverage)
     eval_set = generate_eval_set(
         ingestion.chunks,
         requirements,

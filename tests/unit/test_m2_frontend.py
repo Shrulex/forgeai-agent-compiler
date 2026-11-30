@@ -95,3 +95,33 @@ def test_intake_rejects_empty_brief(tmp_path: Path) -> None:
     profile = profile_folder(tmp_path)
     with pytest.raises(ValueError, match="brief"):
         conduct_intake("  ", profile)
+
+
+def test_intake_respects_descriptive_only_table_scope(tmp_path: Path) -> None:
+    (tmp_path / "inventory.csv").write_text(
+        "part_id,quantity,unit_price\nA-1,12,19.5\nB-2,3,125.0\n",
+        encoding="utf-8",
+    )
+    profile = profile_folder(tmp_path)
+    plan = conduct_intake(
+        "Build an inventory assistant.",
+        profile,
+        answers={"tabular_scope": "Descriptive lookup only; no calculations."},
+    )
+
+    assert plan.requirements.requested_tools == ["csv_lookup"]
+
+
+def test_intake_can_disable_cross_document_synthesis(tmp_path: Path) -> None:
+    (tmp_path / "first.txt").write_text("Leave policy requires manager approval.", encoding="utf-8")
+    (tmp_path / "second.txt").write_text(
+        "Expense policy requires receipts for expenses.", encoding="utf-8"
+    )
+    profile = profile_folder(tmp_path)
+    plan = conduct_intake(
+        "Build an employee policy assistant.",
+        profile,
+        answers={"cross_document": "No, keep documents separate."},
+    )
+
+    assert "multi_document_synthesis" not in plan.requirements.supported_scope

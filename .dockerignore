@@ -2,8 +2,12 @@
 __pycache__
 *.py[cod]
 .env
+.streamlit/secrets.toml
 .venv
 venv
+data/
+runs/
+artifacts/
 .pytest_cache
 .ruff_cache
 coverage

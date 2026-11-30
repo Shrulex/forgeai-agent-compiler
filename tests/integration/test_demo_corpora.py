@@ -1,4 +1,4 @@
-"""Acceptance checks for the two committed, cross-domain demo corpora."""
+"""Acceptance tests for two required demos and an unseen third domain."""
 
 from pathlib import Path
 
@@ -25,8 +25,22 @@ DEMO_CASES = [
             "Build an inventory assistant that answers stock and price questions from "
             "the provided table and performs supported calculations."
         ),
-        {"single_doc_factual": 14, "near_miss_refusal": 6, "tool_triggering": 4},
+        {
+            "single_doc_factual": 10,
+            "multi_doc_synthesis": 4,
+            "near_miss_refusal": 6,
+            "tool_triggering": 4,
+        },
         {"csv_lookup", "calculator"},
+    ),
+    (
+        REPOSITORY_ROOT / "demos" / "demo_3_unseen" / "docs",
+        (
+            "Build a municipal parking assistant that answers questions about permits, fees, "
+            "loading limits and appeal procedures."
+        ),
+        {"single_doc_factual": 12, "multi_doc_synthesis": 6, "near_miss_refusal": 6},
+        set(),
     ),
 ]
 
@@ -34,7 +48,7 @@ DEMO_CASES = [
 @pytest.mark.parametrize(
     ("corpus_path", "brief", "expected_counts", "expected_tools"),
     DEMO_CASES,
-    ids=["policy-corpus", "inventory-corpus"],
+    ids=["demo-1-policy", "demo-2-inventory", "demo-3-unseen-parking"],
 )
 def test_demo_corpus_generates_evalset_before_compilation(
     tmp_path: Path,
@@ -78,6 +92,12 @@ def test_demo_corpus_generates_evalset_before_compilation(
 
     assert len(ingestion.documents) >= 1
     assert ingestion.extracted_file_count == len(ingestion.documents)
+    expected_pdf_count = {
+        "demo_policy": 1,
+        "demo_inventory": 2,
+        "docs": 0,
+    }[corpus_path.name]
+    assert profile.file_types.get("pdf", 0) == expected_pdf_count
     assert len(eval_set.cases) == 24
     assert eval_set.generated_before_agent is True
     assert eval_set.category_counts == expected_counts
