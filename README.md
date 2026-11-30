@@ -6,7 +6,7 @@ The product is the **factory that builds and tests agents**, not a domain-specif
 
 ## Project status
 
-The core compiler milestones M0–M5 are implemented and merged. The Streamlit workbench exposes compilation, runtime, hybrid evaluation, bounded optimization and report downloads; automated acceptance tests cover the two synthetic demo corpora. See **docs/BUILD_STATUS.md** for the exact verification boundary. A public host deployment and live provider-backed demo scores are not claimed until those external steps are performed.
+The compiler has a deterministic nine-stage orchestration path, a four-tab Streamlit workbench, a generic CLI, hybrid evaluation/optimization, SQLite run persistence and three synthetic demo corpora. CI validates offline compilation across the two required examples and an unrelated third domain. The hosted URL and provider-backed judge/optimizer scores remain separate verification steps; see **docs/BUILD_STATUS.md** for the exact evidence boundary.
 
 ## Architecture
 
@@ -37,7 +37,7 @@ The compiler is orchestrated by deterministic Python state transitions. Language
     requirements.txt
     requirements-dev.txt
 
-The generic engine and tools remain separate from demo datasets and run evidence. Generated demo artifacts are committed; local secrets, virtual environments, and scratch databases are not.
+The generic engine and tools remain separate from demo datasets. Demo source corpora are committed; generated artifacts are produced under the selected run directory and must be committed or retained separately when a provider-backed run is completed. Local secrets, virtual environments and scratch databases are not committed.
 
 ## Requirements
 
@@ -88,6 +88,27 @@ For hosted inference, set PROVIDER=groq and populate GROQ_API_KEY. An optional L
     pytest -q
     ruff check .
     ruff format --check .
+
+
+## Run a full compiler project
+
+Compile a demo without network or model credentials (this generates the locked tests and AgentSpec but explicitly skips quality scoring):
+
+    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --compile-only --no-dense
+
+Run the full lifecycle with a configured inference provider. This evaluates the baseline, performs at most three critic-optimizer rounds, and writes the iteration log, best agent and final report:
+
+    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output runs/demo_3_unseen --db data/forgeai.db --auto-answer --max-iterations 3 --no-dense
+
+Chat with any compiled agent:
+
+    python cli.py chat --agent runs/demo_3_unseen/agent_best.json --docs demos/demo_3_unseen/docs --db data/forgeai.db
+
+Launch the four-tab workbench:
+
+    streamlit run app.py
+
+The compile-only path is suitable for offline CI and must not be presented as a model-quality evaluation. A full run needs a working Ollama service or configured Groq/OpenRouter credentials.
 
 ## Current M0 gateway API
 
