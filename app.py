@@ -143,6 +143,10 @@ if profile:
         answers["audience"] = audience
         answers["tone"] = tone
         plan = conduct_intake(st.session_state.brief, profile, answers=answers)
+        if answers.get("tabular_scope", "").strip():
+            selected_tools = [
+                tool for tool in selected_tools if tool in plan.requirements.requested_tools
+            ]
         requirements = plan.requirements.model_copy(
             update={
                 "must_answer_topics": list(
