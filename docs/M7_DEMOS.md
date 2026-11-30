@@ -1,36 +1,32 @@
 # M7 Demonstrations
 
-The repository contains two deterministic synthetic corpora to exercise domain portability:
+Three synthetic corpora now exercise two required domains and a third unrelated domain.
 
-- **Policy corpus:** three policy documents in `examples/demo_policy/`. Brief: `Build a policy assistant that answers employee questions from the supplied policies.`
-- **Inventory corpus:** structured records in `examples/demo_inventory/inventory.csv`. Brief: `Build an inventory assistant that answers stock and price questions from the provided table and performs supported calculations.`
+- **Demo 1 — employee policies:** three policy documents in examples/demo_policy/. Brief: Build a policy assistant that answers employee questions from the supplied policies.
+- **Demo 2 — parts inventory:** a structured inventory table in examples/demo_inventory/inventory.csv. Brief: Build an inventory assistant that answers stock and price questions from the provided table and performs supported calculations.
+- **Demo 3 — unseen municipal domain:** fictional parking permit and curbside operations documents in demos/demo_3_unseen/docs/. Brief: Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures.
+
+The Demo 3 documents are synthetic and intentionally unrelated to the first two corpora. They are not real ordinances or legal advice.
 
 ## Automated acceptance
 
 Run:
 
-```bash
-pytest -q tests/integration/test_demo_corpora.py
-```
+    pytest -q tests/integration/test_demo_corpora.py
+    pytest -q tests/integration/test_cli_pipeline.py
 
-For each corpus, the test performs ingestion, profiling, deterministic intake, groundability analysis, source-anchored evaluation generation, and agent compilation. It verifies exactly 24 test cases are written before compilation and that the compiled agent preserves the expected evaluation count and only justified tools.
+The corpus tests perform ingestion, zero-LLM profiling, deterministic intake, groundability analysis, source-anchored evaluation generation and agent compilation. They verify the evaluation set is exactly 24 cases and persisted before the agent spec. The CLI test runs the unattended compile-only path against both the inventory and unseen parking domains and checks the saved audit artifacts.
 
-Expected suite composition:
-
-| Corpus | Single-document | Multi-document | Refusal traps | Tool cases |
+| Demo | Single-document | Multi-document | Refusal traps | Tool cases |
 |---|---:|---:|---:|---:|
-| Policy | 12 | 6 | 6 | 0 |
-| Inventory | 14 | 0 | 6 | 4 |
+| Employee policies | 12 | 6 | 6 | 0 |
+| Parts inventory | 14 | 0 | 6 | 4 |
+| Unseen parking | 12 | 6 | 6 | 0 |
 
-## Live demonstration walkthrough
+## Full provider-backed demonstration
 
-1. Run `streamlit run app.py`.
-2. Upload one example corpus at a time and enter its brief.
-3. Review the profile and answer the corpus-specific intake questions.
-4. Run groundability and review unsupported scope.
-5. Generate and download the 24-case evaluation JSON before compiling.
-6. Compile the agent and query it with grounded and unsupported questions.
-7. Run hybrid evaluation and up to three optimizer rounds; inspect the final scorecard and download all three report artifacts.
-8. Repeat with the other corpus to demonstrate that the factory is not tied to one domain.
+A compile-only run proves generic corpus processing and agent synthesis, not answer quality. To run the full baseline judge, up to three critic-optimizer rounds and final reporter, configure Ollama or a hosted provider and execute:
 
-The committed corpora and CI acceptance tests are synthetic fixtures, not benchmark results. No live LLM pass rate, provider cost, or model-quality result is claimed by CI. A real run requires configured provider credentials and should preserve the generated evaluation set and reports for review.
+    python cli.py compile --brief "Build a municipal parking assistant that answers questions about permits, fees, loading limits and appeal procedures." --docs demos/demo_3_unseen/docs --output demos/demo_3_unseen/artifacts --db data/demo_3_unseen.sqlite3 --auto-answer --max-iterations 3 --no-dense
+
+Use the same CLI with the other two corpus paths and their corresponding briefs. A provider-backed pass rate, optimizer log and final report are a live run result and must not be inferred from deterministic CI tests.
