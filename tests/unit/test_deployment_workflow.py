@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_render_deploy_requires_owner_managed_secrets_and_health_check() -> None:

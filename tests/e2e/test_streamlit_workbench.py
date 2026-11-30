@@ -77,11 +77,20 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
             )
             assert page.get_by_text("Upload your corpus", exact=False).is_visible()
             page.locator('input[type="file"]').first.set_input_files(str(inventory_csv))
+            page.get_by_text("inventory.csv", exact=False).wait_for(timeout=30_000)
             page.get_by_role("textbox", name="Agent brief").fill(
                 "Build an inventory assistant that answers stock and price questions "
                 "and calculates totals from the supplied inventory table."
             )
-            page.get_by_role("button", name="Profile corpus").click()
+            profile_button = page.get_by_role("button", name="Profile corpus")
+            try:
+                profile_button.wait_for(state="visible", timeout=15_000)
+            except Exception as exc:
+                pytest.fail(
+                    "Profile action did not appear after upload and brief entry. "
+                    f"Visible page text: {page.locator('body').inner_text()[:2500]}"
+                ) from exc
+            profile_button.click()
             page.get_by_text("1 · Corpus profile", exact=True).wait_for(timeout=30_000)
             page.get_by_role("button", name="Confirm requirements").click()
             page.get_by_text("3 · Groundability guard", exact=True).wait_for(timeout=30_000)
