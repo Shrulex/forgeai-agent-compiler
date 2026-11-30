@@ -75,7 +75,9 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(
                 state="visible",
                 timeout=30_000,
             )
-            assert page.get_by_text("Upload your corpus", exact=False).is_visible()
+            page.get_by_text("Upload your corpus", exact=False).wait_for(
+                state="visible", timeout=30_000
+            )
             page.locator('input[type="file"]').first.set_input_files(str(inventory_csv))
             page.get_by_text("inventory.csv", exact=False).wait_for(timeout=30_000)
             page.get_by_role("textbox", name="Agent brief").fill(
