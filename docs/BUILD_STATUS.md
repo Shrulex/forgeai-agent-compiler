@@ -32,7 +32,7 @@ Required configuration:
 - Repository variable: FORGEAI_PROVIDER=groq or openrouter.
 - Optional model variables default to openai/gpt-oss-20b for Groq and openrouter/free for OpenRouter.
 
-The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits scorecards and audit files under artifacts/demo_runs/. It is manual-only; on Groq Free, run one demo per quota window with one optimizer round.
+The workflow runs the locked 24-case suite for the selected demo, evaluates the baseline, applies the requested bounded optimizer rounds, enforces regression protection, and uploads/commits refreshed suites under artifacts/demo_preparation/ and scorecards/audit files under artifacts/demo_runs/. It is manual-only; on Groq Free, run one demo per quota window with one optimizer round.
 
 The workflow does not run on every code push. It defaults to the HR Policy demo and one optimizer round for manual runs, and schedules one unfinished required domain per day at 07:15 UTC. It stops scheduled model work once all three completed manifests exist. The all_required option needs a higher-quota account. M7 is not complete until all three required demo reports exist and each run has runtime_status: completed.
 
