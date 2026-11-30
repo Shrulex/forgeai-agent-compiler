@@ -10,6 +10,7 @@ import pytest
 
 from src.eval_gen import (
     EvaluationGenerationError,
+    _anchor,
     _build_refusal_drafts,
     _facts_by_document,
     generate_eval_set,
@@ -60,6 +61,17 @@ def _corpus(tmp_path: Path):
     )
     groundability = check_groundability(requirements, profile, ingestion)
     return ingestion, profile, requirements, groundability
+
+
+def test_eval_anchor_extracts_the_subject_after_the_rule_verb() -> None:
+    assert (
+        _anchor("Employees must use multi-factor authentication for company accounts.")
+        == "multi-factor authentication accounts"
+    )
+    assert (
+        _anchor("Passwords must contain at least twelve characters.")
+        == "twelve characters"
+    )
 
 
 def test_eval_generator_strips_document_headings_and_synthetic_boilerplate() -> None:
