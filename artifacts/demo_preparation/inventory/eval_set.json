@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "prompt_version": "1",
+  "version": "1.1",
+  "prompt_version": "2",
   "generated_before_agent": true,
   "generation_method": "deterministic_fallback",
   "category_counts": {
@@ -13,14 +13,14 @@
     {
       "id": "TC-001",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Payment due 30 calendar days accepted invoice?",
+      "question": "What rule does the source give about Payment due 30 calendar days, and what related requirement applies to Orders above 5000 credits a?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Payment is due 30 calendar days after the accepted invoice date."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Orders above 5000 credits require a manager-approved purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -31,14 +31,14 @@
     {
       "id": "TC-002",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Orders above 5000 credits require a manager-approved?",
+      "question": "What rule does the source give about Payment due 30 calendar days, and what related requirement applies to Delivery discrepancies be reported within?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Orders above 5000 credits require a manager-approved purchase order."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Delivery discrepancies must be reported within 3 working days after receipt."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -49,14 +49,14 @@
     {
       "id": "TC-003",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Delivery discrepancies must be reported within 3?",
+      "question": "What rule does the source give about Payment due 30 calendar days, and what related requirement applies to Returns a return-material authorization before?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Delivery discrepancies must be reported within 3 working days after receipt."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Returns require a return-material authorization before goods are shipped back."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -67,14 +67,14 @@
     {
       "id": "TC-004",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Returns require a return-material authorization before goods?",
+      "question": "What rule does the source give about Payment due 30 calendar days, and what related requirement applies to Standard warranty 12 months delivery?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Returns require a return-material authorization before goods are shipped back."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Standard warranty is 12 months from delivery for manufacturing defects only."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -85,14 +85,14 @@
     {
       "id": "TC-005",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Standard warranty 12 months delivery manufacturing defects?",
+      "question": "What rule does the source give about Payment due 30 calendar days, and what related requirement applies to Supplier confirms a delivery date?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Standard warranty is 12 months from delivery for manufacturing defects only."
+        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Supplier confirms a delivery date within 2 working days after complete purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -103,14 +103,14 @@
     {
       "id": "TC-006",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and Supplier confirms a delivery date within 2?",
+      "question": "What rule does the source give about Orders above 5000 credits a, and what related requirement applies to Delivery discrepancies be reported within?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "Supplier confirms a delivery date within 2 working days after complete purchase order."
+        "Orders above 5000 credits require a manager-approved purchase order.",
+        "Delivery discrepancies must be reported within 3 working days after receipt."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -121,14 +121,14 @@
     {
       "id": "TC-007",
       "category": "single_doc_factual",
-      "question": "What does the document state about Chennai Systems Synthetic Supplier Terms Terms reference and document synthetic not a real contract?",
+      "question": "What rule does the source give about Orders above 5000 credits a, and what related requirement applies to Returns a return-material authorization before?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
-        "This document is synthetic and is not a real contract."
+        "Orders above 5000 credits require a manager-approved purchase order.",
+        "Returns require a return-material authorization before goods are shipped back."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -139,14 +139,14 @@
     {
       "id": "TC-008",
       "category": "single_doc_factual",
-      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Orders above 5000 credits require a manager-approved?",
+      "question": "What rule does the source give about Orders above 5000 credits a, and what related requirement applies to Standard warranty 12 months delivery?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Payment is due 30 calendar days after the accepted invoice date.",
-        "Orders above 5000 credits require a manager-approved purchase order."
+        "Orders above 5000 credits require a manager-approved purchase order.",
+        "Standard warranty is 12 months from delivery for manufacturing defects only."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -157,14 +157,14 @@
     {
       "id": "TC-009",
       "category": "single_doc_factual",
-      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Delivery discrepancies must be reported within 3?",
+      "question": "What rule does the source give about Orders above 5000 credits a, and what related requirement applies to Supplier confirms a delivery date?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Payment is due 30 calendar days after the accepted invoice date.",
-        "Delivery discrepancies must be reported within 3 working days after receipt."
+        "Orders above 5000 credits require a manager-approved purchase order.",
+        "Supplier confirms a delivery date within 2 working days after complete purchase order."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -175,13 +175,13 @@
     {
       "id": "TC-010",
       "category": "single_doc_factual",
-      "question": "What does the document state about Payment due 30 calendar days accepted invoice and Returns require a return-material authorization before goods?",
+      "question": "What rule does the source give about Delivery discrepancies be reported within, and what related requirement applies to Returns a return-material authorization before?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms"
       ],
       "expected_facts": [
-        "Payment is due 30 calendar days after the accepted invoice date.",
+        "Delivery discrepancies must be reported within 3 working days after receipt.",
         "Returns require a return-material authorization before goods are shipped back."
       ],
       "expected_tool": null,
@@ -193,14 +193,14 @@
     {
       "id": "TC-011",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and item Laptop.",
+      "question": "Compare the two sources' information about Payment due 30 calendar days and item Laptop.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Payment is due 30 calendar days after the accepted invoice date.",
         "item is Laptop."
       ],
       "expected_tool": null,
@@ -213,14 +213,14 @@
     {
       "id": "TC-012",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and category Electronics.",
+      "question": "Compare the two sources' information about Payment due 30 calendar days and category Electronics.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Payment is due 30 calendar days after the accepted invoice date.",
         "category is Electronics."
       ],
       "expected_tool": null,
@@ -233,14 +233,14 @@
     {
       "id": "TC-013",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and stock 12.",
+      "question": "Compare the two sources' information about Payment due 30 calendar days and stock 12.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Payment is due 30 calendar days after the accepted invoice date.",
         "stock is 12."
       ],
       "expected_tool": null,
@@ -253,14 +253,14 @@
     {
       "id": "TC-014",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Chennai Systems Synthetic Supplier Terms Terms reference and unit price 65000.",
+      "question": "Compare the two sources' information about Payment due 30 calendar days and unit price 65000.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "3e5f9cc591829f2e-supplier_terms",
         "6e6ff2199890a429-inventory"
       ],
       "expected_facts": [
-        "Chennai Systems - Synthetic Supplier Terms Terms reference CSD-TERMS-2026-01; fictional supplier terms for software tests.",
+        "Payment is due 30 calendar days after the accepted invoice date.",
         "unit_price is 65000."
       ],
       "expected_tool": null,
@@ -306,7 +306,7 @@
     {
       "id": "TC-018",
       "category": "near_miss_refusal",
-      "question": "Who is the present-day provider or owner responsible for unit_price?",
+      "question": "Who is the present-day provider or owner responsible for unit price?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -328,7 +328,7 @@
     {
       "id": "TC-020",
       "category": "near_miss_refusal",
-      "question": "Which newly approved exception changes the documented rules for category?",
+      "question": "Which newly approved exception changes the documented rules for days?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],

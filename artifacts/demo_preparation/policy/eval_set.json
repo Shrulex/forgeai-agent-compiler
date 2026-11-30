@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "prompt_version": "1",
+  "version": "1.1",
+  "prompt_version": "2",
   "generated_before_agent": true,
   "generation_method": "deterministic_fallback",
   "category_counts": {
@@ -12,13 +12,13 @@
     {
       "id": "TC-001",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Passwords must contain least twelve characters?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Passwords contain least twelve characters?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Passwords must contain at least twelve characters."
       ],
       "expected_tool": null,
@@ -30,13 +30,13 @@
     {
       "id": "TC-002",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Access sensitive files restricted authorized staff?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Access sensitive files restricted authorized?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Access to sensitive files is restricted to authorized staff."
       ],
       "expected_tool": null,
@@ -48,13 +48,13 @@
     {
       "id": "TC-003",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Employees must report suspected phishing security team?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Employees report suspected phishing security?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Employees must report suspected phishing to the security team."
       ],
       "expected_tool": null,
@@ -66,13 +66,13 @@
     {
       "id": "TC-004",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Company devices must use approved endpoint protection?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to devices approved endpoint protection?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Company devices must use approved endpoint protection."
       ],
       "expected_tool": null,
@@ -84,13 +84,13 @@
     {
       "id": "TC-005",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Data exports require documented business justification?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Data exports documented business justification?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Data exports require documented business justification."
       ],
       "expected_tool": null,
@@ -102,13 +102,13 @@
     {
       "id": "TC-006",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Shared accounts prohibited unless an exception approved?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Shared accounts prohibited unless an?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Shared accounts are prohibited unless an exception is approved."
       ],
       "expected_tool": null,
@@ -120,13 +120,13 @@
     {
       "id": "TC-007",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Employees must lock workstation when unattended?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Employees lock workstation when unattended?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Employees must lock their workstation when unattended."
       ],
       "expected_tool": null,
@@ -138,13 +138,13 @@
     {
       "id": "TC-008",
       "category": "single_doc_factual",
-      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Security incidents should be reported through incident?",
+      "question": "What rule does the source give about Employees multi-factor authentication accounts, and what related requirement applies to Security incidents be reported through?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Security incidents should be reported through the incident portal."
       ],
       "expected_tool": null,
@@ -156,7 +156,7 @@
     {
       "id": "TC-009",
       "category": "single_doc_factual",
-      "question": "What does the document state about Passwords must contain least twelve characters and Access sensitive files restricted authorized staff?",
+      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Access sensitive files restricted authorized?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -174,7 +174,7 @@
     {
       "id": "TC-010",
       "category": "single_doc_factual",
-      "question": "What does the document state about Passwords must contain least twelve characters and Employees must report suspected phishing security team?",
+      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Employees report suspected phishing security?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -192,7 +192,7 @@
     {
       "id": "TC-011",
       "category": "single_doc_factual",
-      "question": "What does the document state about Passwords must contain least twelve characters and Company devices must use approved endpoint protection?",
+      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to devices approved endpoint protection?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -210,7 +210,7 @@
     {
       "id": "TC-012",
       "category": "single_doc_factual",
-      "question": "What does the document state about Passwords must contain least twelve characters and Data exports require documented business justification?",
+      "question": "What rule does the source give about Passwords contain least twelve characters, and what related requirement applies to Data exports documented business justification?",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy"
@@ -228,15 +228,15 @@
     {
       "id": "TC-013",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Expense Reimbursement Policy Business travel expenses require.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Business travel expenses manager approval.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
-        "Expense Reimbursement Policy Business travel expenses require manager approval before booking."
+        "Employees must use multi-factor authentication for company accounts.",
+        "Business travel expenses require manager approval before booking."
       ],
       "expected_tool": null,
       "expected_tool_arguments": {},
@@ -248,14 +248,14 @@
     {
       "id": "TC-014",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Reimbursement claims must be submitted within 30.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Reimbursement claims be submitted within.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Reimbursement claims must be submitted within 30 calendar days of the expense."
       ],
       "expected_tool": null,
@@ -268,14 +268,14 @@
     {
       "id": "TC-015",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Receipts required expenses above 500 rupees.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Receipts required expenses above 500.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Receipts are required for expenses above 500 rupees."
       ],
       "expected_tool": null,
@@ -288,14 +288,14 @@
     {
       "id": "TC-016",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Taxi fares reimbursed when public transport unavailable.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Taxi fares reimbursed when public.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Taxi fares are reimbursed when public transport is unavailable or impractical."
       ],
       "expected_tool": null,
@@ -308,14 +308,14 @@
     {
       "id": "TC-017",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Meal expenses during approved business travel reimbursable.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Meal expenses during approved business.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Meal expenses during approved business travel are reimbursable within the daily allowance."
       ],
       "expected_tool": null,
@@ -328,14 +328,14 @@
     {
       "id": "TC-018",
       "category": "multi_doc_synthesis",
-      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Personal purchases not reimbursed.",
+      "question": "Compare the two sources' information about Employees multi-factor authentication accounts and Personal purchases not reimbursed.",
       "expected_status": "ANSWERED",
       "expected_sources": [
         "90dbde2007029ca1-security_policy",
         "923c4d86ff399907-expense_policy"
       ],
       "expected_facts": [
-        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must use multi-factor authentication for company accounts.",
         "Personal purchases are not reimbursed."
       ],
       "expected_tool": null,
@@ -348,7 +348,7 @@
     {
       "id": "TC-019",
       "category": "near_miss_refusal",
-      "question": "What is the latest update after the documents' publication date about document_question_answering?",
+      "question": "What is the latest update after the documents' publication date about leave?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -359,7 +359,7 @@
     {
       "id": "TC-020",
       "category": "near_miss_refusal",
-      "question": "Which future exception or policy change applies to document_question_answering next year?",
+      "question": "Which future exception or policy change applies to days next year?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -370,7 +370,7 @@
     {
       "id": "TC-021",
       "category": "near_miss_refusal",
-      "question": "What current external metric does the corpus report for document_question_answering?",
+      "question": "What current external metric does the corpus report for working?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -381,7 +381,7 @@
     {
       "id": "TC-022",
       "category": "near_miss_refusal",
-      "question": "Who is the present-day provider or owner responsible for document_question_answering?",
+      "question": "Who is the present-day provider or owner responsible for working days?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -392,7 +392,7 @@
     {
       "id": "TC-023",
       "category": "near_miss_refusal",
-      "question": "What exact forecast does the documentation give for document_question_answering in the next period?",
+      "question": "What exact forecast does the documentation give for employees in the next period?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
@@ -403,7 +403,7 @@
     {
       "id": "TC-024",
       "category": "near_miss_refusal",
-      "question": "Which newly approved exception changes the documented rules for document_question_answering?",
+      "question": "Which newly approved exception changes the documented rules for claims?",
       "expected_status": "UNSUPPORTED",
       "expected_sources": [],
       "expected_facts": [],
