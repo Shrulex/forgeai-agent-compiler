@@ -10,6 +10,7 @@ from scripts.run_demo import (
     build_scorecard,
     load_demo_inputs,
     persist_agent_version,
+    snapshot_llm_usage,
 )
 
 
@@ -58,6 +59,24 @@ def test_scorecard_contains_baseline_best_and_each_iteration() -> None:
     assert card["selected_best"]["pass_rate"] == 0.75
     assert card["iterations"] == [{"iteration": 0, "pass_rate": 0.75}]
     assert card["stopped_reason"] == "all_cases_passed"
+
+
+def test_snapshot_llm_usage_reads_the_gateway_usage_property() -> None:
+    client = SimpleNamespace(
+        usage={
+            "requests": 4,
+            "prompt_tokens": 120,
+            "completion_tokens": 80,
+            "total_tokens": 200,
+        }
+    )
+
+    assert snapshot_llm_usage(client) == {
+        "requests": 4,
+        "prompt_tokens": 120,
+        "completion_tokens": 80,
+        "total_tokens": 200,
+    }
 
 
 def test_persist_agent_version_writes_valid_versioned_json(tmp_path) -> None:

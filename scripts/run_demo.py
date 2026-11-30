@@ -22,6 +22,12 @@ from src.retriever import HybridRetriever
 from src.workbench import evaluate_agent_spec
 
 
+def snapshot_llm_usage(llm: Any) -> dict[str, int]:
+    """Copy the gateway's aggregate usage property into the run manifest."""
+
+    return dict(llm.usage)
+
+
 def load_demo_inputs(
     demo_id: str,
     artifact_root: str | Path,
@@ -116,7 +122,7 @@ def run_demo(
     artifact_root: str | Path = "artifacts/demo_preparation",
     output_root: str | Path = "artifacts/demo_runs",
     max_iterations: int = 3,
-    token_budget: int = 32_000,
+    token_budget: int = 180_000,
     dense_enabled: bool = True,
 ) -> dict[str, Any]:
     """Execute a full baseline/judge/critic-optimizer run and save its audit files."""
@@ -224,7 +230,7 @@ def run_demo(
             "optimizer_rounds": len(result.iterations) - 1,
             "stopped_reason": result.stopped_reason,
             "total_tokens": result.total_tokens,
-            "llm_usage": llm.usage(),
+            "llm_usage": snapshot_llm_usage(llm),
             "database_path": database_path.name,
             "artifacts": {name: path.name for name, path in artifact_paths.items()},
         }
@@ -250,7 +256,7 @@ def main() -> int:
     parser.add_argument("--artifact-root", default="artifacts/demo_preparation")
     parser.add_argument("--output", default="artifacts/demo_runs")
     parser.add_argument("--max-iterations", type=int, default=3)
-    parser.add_argument("--token-budget", type=int, default=32_000)
+    parser.add_argument("--token-budget", type=int, default=180_000)
     parser.add_argument(
         "--no-dense",
         action="store_true",
