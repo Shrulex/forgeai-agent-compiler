@@ -43,7 +43,7 @@ def reset_pipeline() -> None:
         "ingestion",
         "profile",
         "plan",
-        "requirements",
+        "intake_requirements",
         "groundability",
         "evalset",
         "spec",
@@ -90,7 +90,7 @@ if uploads and brief.strip():
         st.session_state.brief = brief
         for key in (
             "plan",
-            "requirements",
+            "intake_requirements",
             "groundability",
             "evalset",
             "spec",
@@ -161,7 +161,7 @@ if profile:
             }
         )
         st.session_state.plan = plan
-        st.session_state.requirements = requirements
+        st.session_state.intake_requirements = requirements
         for key in (
             "groundability",
             "evalset",
@@ -173,7 +173,7 @@ if profile:
             st.session_state.pop(key, None)
         req = requirements
     else:
-        req = st.session_state.get("requirements")
+        req = st.session_state.get("intake_requirements")
     if req:
         st.json(req.model_dump(mode="json"))
         st.subheader("3 · Groundability guard")
