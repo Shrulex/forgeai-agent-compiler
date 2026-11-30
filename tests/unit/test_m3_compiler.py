@@ -255,3 +255,31 @@ def test_compiler_writes_a_json_agent_artifact(tmp_path: Path) -> None:
     assert payload["version"] == 0
     assert payload["eval_case_count"] == 24
     assert payload["system_prompt"] == spec.system_prompt
+
+
+
+def test_eval_generator_respects_disabled_cross_document_scope(tmp_path: Path) -> None:
+    ingestion, profile, requirements, groundability = _corpus(tmp_path)
+    requirements = requirements.model_copy(
+        update={
+            "supported_scope": [
+                item
+                for item in requirements.supported_scope
+                if item != "multi_document_synthesis"
+            ]
+        }
+    )
+
+    suite = generate_eval_set(
+        ingestion.chunks,
+        requirements,
+        profile,
+        groundability=groundability,
+    )
+
+    assert len(suite.cases) == 24
+    assert suite.category_counts == {
+        "near_miss_refusal": 6,
+        "single_doc_factual": 14,
+        "tool_triggering": 4,
+    }
