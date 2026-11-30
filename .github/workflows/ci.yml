@@ -42,10 +42,9 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Run unit, integration and browser acceptance tests
         run: pytest -q
-      - name: Run hosted app smoke test when a deployment URL is configured
-        if: ${{ vars.FORGEAI_HOSTED_URL != '' }}
+      - name: Run hosted app health and browser acceptance
         env:
-          FORGEAI_HOSTED_URL: ${{ vars.FORGEAI_HOSTED_URL }}
+          FORGEAI_HOSTED_URL: ${{ vars.FORGEAI_HOSTED_URL || 'https://forgeai-agent-compiler-bj0a.onrender.com' }}
         run: pytest -q tests/e2e/test_streamlit_workbench.py
       - name: Prepare all deterministic demo artifacts
         run: python -m scripts.prepare_demos --output artifacts/demo_preparation
