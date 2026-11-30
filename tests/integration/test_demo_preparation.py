@@ -16,6 +16,9 @@ def test_demo_builds_profile_guard_24_cases_and_agent_spec(demo_id: str, tmp_pat
     assert sum(manifest["evaluation_categories"].values()) == 24
     assert manifest["evaluation_runtime_status"] == "not_run"
     assert (output / "corpus_profile.json").is_file()
+    profile = json.loads((output / "corpus_profile.json").read_text(encoding="utf-8"))
+    assert profile["root"] == DEMO_CONFIGS[demo_id][0]
+    assert not profile["root"].startswith("/")
     assert (output / "requirements.json").is_file()
     assert (output / "groundability.json").is_file()
     assert (output / "eval_set.json").is_file()

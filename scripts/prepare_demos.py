@@ -68,8 +68,11 @@ def prepare_demo(demo_id: str, output_root: str | Path) -> dict[str, Any]:
         output_path=destination / "agent_v0.json",
     )
 
+    profile_payload = profile.model_dump(mode="json")
+    # Keep generated evidence portable across machines and CI workspaces.
+    profile_payload["root"] = relative_corpus
     payloads = {
-        "corpus_profile.json": profile.model_dump(mode="json"),
+        "corpus_profile.json": profile_payload,
         "requirements.json": requirements.model_dump(mode="json"),
         "intake_questions.json": [
             question.model_dump(mode="json") for question in intake.questions
