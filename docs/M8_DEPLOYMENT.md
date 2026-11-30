@@ -1,62 +1,70 @@
-# M8 Deployment and Live Demonstration
+# M8 — Render Deployment and Live Demonstration
 
-ForgeAI is a Streamlit workbench. The repository now supports two deployment routes and a real-browser smoke test for the Render route. A deployment is only considered complete after the public URL responds and the hosted upload-to-compile journey passes.
+ForgeAI is deployed as a Dockerized Streamlit web service on Render.
 
-## Recommended first deployment: Streamlit Community Cloud
+- **Live application:** https://forgeai-agent-compiler-bj0a.onrender.com
+- **Render service dashboard:** https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g
+- **Git repository:** https://github.com/Shrulex/forgeai-agent-compiler
+- **Branch:** main
+- **Runtime:** Docker / Python 3.12 / Streamlit
+- **Health endpoint:** /_stcore/health
+- **Plan:** Render Free
 
-For a first public project demonstration, Community Cloud is the shortest path because it deploys the Streamlit app directly from GitHub and does not require a separate Docker service.
+The service was created from the repository Blueprint. Render reported the initial Docker build and deploy as successful and the service as live. A subsequent environment-configuration deploy also reached live.
 
-1. Open https://share.streamlit.io/ and sign in with the GitHub account that has repository admin access.
-2. Create an app using repository `Shrulex/forgeai-agent-compiler`, branch `main`, and entry point `app.py`.
-3. Select Python 3.12 in Advanced settings.
-4. Paste the contents of `.streamlit/secrets.toml.example` into the app's Secrets panel, replacing the placeholder with your own provider key. Start with one provider; you do not need to configure a fallback.
-5. Deploy and copy the generated `https://<your-app>.streamlit.app` URL.
+## Runtime configuration
 
-The app's LLM checkbox is off by default. That lets a visitor explore the bundled synthetic corpora, profile them, run intake and groundability, generate a locked 24-case set and compile an agent without using model credits. Turn on the provider checkbox only when a live runtime answer or hybrid evaluation is needed.
+| Key | Configuration |
+|---|---|
+| PROVIDER | groq |
+| GROQ_BASE_URL | https://api.groq.com/openai/v1 |
+| GROQ_MODEL | openai/gpt-oss-20b |
+| GROQ_API_KEY | Must be stored as a secret in Render Environment settings |
 
-### Built-in demonstration corpora
+The Groq key in GitHub Actions is separate from Render's environment. Adding a GitHub repository secret does **not** copy it into the Render service. Open the [Render Environment page](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g), add GROQ_API_KEY as a secret, and save/deploy the change. Never put the key in render.yaml, README files, source code, or chat.
 
-The Factory Compiler tab includes a **Corpus source** selector:
+The currently configured model identifier appears in the [Groq supported-model catalogue](https://console.groq.com/docs/models). Model availability and account limits can change, so verify the provider catalogue if a request returns a model error.
 
-- **Demo 1 — HR policies:** three policy Markdown files and the synthetic employee-handbook PDF.
-- **Demo 2 — Procurement:** inventory CSV plus supplier quote and terms PDFs; this demo is designed to exercise the CSV lookup and calculator tools.
-- **Demo 3 — Unseen municipal domain:** two synthetic parking/curbside Markdown sources.
+## Workbench experience
 
-Selecting a built-in demo copies its committed source files into an isolated temporary project directory and fills a suggested brief. A visitor can therefore try the live site without first downloading or manually uploading the sample files. The original multi-file upload route remains available.
+The hosted app supports the full compile-only journey without model credentials:
 
-### Verify Community Cloud
+1. Open **Factory Compiler**.
+2. Select a built-in demo corpus or upload supported files.
+3. Profile the corpus.
+4. Confirm the structured requirements.
+5. Run the groundability guard.
+6. Generate the locked 24-case evaluation set.
+7. Compile the agent specification.
+8. Download the evaluation JSON or AgentSpec.
 
-Use each built-in demo once. At minimum verify the four tabs, corpus profile, intake, evidence coverage, the 24-case evaluation set, agent compilation and artifact downloads. With provider credentials configured, also test one grounded answer and one unsupported question. Restart the app and repeat a fresh project; local SQLite and uploaded files on hosted free tiers are not durable storage.
+With the Groq key configured, enable provider use to ask runtime questions and run live evaluation/optimization. Provider calls consume the account's available quota.
 
-After the app is healthy, add a GitHub repository variable `FORGEAI_HOSTED_URL` containing its exact public base URL. Main CI will then run the Playwright browser flow against the live app on future runs.
+## Hosted browser acceptance
 
-## Alternative: Render Docker deployment
+The GitHub Actions CI workflow runs tests/e2e/test_streamlit_workbench.py against the Render URL. The test waits for the hosted Streamlit health endpoint, opens the public workbench in Chromium, checks the app heading and four tabs, uploads a CSV and text file, exercises profiling, requirements, groundability, 24-case generation, compilation, and checks a narrow mobile viewport.
 
-The repository includes `render.yaml`, a non-root Docker image and `.github/workflows/deploy-render.yml`.
+The hosted check is a release gate: a deployment that cannot pass this browser journey must not be described as fully accepted.
 
-1. Create a Render web service from the repository blueprint and confirm it uses the Docker runtime.
-2. Add Render environment secrets for `PROVIDER` and the selected provider key (for example `GROQ_API_KEY` and optionally `GROQ_MODEL`). Do not put credentials in `render.yaml`.
-3. Add GitHub repository Actions secrets `RENDER_API_KEY` and `RENDER_SERVICE_ID`.
-4. Open **Actions → ForgeAI Render Deploy → Run workflow** on `main`.
-5. The workflow triggers the deployment, waits for Render to report `live`, checks `/_stcore/health`, then runs the same Playwright browser test against the returned service URL. The deploy is not marked successful unless the hosted upload-to-compile journey also passes.
+## Deployment operations
 
-The committed blueprint currently uses Render's Free plan, which is appropriate for a portfolio demonstration but not a continuously available production service. Free web services spin down after 15 minutes without traffic, can take about a minute to wake, and use an ephemeral filesystem. That means local SQLite history and uploaded temporary files can disappear after a restart, spin-down or redeploy. For a scheduled presentation, open the app ahead of time; for durable run history use an external database or a paid persistent storage option.
+The service is connected to the Git repository, but automatic deploys are disabled so releases can be explicitly controlled. A deployment can be triggered from the Render dashboard or through the Render API/MCP after confirming the target service and commit.
 
-## Provider-backed M7 evaluations
+The repository also contains .github/workflows/deploy-render.yml for deployments that use a Render API key and service ID stored as GitHub Actions secrets. The current service was created and initially deployed through the connected Render account; the separate workflow is optional.
 
-The separate workflow **Actions → ForgeAI Provider-Backed Demo Evaluations → Run workflow** evaluates the same prepared 24-case suites through the generic runtime, hybrid judge and bounded critic-optimizer. Configure one GitHub repository secret, `GROQ_API_KEY` or `OPENROUTER_API_KEY`, and set repository variable `FORGEAI_PROVIDER` to the matching provider. Choose `all_required` to run HR, procurement and unseen municipal, or run one domain first to validate provider access and token usage.
+## Persistence and production boundaries
 
-The workflow records versioned agent specs, baseline/best scorecards, optimizer iteration logs, the final report, provider/token/latency metadata and SQLite iteration summaries/diffs under `artifacts/demo_runs/`. No model-quality result is claimed until the workflow completes with real credentials.
+The current Render plan is Free and uses the container filesystem. Treat uploaded documents, temporary workspaces, and local SQLite history as ephemeral across restarts, redeploys, and instance replacement. This is appropriate for a public portfolio demonstration with synthetic data, not a durable multi-user production system.
 
-## Local container verification
+Before handling sensitive or operational data, add persistent external storage/database, define retention and backup policies, add authentication/authorization, and load-test the deployment. Do not upload real employee policies, contracts, customer records, or confidential files.
 
-```bash
-docker build -t forgeai-agent-compiler .
-docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
-```
+## Verification record
 
-The image runs as a non-root user. The Docker build context excludes local environment secrets, Streamlit secrets, local databases, caches and generated artifacts.
+Use these live sources rather than relying on this document alone:
 
-## Verification boundary
+- [Render service status and deploy history](https://dashboard.render.com/web/srv-dc6fultg1s2s73ce2k2g)
+- [Main CI history](https://github.com/Shrulex/forgeai-agent-compiler/actions)
+- [Hosted acceptance workflow code](../.github/workflows/ci.yml)
+- [Provider-backed M7 evaluation history](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml)
 
-Repository code and CI are deploy-ready, but repository changes alone cannot create an app inside a Streamlit or Render account. The public URL, hosting secrets and provider credentials must be configured by an account owner. Once deployed, the browser smoke test establishes that the live site—not just the local CI server—can accept a corpus and compile an agent.
+The deployment is considered complete only after the service is live, the hosted health check succeeds, the real-browser upload-to-compile test passes, and provider-backed demos complete with valid scorecards.

@@ -42,10 +42,10 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Run unit, integration and browser acceptance tests
         run: pytest -q
-      - name: Run hosted app smoke test when a deployment URL is configured
-        if: ${{ vars.FORGEAI_HOSTED_URL != '' }}
+      - name: Run hosted app health and browser acceptance
+        if: github.ref == 'refs/heads/main'
         env:
-          FORGEAI_HOSTED_URL: ${{ vars.FORGEAI_HOSTED_URL }}
+          FORGEAI_HOSTED_URL: ${{ vars.FORGEAI_HOSTED_URL || 'https://forgeai-agent-compiler-bj0a.onrender.com' }}
         run: pytest -q tests/e2e/test_streamlit_workbench.py
       - name: Prepare all deterministic demo artifacts
         run: python -m scripts.prepare_demos --output artifacts/demo_preparation
@@ -58,6 +58,16 @@ jobs:
           retention-days: 30
       - name: Build production container
         run: docker build --tag forgeai-agent-compiler:ci .
+      - name: Smoke-test the non-root production container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name forgeai-container-smoke --publish 127.0.0.1:10000:10000 forgeai-agent-compiler:ci
+          cleanup() { docker rm --force forgeai-container-smoke >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          export FORGEAI_HOSTED_URL=http://127.0.0.1:10000
+          pytest -q tests/e2e/test_streamlit_workbench.py
+          docker exec forgeai-container-smoke sh -c 'test -w /app/data && touch /app/data/.container-write-test && rm /app/data/.container-write-test'
   publish-demo-artifacts:
     name: Commit deterministic demo preparation artifacts
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

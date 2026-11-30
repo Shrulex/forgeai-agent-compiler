@@ -270,7 +270,7 @@ with factory_tab:
             if guard:
                 st.dataframe(
                     [item.model_dump() for item in guard.coverage_matrix],
-                    use_container_width=True,
+                    width="stretch",
                 )
                 if guard.flagged_unsupported:
                     st.warning("Unsupported scope items are flagged and should be refused.")
@@ -444,7 +444,7 @@ with factory_tab:
                             st.write("Stop reason:", optimization.stopped_reason)
                             st.dataframe(
                                 [item.model_dump(mode="json") for item in optimization.iterations],
-                                use_container_width=True,
+                                width="stretch",
                             )
                             artifact_names = {
                                 "iteration_logs": "iteration_logs.json",
@@ -481,12 +481,12 @@ with audit_tab:
         st.subheader("Iteration scorecards")
         st.dataframe(
             [item.model_dump(mode="json") for item in optimization.iterations],
-            use_container_width=True,
+            width="stretch",
         )
         st.subheader("Pareto frontier")
         st.dataframe(
             [item.model_dump(mode="json") for item in optimization.pareto_frontier],
-            use_container_width=True,
+            width="stretch",
         )
         for key, filename, mime_type in (
             ("iteration_logs", "iteration_logs.json", "application/json"),
@@ -603,7 +603,7 @@ with diagnostics_tab:
             }
             for name, metadata in TOOL_REGISTRY.items()
         ],
-        use_container_width=True,
+        width="stretch",
     )
     st.subheader("Current project state")
     diagnostics = {
@@ -629,7 +629,7 @@ with diagnostics_tab:
             ).fetchall()
         st.subheader("Recent persisted runs")
         if runs:
-            st.dataframe([dict(row) for row in runs], use_container_width=True)
+            st.dataframe([dict(row) for row in runs], width="stretch")
         else:
             st.info("The local run database has no recorded compilations yet.")
     else:

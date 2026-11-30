@@ -12,6 +12,11 @@ RUN pip install --no-cache-dir --no-compile -r requirements.txt \
 
 COPY --chown=forgeai:forgeai . .
 
+# WORKDIR is created as root by Docker. The app persists its local SQLite
+# database beneath /app/data, so make that directory writable by the runtime user.
+RUN mkdir -p /app/data \
+    && chown forgeai:forgeai /app /app/data
+
 USER forgeai
 
 EXPOSE 10000

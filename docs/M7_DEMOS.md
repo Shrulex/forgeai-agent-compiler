@@ -1,56 +1,81 @@
 # M7 Demonstrations
 
-ForgeAI keeps synthetic demo sources separate from the generic compiler. It includes the two required assignment domains, a third unseen domain and an additional logistics regression fixture.
+ForgeAI keeps synthetic demo corpora separate from the generic compiler. The workbench offers one-click loading for the three required domains, while the evaluation runner loads preparation artifacts and scores each 24-case suite through the generic runtime, hybrid judge, and bounded optimizer.
 
-## Demo 1 — HR policies
+## Required domains
 
-Source corpus: `examples/demo_policy/` (leave, expense and security policies, plus a synthetic employee-handbook PDF). The locked evaluation suite targets 12 single-document cases, 6 multi-document cases and 6 near-miss refusal cases.
+### 1. HR Policy Agent
 
-Run ID: `policy`.
+Source corpus: examples/demo_policy/ — synthetic leave, expense, and security policies, including an employee-handbook PDF.
 
-## Demo 2 — Procurement
+The locked 24-case suite contains 12 single-document factual cases, 6 multi-document synthesis cases, and 6 near-miss refusal cases.
 
-Source corpus: `examples/demo_inventory/` (inventory CSV, synthetic supplier quote PDF and supplier terms PDF). The agent must justify `csv_lookup` and `calculator`. The locked evaluation suite must contain exactly 10 single-document, 4 multi-document, 6 refusal and 4 tool-triggering cases.
+Run ID: policy.
 
-Run ID: `inventory`.
+### 2. Procurement Agent
 
-## Demo 3 — Unseen-domain generalization
+Source corpus: examples/demo_inventory/ — inventory CSV, synthetic supplier quote PDF, and supplier terms PDF.
 
-Source corpus: `demos/demo_3_unseen/docs/`, describing a fictional Harborlight City parking/curbside program. The sources are synthetic and not real ordinances or legal advice. The evaluation suite targets 12 single-document, 6 multi-document and 6 refusal cases.
+The locked suite contains 10 factual cases, 4 multi-document cases, 6 refusal cases, and 4 tool-triggering cases. The agent must justify and use csv_lookup and calculator only where appropriate.
 
-Run ID: `unseen_municipal`.
+Run ID: inventory.
 
-## Additional logistics fixture
+### 3. Unseen Municipal Agent
 
-The existing `examples/demo_logistics/` corpus remains available as a non-required regression fixture. Its run ID is `logistics`.
+Source corpus: demos/demo_3_unseen/docs/ — synthetic documents for the fictional Harborlight City parking/curbside program. These are not real municipal ordinances and are not legal advice.
 
-## Prepare auditable compile-only artifacts
+The locked suite contains 12 factual cases, 6 multi-document synthesis cases, and 6 near-miss refusal cases.
 
-```bash
-python -m scripts.prepare_demos --output artifacts/demo_preparation
-```
+Run ID: unseen_municipal.
 
-Each bundle includes a portable profile, requirements, intake questions, groundability report, test-first 24-case evaluation JSON, `agent_v0.json` and manifest. Compile-only preparation does not execute or score agent responses.
+## Additional regression fixture
 
-CI uploads and commits these deterministic bundles after its quality, browser and Docker checks pass.
+The synthetic logistics corpus in examples/demo_logistics/ remains available as a non-required regression fixture. Its run ID is logistics.
 
-## Run provider-backed judge and optimizer
+## Workbench demonstration
 
-Configure a provider first. Locally, set `PROVIDER=groq` with `GROQ_API_KEY`, or `PROVIDER=openrouter` with `OPENROUTER_API_KEY`, then run:
+Open the [live ForgeAI workbench](../LIVE_DEMO.md), go to **Factory Compiler**, and select **Corpus source**:
 
-```bash
-python -m scripts.run_demo --demo policy --max-iterations 3 --no-dense
-python -m scripts.run_demo --demo inventory --max-iterations 3 --no-dense
-python -m scripts.run_demo --demo unseen_municipal --max-iterations 3 --no-dense
-```
+- Demo 1 — HR policies
+- Demo 2 — Procurement
+- Demo 3 — Unseen municipal domain
 
-Or use **Actions → ForgeAI Provider-Backed Demo Evaluations → Run workflow**. The `all_required` selection executes all three required domains. The workflow supports zero to three optimizer rounds and retains all evaluated agent versions, rejected candidates, scorecards, full iteration logs, final report, provider usage and SQLite diffs under `artifacts/demo_runs/`.
+Selecting a built-in sample copies its files into an isolated temporary project and pre-fills a suggested brief. Manual multi-file upload remains supported.
 
-Only real provider-backed runs may be reported as answer-quality results. No compile-only preparation artifact is a benchmark score.
+For each demo, present: corpus profile → confirm requirements → groundability → 24-case evaluation set → compiled AgentSpec. With the provider configured, continue with runtime questions and hybrid evaluation/optimization.
 
+## Prepare deterministic compile-only artifacts
 
-## Try the demo directly in the deployed workbench
+    python -m scripts.prepare_demos --output artifacts/demo_preparation
 
-The Factory Compiler tab includes a **Corpus source** selector for the HR policies, procurement and unseen municipal corpora. Selecting one loads the committed synthetic sources and a suggested brief into a fresh temporary project. This gives a reviewer a zero-download route to the three demonstrations; manual multi-file uploads remain supported.
+Each bundle includes a portable corpus profile, requirements, intake questions, groundability report, locked 24-case evaluation JSON, agent_v0.json, and a manifest. Preparation does not execute or score answers; manifests explicitly mark runtime evaluation as not_run.
 
-For scored demonstrations, run **Actions → ForgeAI Provider-Backed Demo Evaluations** with a configured Groq or OpenRouter repository secret. Compile-only artifacts are preparation evidence, not answer-quality scores.
+CI uploads the deterministic bundles and commits them under artifacts/demo_preparation/.
+
+## Run real provider-backed evaluations
+
+For Groq, configure:
+
+    PROVIDER=groq
+    GROQ_API_KEY=your-key
+    GROQ_MODEL=openai/gpt-oss-20b
+    GROQ_BASE_URL=https://api.groq.com/openai/v1
+
+For OpenRouter, use PROVIDER=openrouter and OPENROUTER_API_KEY. Then run:
+
+    python -m scripts.run_demo --demo policy --max-iterations 3 --no-dense
+    python -m scripts.run_demo --demo inventory --max-iterations 3 --no-dense
+    python -m scripts.run_demo --demo unseen_municipal --max-iterations 3 --no-dense
+
+Alternatively, use [GitHub Actions → ForgeAI Provider-Backed Demo Evaluations](https://github.com/Shrulex/forgeai-agent-compiler/actions/workflows/run-demo-evaluations.yml). Select all_required and up to three optimizer rounds.
+
+The workflow runs on demand and automatically after relevant changes to runtime, demo source files, scripts, or the workflow itself reach main. It validates provider credentials, prepares the locked suites, executes the selected domains, uploads evidence, and commits generated results under artifacts/demo_runs/.
+
+A completed run should preserve versioned agent specs, baseline/best scorecards, optimizer iteration logs, final reports, provider/model/token/latency metadata, and SQLite iteration summaries/diffs.
+
+## Reporting rules
+
+- A compile-only bundle proves that a corpus can be profiled and an AgentSpec can be prepared. It is not an answer-quality result.
+- A provider-backed score is reported only when the run completed and its run_manifest.json and scorecards exist.
+- Failed provider calls are retained as failures and must not be converted into pass scores.
+- The municipal corpus must always be described as fictional.
