@@ -1,20 +1,34 @@
 # M8 Deployment
 
-The repository includes container configuration for a managed Docker web service.
+The primary hosted target is Streamlit Community Cloud, matching the lightweight Streamlit product architecture. Render remains available as an alternative through the committed render.yaml blueprint and Dockerfile.
 
-## Render deployment
+## Streamlit Community Cloud
 
-1. Connect this GitHub repository to Render and select the included `render.yaml` blueprint.
-2. Review the Docker build and service configuration.
-3. Add LLM provider credentials as host-managed secret environment variables. Do not place secrets in source files or logs.
-4. Deploy, then verify `/_stcore/health`, open the UI, and test with a small synthetic corpus.
-5. Account for cold starts and embedding-model downloads. Dense retrieval is optional; local BM25-only mode is lighter.
+1. Push the repository to GitHub and create a Streamlit Community Cloud app.
+2. Select repository Shrulex/forgeai-agent-compiler, branch main, and entry point app.py.
+3. Select Python 3.12 if the deployment UI exposes a runtime selector.
+4. Add provider settings in the app's Secrets panel. Example TOML:
 
-## Run locally in Docker
+       PROVIDER = "groq"
+       GROQ_API_KEY = "..."
+       GROQ_MODEL = "openai/gpt-oss-20b"
+       LLM_FALLBACK_PROVIDER = "openrouter"
+       OPENROUTER_API_KEY = "..."
+       OPENROUTER_MODEL = "openrouter/free"
 
-```bash
-docker build -t forgeai-agent-compiler .
-docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
-```
+   The application gateway reads these values through st.secrets; environment variables and a local .env file take precedence. Never commit or paste secret values into logs, issues, or source.
+5. Deploy and verify the public root URL, the app's upload controls, all four tabs, a small corpus compile, a grounded chat response, an unsupported/refusal response, and the 24-case artifact download.
+6. Test a fresh upload after a restart. Streamlit Community Cloud local disk is ephemeral; download the output artifacts that must be retained. Dense retrieval is optional and the ONNX model resource is cached between reruns.
 
-This is deployment-ready configuration, not proof of a live deployment. A hosted URL must be verified after deployment from the hosting provider account.
+## Render alternative
+
+Connect the repository to Render and select render.yaml. Add LLM provider keys as secret environment variables. Verify /_stcore/health and run the same fresh-upload smoke test. The Docker image runs the Streamlit process as a non-root user.
+
+## Local container verification
+
+    docker build -t forgeai-agent-compiler .
+    docker run --rm -p 10000:10000 --env-file .env forgeai-agent-compiler
+
+## Verification boundary
+
+The repository contains deployment configuration and CI builds the production image. Configuration alone is not a live deployment. No public URL, hosted fresh-upload result or hosted model response should be marked complete until an authorized hosting account is used and the URL is independently checked.
