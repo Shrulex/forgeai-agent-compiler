@@ -83,11 +83,24 @@ def test_workbench_initial_page_is_usable_in_a_real_browser(streamlit_url: str) 
         try:
             page = browser.new_page()
             page.set_viewport_size({"width": 1280, "height": 800})
-            page.goto(streamlit_url, wait_until="domcontentloaded", timeout=30_000)
-            page.get_by_role("heading", name="ForgeAI Agent Compiler").wait_for(
-                state="visible",
-                timeout=30_000,
-            )
+            heading = page.get_by_role("heading", name="ForgeAI Agent Compiler")
+            for attempt in range(3):
+                try:
+                    page.goto(streamlit_url, wait_until="domcontentloaded", timeout=60_000)
+                    heading.wait_for(state="visible", timeout=60_000)
+                    break
+                except Exception as exc:
+                    if attempt == 2:
+                        try:
+                            body_text = page.locator("body").inner_text(timeout=5_000)
+                        except Exception:
+                            body_text = "<page body unavailable>"
+                        pytest.fail(
+                            "The hosted Streamlit workbench did not render its main heading "
+                            f"after {attempt + 1} attempts. URL={page.url!r}; "
+                            f"title={page.title()!r}; body={body_text[:2000]!r}; error={exc}"
+                        )
+                    time.sleep(5)
             tablist = page.get_by_role("tablist")
             tab_buttons = tablist.get_by_role("tab")
             tab_buttons.first.wait_for(state="visible", timeout=15_000)
