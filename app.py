@@ -9,6 +9,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.db import Database
+from src.demo_catalog import BUILTIN_DEMOS, get_builtin_demo_files
 from src.eval_gen import generate_eval_set
 from src.generator import compile_agent_spec
 from src.groundability import check_groundability
@@ -87,14 +88,39 @@ factory_tab, audit_tab, chat_tab, diagnostics_tab = st.tabs(
 )
 
 
+def _apply_builtin_demo_brief() -> None:
+    selected = st.session_state.get("corpus_source", "Upload my own files")
+    demo = BUILTIN_DEMOS.get(selected)
+    st.session_state["agent_brief"] = demo.brief if demo else ""
+
+
 with factory_tab:
-    uploads = st.file_uploader(
-        "Upload your corpus (PDF, CSV, TXT, Markdown)",
-        type=["pdf", "csv", "txt", "md", "markdown"],
-        accept_multiple_files=True,
+    if "agent_brief" not in st.session_state:
+        st.session_state["agent_brief"] = ""
+    source_choice = st.selectbox(
+        "Corpus source",
+        options=["Upload my own files", *BUILTIN_DEMOS],
+        key="corpus_source",
+        on_change=_apply_builtin_demo_brief,
     )
+    if source_choice == "Upload my own files":
+        uploads = st.file_uploader(
+            "Upload your corpus (PDF, CSV, TXT, Markdown)",
+            type=["pdf", "csv", "txt", "md", "markdown"],
+            accept_multiple_files=True,
+        )
+        source_files = [(item.name, item.getvalue()) for item in (uploads or [])]
+    else:
+        source_files = get_builtin_demo_files(source_choice)
+        st.info(f"Loaded the built-in {source_choice} sample corpus.")
+        st.caption(
+            "These synthetic example documents are bundled with ForgeAI. "
+            "You can edit the suggested brief before profiling."
+        )
     brief = st.text_area(
-        "Agent brief", placeholder="Describe the agent's purpose, scope and intended users."
+        "Agent brief",
+        key="agent_brief",
+        placeholder="Describe the agent's purpose, scope and intended users.",
     )
     use_llm = st.checkbox(
         "Use the configured LLM provider for agent generation, runtime and evaluation",
@@ -107,15 +133,15 @@ with factory_tab:
         reset_pipeline()
         st.rerun()
 
-    if uploads and brief.strip():
+    if source_files and brief.strip():
         if st.button("Profile corpus", type="primary"):
             previous_root = st.session_state.get("root")
             if previous_root:
                 cleanup_workbench_directory(previous_root)
             root = Path(tempfile.mkdtemp(prefix="forgeai-workbench-"))
-            for item in uploads:
-                destination = allocate_upload_path(root, item.name)
-                destination.write_bytes(item.getvalue())
+            for file_name, file_content in source_files:
+                destination = allocate_upload_path(root, file_name)
+                destination.write_bytes(file_content)
             ingestion = ingest_folder(root)
             profile = profile_folder(root, ingestion=ingestion)
             st.session_state.root = str(root)
@@ -146,8 +172,8 @@ with factory_tab:
             ):
                 st.session_state.pop(key, None)
             st.rerun()
-    elif brief.strip() and not uploads:
-        st.info("Upload at least one supported document to profile a corpus.")
+    elif brief.strip() and not source_files:
+        st.info("Choose a built-in demo corpus or upload at least one supported document.")
 
     profile = st.session_state.get("profile")
     if profile:

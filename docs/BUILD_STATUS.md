@@ -13,8 +13,8 @@ This tracker distinguishes implemented code, automated checks, provider-backed q
 | M4 — Generic runtime and CLI | Implemented | Agent-spec runtime plus `compile` and `chat` commands; compile-only and provider-backed paths. |
 | M5 — Hybrid judge, optimizer and reporter | Implemented | Deterministic and semantic checks, atomic-fact judging, targeted prompt patches, regression guard and maximum three optimizer rounds. |
 | M6 — Streamlit workbench | Implemented | Four-tab workbench, safe multi-file upload, run/chat persistence, evaluation review, AppTest and Playwright browser flow. |
-| M7 — Demos | Preparation implemented; live quality evidence pending | HR/policy, procurement/inventory and unseen municipal corpora, plus logistics regression fixture. CI prepares locked test sets and compile-only artifacts. Manual provider workflow executes full judge/optimizer when real provider secrets are configured. |
-| M8 — Hosting | Deployment path implemented; live hosting pending | Docker, Render deployment workflow and Streamlit secrets docs. No public deployment URL has been verified. |
+| M7 — Demos | Preparation and one-click corpus selection implemented; live quality evidence pending | Three required synthetic domains are bundled into the workbench and CI; provider workflow executes the 24-case judge/optimizer runs after a real provider secret is configured. |
+| M8 — Hosting | Deployment and hosted browser-smoke automation implemented; public URL pending | Streamlit Community Cloud and Render paths are documented. Render deployment now runs health plus Playwright upload-to-compile checks; no public URL has been verified yet. |
 
 ## Automated acceptance
 
@@ -35,3 +35,11 @@ No provider-backed scores or improvements are claimed until this workflow has be
 The Render deploy workflow requires repository secrets `RENDER_API_KEY` and `RENDER_SERVICE_ID`; Streamlit Community Cloud requires creating the app and configuring secrets. Set `FORGEAI_HOSTED_URL` only after verifying the public app URL so CI can run the hosted browser smoke test.
 
 No public URL or live deployment is claimed by the repository configuration alone.
+
+
+## Live demonstration sequence
+
+1. Deploy `app.py` from `main` to Streamlit Community Cloud (recommended for a first public demo) or use the Render workflow.
+2. Add a provider key only when live chat/judging is required. The built-in corpus selector supports offline compilation without model credentials.
+3. Run the provider-backed M7 workflow for the HR, procurement and unseen municipal domains. Preserve its generated `artifacts/demo_runs/` evidence.
+4. Add `FORGEAI_HOSTED_URL` after the public URL has been verified so regular main CI also tests the live site.

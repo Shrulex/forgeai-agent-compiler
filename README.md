@@ -142,3 +142,10 @@ The client supports Ollama, Groq, and OpenRouter through their OpenAI-compatible
 | M8 | Public hosting | Streamlit Community Cloud/Render configuration and optional hosted smoke test; public URL requires external deployment |
 
 See the original OceanAI assignment for the mandatory acceptance criteria. Engineering enhancements never replace those nine requirements.
+
+
+## Deployment and demonstrations
+
+- [M7 demonstration guide](docs/M7_DEMOS.md)
+- [M8 deployment and live demonstration runbook](docs/M8_DEPLOYMENT.md)
+- [Current milestone and verification status](docs/BUILD_STATUS.md)

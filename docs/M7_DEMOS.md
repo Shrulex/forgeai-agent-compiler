@@ -47,3 +47,10 @@ python -m scripts.run_demo --demo unseen_municipal --max-iterations 3 --no-dense
 Or use **Actions → ForgeAI Provider-Backed Demo Evaluations → Run workflow**. The `all_required` selection executes all three required domains. The workflow supports zero to three optimizer rounds and retains all evaluated agent versions, rejected candidates, scorecards, full iteration logs, final report, provider usage and SQLite diffs under `artifacts/demo_runs/`.
 
 Only real provider-backed runs may be reported as answer-quality results. No compile-only preparation artifact is a benchmark score.
+
+
+## Try the demo directly in the deployed workbench
+
+The Factory Compiler tab includes a **Corpus source** selector for the HR policies, procurement and unseen municipal corpora. Selecting one loads the committed synthetic sources and a suggested brief into a fresh temporary project. This gives a reviewer a zero-download route to the three demonstrations; manual multi-file uploads remain supported.
+
+For scored demonstrations, run **Actions → ForgeAI Provider-Backed Demo Evaluations** with a configured Groq or OpenRouter repository secret. Compile-only artifacts are preparation evidence, not answer-quality scores.
