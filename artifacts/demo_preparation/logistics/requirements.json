@@ -1,0 +1,31 @@
+{
+  "brief": "Answer dispatch and fleet-safety questions with source citations.",
+  "agent_role": "Answer dispatch and fleet-safety questions with source citations",
+  "audience": "Not specified",
+  "tone": "Clear and factual",
+  "supported_scope": [
+    "Answer dispatch and fleet-safety questions with source citations.",
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "must_answer_topics": [
+    "vehicle",
+    "dispatch",
+    "fleet",
+    "assigned",
+    "coordinator",
+    "deliveries",
+    "delivery",
+    "order"
+  ],
+  "must_refuse_topics": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "requested_tools": [],
+  "qa_transcript": [],
+  "flagged_unsupported": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ]
+}

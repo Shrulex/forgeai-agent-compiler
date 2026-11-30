@@ -1,0 +1,101 @@
+{
+  "root": "examples/demo_policy",
+  "file_count": 3,
+  "extracted_file_count": 3,
+  "chunk_count": 3,
+  "total_words": 266,
+  "file_types": {
+    "md": 3
+  },
+  "documents": [
+    {
+      "doc_id": "923c4d86ff399907-expense_policy",
+      "source_path": "expense_policy.md",
+      "file_name": "expense_policy.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 87,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Expense Reimbursement Policy"
+      ],
+      "columns": {},
+      "numeric_density": 0.023,
+      "warnings": []
+    },
+    {
+      "doc_id": "b7e455d02699855e-leave_policy",
+      "source_path": "leave_policy.md",
+      "file_name": "leave_policy.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 100,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Leave Policy"
+      ],
+      "columns": {},
+      "numeric_density": 0.01,
+      "warnings": []
+    },
+    {
+      "doc_id": "90dbde2007029ca1-security_policy",
+      "source_path": "security_policy.md",
+      "file_name": "security_policy.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 79,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Security and Access Policy"
+      ],
+      "columns": {},
+      "numeric_density": 0.0,
+      "warnings": []
+    }
+  ],
+  "top_terms": [
+    "leave",
+    "days",
+    "claims",
+    "employees",
+    "access",
+    "security",
+    "working",
+    "working days",
+    "expenses",
+    "finance",
+    "reimbursement",
+    "portal",
+    "approved",
+    "business",
+    "company",
+    "accounts",
+    "use",
+    "submitted",
+    "business travel",
+    "claims submitted"
+  ],
+  "available_capabilities": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "recommended_tools": [],
+  "chunking": {
+    "strategy": "narrative",
+    "chunk_size": 512,
+    "overlap": 76,
+    "retriever_mode": "hybrid",
+    "top_k": 5,
+    "rationale": [
+      "Narrative or mixed text benefits from larger overlapping context windows."
+    ]
+  },
+  "warnings": []
+}

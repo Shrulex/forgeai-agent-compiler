@@ -1,0 +1,84 @@
+{
+  "root": "examples/demo_logistics",
+  "file_count": 2,
+  "extracted_file_count": 2,
+  "chunk_count": 2,
+  "total_words": 215,
+  "file_types": {
+    "md": 2
+  },
+  "documents": [
+    {
+      "doc_id": "1c42da25a76160db-dispatch_guide",
+      "source_path": "dispatch_guide.md",
+      "file_name": "dispatch_guide.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 104,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Dispatch Operations Guide"
+      ],
+      "columns": {},
+      "numeric_density": 0.0,
+      "warnings": []
+    },
+    {
+      "doc_id": "a4b5e6ef31e1389c-fleet_safety",
+      "source_path": "fleet_safety.md",
+      "file_name": "fleet_safety.md",
+      "file_type": "md",
+      "status": "extracted",
+      "word_count": 111,
+      "page_count": 0,
+      "row_count": 0,
+      "chunk_count": 1,
+      "headings": [
+        "Fleet Safety Guide"
+      ],
+      "columns": {},
+      "numeric_density": 0.0,
+      "warnings": []
+    }
+  ],
+  "top_terms": [
+    "vehicle",
+    "dispatch",
+    "fleet",
+    "assigned",
+    "coordinator",
+    "deliveries",
+    "delivery",
+    "order",
+    "drivers",
+    "reported",
+    "route",
+    "fleet supervisor",
+    "inspection",
+    "log",
+    "maintenance",
+    "supervisor",
+    "confirms",
+    "departure",
+    "orders",
+    "record"
+  ],
+  "available_capabilities": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "recommended_tools": [],
+  "chunking": {
+    "strategy": "narrative",
+    "chunk_size": 512,
+    "overlap": 76,
+    "retriever_mode": "hybrid",
+    "top_k": 5,
+    "rationale": [
+      "Narrative or mixed text benefits from larger overlapping context windows."
+    ]
+  },
+  "warnings": []
+}

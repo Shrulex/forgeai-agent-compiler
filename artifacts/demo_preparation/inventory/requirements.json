@@ -1,0 +1,33 @@
+{
+  "brief": "Answer supported stock and price questions from the inventory table.",
+  "agent_role": "Answer supported stock and price questions from the inventory table",
+  "audience": "Not specified",
+  "tone": "Clear and factual",
+  "supported_scope": [
+    "Answer supported stock and price questions from the inventory table.",
+    "document_question_answering",
+    "tabular_lookup",
+    "numeric_analysis"
+  ],
+  "must_answer_topics": [
+    "category",
+    "item",
+    "stock",
+    "unit_price",
+    "warehouse",
+    "bengaluru",
+    "chennai",
+    "chennai item"
+  ],
+  "must_refuse_topics": [
+    "document_question_answering"
+  ],
+  "requested_tools": [
+    "csv_lookup",
+    "calculator"
+  ],
+  "qa_transcript": [],
+  "flagged_unsupported": [
+    "document_question_answering"
+  ]
+}

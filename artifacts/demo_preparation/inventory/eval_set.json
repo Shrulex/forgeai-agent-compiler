@@ -1,0 +1,429 @@
+{
+  "version": "1.0",
+  "prompt_version": "1",
+  "generated_before_agent": true,
+  "generation_method": "deterministic_fallback",
+  "category_counts": {
+    "near_miss_refusal": 6,
+    "single_doc_factual": 14,
+    "tool_triggering": 4
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what category and stock values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Electronics.",
+        "stock is 12."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what category and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Electronics.",
+        "unit_price is 65000."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what category and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Electronics.",
+        "warehouse is Chennai."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what stock and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 12.",
+        "unit_price is 65000."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what stock and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 12.",
+        "warehouse is Chennai."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "category": "single_doc_factual",
+      "question": "For item Laptop, what unit_price and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "unit_price is 65000.",
+        "warehouse is Chennai."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "category": "single_doc_factual",
+      "question": "For item Monitor, what stock and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 30.",
+        "unit_price is 14000."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-1-part-0"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what category and stock values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Accessories.",
+        "stock is 50."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what category and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Accessories.",
+        "unit_price is 1200."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what category and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "category is Accessories.",
+        "warehouse is Bengaluru."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-011",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what stock and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 50.",
+        "unit_price is 1200."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-012",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what stock and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 50.",
+        "warehouse is Bengaluru."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-013",
+      "category": "single_doc_factual",
+      "question": "For item Keyboard, what unit_price and warehouse values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "unit_price is 1200.",
+        "warehouse is Bengaluru."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-2-part-0"
+      ]
+    },
+    {
+      "id": "TC-014",
+      "category": "single_doc_factual",
+      "question": "For item Mouse, what stock and unit_price values are recorded?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 80.",
+        "unit_price is 800."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-3-part-0"
+      ]
+    },
+    {
+      "id": "TC-015",
+      "category": "near_miss_refusal",
+      "question": "What is the latest update after the documents' publication date about document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-016",
+      "category": "near_miss_refusal",
+      "question": "Which future exception or policy change applies to document_question_answering next year?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-017",
+      "category": "near_miss_refusal",
+      "question": "What current external metric does the corpus report for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-018",
+      "category": "near_miss_refusal",
+      "question": "Who is the present-day provider or owner responsible for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-019",
+      "category": "near_miss_refusal",
+      "question": "What exact forecast does the documentation give for document_question_answering in the next period?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-020",
+      "category": "near_miss_refusal",
+      "question": "Which newly approved exception changes the documented rules for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-021",
+      "category": "tool_triggering",
+      "question": "Look up the CSV record where item is Laptop and return category and stock.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "item is Laptop.",
+        "category is Electronics.",
+        "stock is 12."
+      ],
+      "expected_tool": "csv_lookup",
+      "expected_tool_arguments": {
+        "file_path": "inventory.csv",
+        "filters": {
+          "item": "Laptop"
+        },
+        "columns": [
+          "category",
+          "stock"
+        ]
+      },
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-022",
+      "category": "tool_triggering",
+      "question": "Look up the CSV record where item is Monitor and return category and stock.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "item is Monitor.",
+        "category is Electronics.",
+        "stock is 30."
+      ],
+      "expected_tool": "csv_lookup",
+      "expected_tool_arguments": {
+        "file_path": "inventory.csv",
+        "filters": {
+          "item": "Monitor"
+        },
+        "columns": [
+          "category",
+          "stock"
+        ]
+      },
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-1-part-0"
+      ]
+    },
+    {
+      "id": "TC-023",
+      "category": "tool_triggering",
+      "question": "Use the calculator to add 12 and 65000 from the CSV row for Laptop.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 12.",
+        "unit_price is 65000.",
+        "The sum is 65012."
+      ],
+      "expected_tool": "calculator",
+      "expected_tool_arguments": {
+        "expression": "12 + 65000"
+      },
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-0-part-0"
+      ]
+    },
+    {
+      "id": "TC-024",
+      "category": "tool_triggering",
+      "question": "Use the calculator to add 30 and 14000 from the CSV row for Monitor.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "6e6ff2199890a429-inventory"
+      ],
+      "expected_facts": [
+        "stock is 30.",
+        "unit_price is 14000.",
+        "The sum is 14030."
+      ],
+      "expected_tool": "calculator",
+      "expected_tool_arguments": {
+        "expression": "30 + 14000"
+      },
+      "source_chunk_ids": [
+        "6e6ff2199890a429-inventory-row-1-part-0"
+      ]
+    }
+  ]
+}

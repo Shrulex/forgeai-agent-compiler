@@ -1,0 +1,76 @@
+{
+  "root": "examples/demo_inventory",
+  "file_count": 1,
+  "extracted_file_count": 1,
+  "chunk_count": 8,
+  "total_words": 80,
+  "file_types": {
+    "csv": 1
+  },
+  "documents": [
+    {
+      "doc_id": "6e6ff2199890a429-inventory",
+      "source_path": "inventory.csv",
+      "file_name": "inventory.csv",
+      "file_type": "csv",
+      "status": "extracted",
+      "word_count": 80,
+      "page_count": 0,
+      "row_count": 8,
+      "chunk_count": 8,
+      "headings": [],
+      "columns": {
+        "item": "str",
+        "category": "str",
+        "stock": "int64",
+        "unit_price": "int64",
+        "warehouse": "str"
+      },
+      "numeric_density": 0.2,
+      "warnings": []
+    }
+  ],
+  "top_terms": [
+    "category",
+    "item",
+    "stock",
+    "unit_price",
+    "warehouse",
+    "bengaluru",
+    "chennai",
+    "chennai item",
+    "warehouse bengaluru",
+    "warehouse chennai",
+    "accessories",
+    "accessories stock",
+    "bengaluru item",
+    "category accessories",
+    "category electronics",
+    "electronics",
+    "electronics stock",
+    "category networking",
+    "networking",
+    "networking stock"
+  ],
+  "available_capabilities": [
+    "document_question_answering",
+    "tabular_lookup",
+    "numeric_analysis"
+  ],
+  "recommended_tools": [
+    "csv_lookup",
+    "calculator"
+  ],
+  "chunking": {
+    "strategy": "row",
+    "chunk_size": 512,
+    "overlap": 0,
+    "retriever_mode": "hybrid",
+    "top_k": 5,
+    "rationale": [
+      "Numeric CSV rows are structured records and should remain independently addressable.",
+      "CSV lookup and bounded arithmetic are candidates because numeric columns are present."
+    ]
+  },
+  "warnings": []
+}

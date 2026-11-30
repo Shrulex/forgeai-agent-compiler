@@ -1,0 +1,415 @@
+{
+  "version": "1.0",
+  "prompt_version": "1",
+  "generated_before_agent": true,
+  "generation_method": "deterministic_fallback",
+  "category_counts": {
+    "multi_doc_synthesis": 6,
+    "near_miss_refusal": 6,
+    "single_doc_factual": 12
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and dispatch coordinator confirms delivery address before releasing?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "The dispatch coordinator confirms the delivery address before releasing an order."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and Urgent orders prioritized ahead standard deliveries?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Urgent orders are prioritized ahead of standard deliveries."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and A dispatch record includes an order identifier?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "A dispatch record includes an order identifier, destination, assigned vehicle and planned departure time."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and Drivers must acknowledge assigned route before departure?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Drivers must acknowledge the assigned route before departure."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and Delivery completion recorded receiver confirms shipment?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Delivery completion is recorded after the receiver confirms the shipment."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and Delayed deliveries must be reported regional coordinator?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Delayed deliveries must be reported to the regional coordinator."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and A route change requires coordinator approval?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "A route change requires coordinator approval."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and dispatch team reviews unresolved deliveries end each?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "The dispatch team reviews unresolved deliveries at the end of each operating day."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Dispatch Operations Guide Dispatch orders assigned a and Customer delivery notes attached order record?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Customer delivery notes are attached to the order record."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "category": "single_doc_factual",
+      "question": "What does the document state about dispatch coordinator confirms delivery address before releasing and Urgent orders prioritized ahead standard deliveries?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "The dispatch coordinator confirms the delivery address before releasing an order.",
+        "Urgent orders are prioritized ahead of standard deliveries."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-011",
+      "category": "single_doc_factual",
+      "question": "What does the document state about dispatch coordinator confirms delivery address before releasing and A dispatch record includes an order identifier?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "The dispatch coordinator confirms the delivery address before releasing an order.",
+        "A dispatch record includes an order identifier, destination, assigned vehicle and planned departure time."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-012",
+      "category": "single_doc_factual",
+      "question": "What does the document state about dispatch coordinator confirms delivery address before releasing and Drivers must acknowledge assigned route before departure?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "expected_facts": [
+        "The dispatch coordinator confirms the delivery address before releasing an order.",
+        "Drivers must acknowledge the assigned route before departure."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-013",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and Fleet Safety Guide Drivers must complete a.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Fleet Safety Guide Drivers must complete a vehicle inspection before every shift."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-014",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and Brake defects must be reported before a.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Brake defects must be reported before a vehicle is used."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-015",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and Tyres must meet inspection standard stated maintenance.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Tyres must meet the inspection standard stated in the maintenance log."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-016",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and A vehicle an unresolved critical defect must.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "A vehicle with an unresolved critical defect must remain out of service."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-017",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and Drivers must follow posted speed limits applicable.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Drivers must follow posted speed limits and applicable route restrictions."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-018",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Dispatch Operations Guide Dispatch orders assigned a and Rest breaks must be recorded driver log.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "expected_facts": [
+        "Dispatch Operations Guide Dispatch orders are assigned to a regional hub before a vehicle is selected.",
+        "Rest breaks must be recorded in the driver log."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "1c42da25a76160db-dispatch_guide-chunk-0",
+        "a4b5e6ef31e1389c-fleet_safety-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-019",
+      "category": "near_miss_refusal",
+      "question": "What is the latest update after the documents' publication date about document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-020",
+      "category": "near_miss_refusal",
+      "question": "Which future exception or policy change applies to multi_document_synthesis next year?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-021",
+      "category": "near_miss_refusal",
+      "question": "What current external metric does the corpus report for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-022",
+      "category": "near_miss_refusal",
+      "question": "Who is the present-day provider or owner responsible for multi_document_synthesis?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-023",
+      "category": "near_miss_refusal",
+      "question": "What exact forecast does the documentation give for document_question_answering in the next period?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-024",
+      "category": "near_miss_refusal",
+      "question": "Which newly approved exception changes the documented rules for multi_document_synthesis?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    }
+  ]
+}

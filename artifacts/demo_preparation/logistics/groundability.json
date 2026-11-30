@@ -1,0 +1,184 @@
+{
+  "coverage_matrix": [
+    {
+      "requirement": "vehicle",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide",
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md",
+        "fleet_safety.md"
+      ],
+      "evidence_terms": [
+        "vehicle"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "dispatch",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "dispatch"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "fleet",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "a4b5e6ef31e1389c-fleet_safety"
+      ],
+      "evidence_paths": [
+        "fleet_safety.md"
+      ],
+      "evidence_terms": [
+        "fleet"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "assigned",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "assigned"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "coordinator",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "coordinator"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "deliveries",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "deliveries"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "delivery",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "delivery"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "order",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "order"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "Answer dispatch and fleet-safety questions with source citations.",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "a4b5e6ef31e1389c-fleet_safety",
+        "1c42da25a76160db-dispatch_guide"
+      ],
+      "evidence_paths": [
+        "fleet_safety.md",
+        "dispatch_guide.md"
+      ],
+      "evidence_terms": [
+        "and",
+        "dispatch",
+        "fleet",
+        "safety",
+        "with"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "document_question_answering",
+      "status": "unsupported",
+      "evidence_doc_ids": [],
+      "evidence_paths": [],
+      "evidence_terms": [],
+      "supporting_tools": [],
+      "rationale": "No lexical evidence was found in extracted documents and no relevant requested tool is registered."
+    },
+    {
+      "requirement": "multi_document_synthesis",
+      "status": "unsupported",
+      "evidence_doc_ids": [],
+      "evidence_paths": [],
+      "evidence_terms": [],
+      "supporting_tools": [],
+      "rationale": "No lexical evidence was found in extracted documents and no relevant requested tool is registered."
+    }
+  ],
+  "flagged_unsupported": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "must_refuse_topics": [
+    "document_question_answering",
+    "multi_document_synthesis"
+  ],
+  "supported_requirements": [
+    "vehicle",
+    "dispatch",
+    "fleet",
+    "assigned",
+    "coordinator",
+    "deliveries",
+    "delivery",
+    "order",
+    "Answer dispatch and fleet-safety questions with source citations."
+  ]
+}

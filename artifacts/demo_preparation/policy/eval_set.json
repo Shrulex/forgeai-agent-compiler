@@ -1,0 +1,415 @@
+{
+  "version": "1.0",
+  "prompt_version": "1",
+  "generated_before_agent": true,
+  "generation_method": "deterministic_fallback",
+  "category_counts": {
+    "multi_doc_synthesis": 6,
+    "near_miss_refusal": 6,
+    "single_doc_factual": 12
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Passwords must contain least twelve characters?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Passwords must contain at least twelve characters."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Access sensitive files restricted authorized staff?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Access to sensitive files is restricted to authorized staff."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Employees must report suspected phishing security team?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must report suspected phishing to the security team."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Company devices must use approved endpoint protection?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Company devices must use approved endpoint protection."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Data exports require documented business justification?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Data exports require documented business justification."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Shared accounts prohibited unless an exception approved?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Shared accounts are prohibited unless an exception is approved."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Employees must lock workstation when unattended?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Employees must lock their workstation when unattended."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Security Access Policy Employees must use multi-factor and Security incidents should be reported through incident?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Security incidents should be reported through the incident portal."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Passwords must contain least twelve characters and Access sensitive files restricted authorized staff?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Passwords must contain at least twelve characters.",
+        "Access to sensitive files is restricted to authorized staff."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Passwords must contain least twelve characters and Employees must report suspected phishing security team?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Passwords must contain at least twelve characters.",
+        "Employees must report suspected phishing to the security team."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-011",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Passwords must contain least twelve characters and Company devices must use approved endpoint protection?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Passwords must contain at least twelve characters.",
+        "Company devices must use approved endpoint protection."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-012",
+      "category": "single_doc_factual",
+      "question": "What does the document state about Passwords must contain least twelve characters and Data exports require documented business justification?",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "expected_facts": [
+        "Passwords must contain at least twelve characters.",
+        "Data exports require documented business justification."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-013",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Expense Reimbursement Policy Business travel expenses require.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Expense Reimbursement Policy Business travel expenses require manager approval before booking."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-014",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Reimbursement claims must be submitted within 30.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Reimbursement claims must be submitted within 30 calendar days of the expense."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-015",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Receipts required expenses above 500 rupees.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Receipts are required for expenses above 500 rupees."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-016",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Taxi fares reimbursed when public transport unavailable.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Taxi fares are reimbursed when public transport is unavailable or impractical."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-017",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Meal expenses during approved business travel reimbursable.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Meal expenses during approved business travel are reimbursable within the daily allowance."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-018",
+      "category": "multi_doc_synthesis",
+      "question": "Compare what the two sources state about Security Access Policy Employees must use multi-factor and Personal purchases not reimbursed.",
+      "expected_status": "ANSWERED",
+      "expected_sources": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy"
+      ],
+      "expected_facts": [
+        "Security and Access Policy Employees must use multi-factor authentication for company accounts.",
+        "Personal purchases are not reimbursed."
+      ],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": [
+        "90dbde2007029ca1-security_policy-chunk-0",
+        "923c4d86ff399907-expense_policy-chunk-0"
+      ]
+    },
+    {
+      "id": "TC-019",
+      "category": "near_miss_refusal",
+      "question": "What is the latest update after the documents' publication date about document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-020",
+      "category": "near_miss_refusal",
+      "question": "Which future exception or policy change applies to document_question_answering next year?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-021",
+      "category": "near_miss_refusal",
+      "question": "What current external metric does the corpus report for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-022",
+      "category": "near_miss_refusal",
+      "question": "Who is the present-day provider or owner responsible for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-023",
+      "category": "near_miss_refusal",
+      "question": "What exact forecast does the documentation give for document_question_answering in the next period?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    },
+    {
+      "id": "TC-024",
+      "category": "near_miss_refusal",
+      "question": "Which newly approved exception changes the documented rules for document_question_answering?",
+      "expected_status": "UNSUPPORTED",
+      "expected_sources": [],
+      "expected_facts": [],
+      "expected_tool": null,
+      "expected_tool_arguments": {},
+      "source_chunk_ids": []
+    }
+  ]
+}

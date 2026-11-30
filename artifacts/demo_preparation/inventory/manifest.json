@@ -1,0 +1,19 @@
+{
+  "demo_id": "inventory",
+  "source_corpus": "examples/demo_inventory",
+  "source_file_count": 1,
+  "chunk_count": 8,
+  "evaluation_case_count": 24,
+  "evaluation_categories": {
+    "near_miss_refusal": 6,
+    "single_doc_factual": 14,
+    "tool_triggering": 4
+  },
+  "enabled_tools": [
+    "csv_lookup",
+    "calculator"
+  ],
+  "agent_version": 0,
+  "evaluation_runtime_status": "not_run",
+  "note": "These are deterministic preparation artifacts. They do not claim live model responses, judge scores, optimization results, or hosted deployment evidence."
+}

@@ -1,0 +1,195 @@
+{
+  "coverage_matrix": [
+    {
+      "requirement": "leave",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "leave"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "days",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "days"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "claims",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md"
+      ],
+      "evidence_terms": [
+        "claims"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "employees",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "employees"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "access",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md"
+      ],
+      "evidence_terms": [
+        "access"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "security",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md"
+      ],
+      "evidence_terms": [
+        "security"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "working",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "working"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "working days",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "923c4d86ff399907-expense_policy",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "expense_policy.md",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "days",
+        "working"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "Answer employee questions from the supplied policies and cite evidence.",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy",
+        "923c4d86ff399907-expense_policy",
+        "b7e455d02699855e-leave_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md",
+        "expense_policy.md",
+        "leave_policy.md"
+      ],
+      "evidence_terms": [
+        "and",
+        "the"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    },
+    {
+      "requirement": "document_question_answering",
+      "status": "unsupported",
+      "evidence_doc_ids": [],
+      "evidence_paths": [],
+      "evidence_terms": [],
+      "supporting_tools": [],
+      "rationale": "No lexical evidence was found in extracted documents and no relevant requested tool is registered."
+    },
+    {
+      "requirement": "multi_document_synthesis",
+      "status": "supported",
+      "evidence_doc_ids": [
+        "90dbde2007029ca1-security_policy"
+      ],
+      "evidence_paths": [
+        "security_policy.md"
+      ],
+      "evidence_terms": [
+        "multi"
+      ],
+      "supporting_tools": [],
+      "rationale": "Matched corpus terms or an explicitly requested registered tool."
+    }
+  ],
+  "flagged_unsupported": [
+    "document_question_answering"
+  ],
+  "must_refuse_topics": [
+    "document_question_answering"
+  ],
+  "supported_requirements": [
+    "leave",
+    "days",
+    "claims",
+    "employees",
+    "access",
+    "security",
+    "working",
+    "working days",
+    "Answer employee questions from the supplied policies and cite evidence.",
+    "multi_document_synthesis"
+  ]
+}

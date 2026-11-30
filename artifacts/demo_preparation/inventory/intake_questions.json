@@ -1,0 +1,7 @@
+[
+  {
+    "id": "tabular_scope",
+    "question": "Should the agent answer only descriptive questions about the tables, or also calculate values from numeric columns?",
+    "reason": "The corpus contains structured CSV data."
+  }
+]
