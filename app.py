@@ -75,6 +75,9 @@ if st.button("Start new project / reset", type="secondary"):
 
 if uploads and brief.strip():
     if st.button("Profile corpus", type="primary"):
+        previous_root = st.session_state.get("root")
+        if previous_root:
+            cleanup_workbench_directory(previous_root)
         root = Path(tempfile.mkdtemp(prefix="forgeai-workbench-"))
         for item in uploads:
             destination = allocate_upload_path(root, item.name)
