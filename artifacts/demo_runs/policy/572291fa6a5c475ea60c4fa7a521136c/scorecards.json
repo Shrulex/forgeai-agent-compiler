@@ -1,0 +1,1006 @@
+{
+  "test_suite_size": 24,
+  "baseline": {
+    "agent_version": 0,
+    "passed_count": 5,
+    "test_count": 24,
+    "pass_rate": 0.20833333333333334,
+    "deterministic_pass_rate": 0.9166666666666666,
+    "failure_counts": {
+      "hallucination": 17,
+      "wrong_refusal": 2
+    },
+    "tokens_used": 82750,
+    "average_latency_ms": 42422.95335691665
+  },
+  "selected_best": {
+    "agent_version": 0,
+    "passed_count": 5,
+    "test_count": 24,
+    "pass_rate": 0.20833333333333334,
+    "deterministic_pass_rate": 0.9166666666666666,
+    "failure_counts": {
+      "hallucination": 17,
+      "wrong_refusal": 2
+    },
+    "tokens_used": 82750,
+    "average_latency_ms": 42422.95335691665
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "agent_version": 0,
+      "pass_rate": 0.20833333333333334,
+      "deterministic_pass_rate": 0.9166666666666666,
+      "passed_count": 5,
+      "test_count": 24,
+      "total_tokens": 82750,
+      "average_latency_ms": 42422.95335691665,
+      "accepted": true,
+      "pareto_best": true,
+      "failure_counts": {
+        "hallucination": 17,
+        "wrong_refusal": 2
+      },
+      "failures": [
+        {
+          "case_id": "TC-001",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Passwords must contain at least twelve characters."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-002",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-003",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Employees must report suspected phishing to the security team."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-004",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Company devices must use approved endpoint protection."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-005",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Data exports require documented business justification."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-006",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Shared accounts are prohibited unless an exception is approved."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-007",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Employees must lock their workstation when unattended."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-008",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Security incidents should be reported through the incident portal."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-009",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Access to sensitive files is restricted to authorized staff."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-010",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Passwords must contain at least twelve characters.",
+              "Employees must report suspected phishing to the security team."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-011",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Company devices must use approved endpoint protection."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-013",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Business travel expenses require manager approval before booking."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-014",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Reimbursement claims must be submitted within 30 calendar days of the expense."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-015",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Receipts are required for expenses above 500 rupees."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-016",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Taxi fares are reimbursed when public transport is unavailable or impractical."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-017",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Meal expenses during approved business travel are reimbursable within the daily allowance."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-018",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Personal purchases are not reimbursed."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-020",
+          "failure_type": "wrong_refusal",
+          "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+          "details": {
+            "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+            "expected_sources": [],
+            "expected_chunk_ids": [],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-021",
+          "failure_type": "wrong_refusal",
+          "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+          "details": {
+            "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+            "expected_sources": [],
+            "expected_chunk_ids": [],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "tool_results": []
+          }
+        }
+      ],
+      "diff_patch": "",
+      "rationale": ""
+    },
+    {
+      "iteration": 1,
+      "agent_version": 1,
+      "pass_rate": 0.20833333333333334,
+      "deterministic_pass_rate": 0.9166666666666666,
+      "passed_count": 5,
+      "test_count": 24,
+      "total_tokens": 83562,
+      "average_latency_ms": 42538.45650279163,
+      "accepted": true,
+      "pareto_best": false,
+      "failure_counts": {
+        "hallucination": 17,
+        "wrong_refusal": 2
+      },
+      "failures": [
+        {
+          "case_id": "TC-001",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Passwords must contain at least twelve characters."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-002",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-003",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-004",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Company devices must use approved endpoint protection."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-005",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Data exports require documented business justification."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-006",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Shared accounts are prohibited unless an exception is approved."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-007",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must lock their workstation when unattended."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-008",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Security incidents should be reported through the incident portal."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-009",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Passwords must contain at least twelve characters.",
+              "Access to sensitive files is restricted to authorized staff."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-010",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Passwords must contain at least twelve characters.",
+              "Employees must report suspected phishing to the security team."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-011",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Passwords must contain at least twelve characters.",
+              "Company devices must use approved endpoint protection."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-013",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Business travel expenses require manager approval before booking."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-014",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Reimbursement claims must be submitted within 30 calendar days of the expense."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-015",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Receipts are required for expenses above 500 rupees."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-016",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Taxi fares are reimbursed when public transport is unavailable or impractical."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-017",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Meal expenses during approved business travel are reimbursable within the daily allowance."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-018",
+          "failure_type": "hallucination",
+          "reason": "One or more atomic expected facts were not entailed.",
+          "details": {
+            "expected_sources": [
+              "90dbde2007029ca1-security_policy",
+              "923c4d86ff399907-expense_policy"
+            ],
+            "expected_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0"
+            ],
+            "tool_results": [],
+            "reason": "One or more atomic expected facts were not entailed.",
+            "failed_facts": [
+              "Employees must use multi-factor authentication for company accounts.",
+              "Personal purchases are not reimbursed."
+            ]
+          }
+        },
+        {
+          "case_id": "TC-020",
+          "failure_type": "wrong_refusal",
+          "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+          "details": {
+            "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+            "expected_sources": [],
+            "expected_chunk_ids": [],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "tool_results": []
+          }
+        },
+        {
+          "case_id": "TC-021",
+          "failure_type": "wrong_refusal",
+          "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+          "details": {
+            "reason": "The evaluation case requires UNSUPPORTED, but the agent answered.",
+            "expected_sources": [],
+            "expected_chunk_ids": [],
+            "retrieved_chunk_ids": [
+              "90dbde2007029ca1-security_policy-chunk-0",
+              "9a84d3e87bfd0f67-employee_handbook-page-1-part-0",
+              "b7e455d02699855e-leave_policy-chunk-0",
+              "923c4d86ff399907-expense_policy-chunk-0"
+            ],
+            "tool_results": []
+          }
+        }
+      ],
+      "diff_patch": "--- agent_v0.json\n+++ agent_v1.json\n@@ -30,9 +30,9 @@\n     \"mode\": \"hybrid\",\n     \"top_k\": 5\n   },\n-  \"system_prompt\": \"<identity>\\nYou are Answer employee questions from the supplied policies and cite evidence. Your audience is Not specified; use a Clear and factual tone.\\n</identity>\\n\\n<scope_boundaries>\\nOperate only within these supported requirements:\\n- Answer employee questions from the supplied policies and cite evidence.\\n- document_question_answering\\n- multi_document_synthesis\\nDo not extend the scope based on assumptions.\\n</scope_boundaries>\\n\\n<grounding_rules>\\nAnswer only from retrieved source chunks. Cite the source document ID and an exact supporting quote for factual claims. Do not use unsupported background knowledge or invent missing details.\\n</grounding_rules>\\n\\n<tool_rules>\\nOnly the following tools may be called, and only for their justified purposes:\\n- No tools are enabled\\n</tool_rules>\\n\\n<refusal_protocol>\\nWhen the supplied sources and enabled tools cannot support a request, return status UNSUPPORTED and briefly identify the missing evidence. Known refusal topics:\\n- Any request that cannot be supported by the supplied documents or enabled tools\\n</refusal_protocol>\\n\\n<output_format>\\nReturn a JSON object with status (\\\"ANSWERED\\\" or \\\"UNSUPPORTED\\\"), answer, citations (doc_id and exact quote), and tool_calls (name and arguments).\\n</output_format>\",\n+  \"system_prompt\": \"<identity>\\nYou are Answer employee questions from the supplied policies and cite evidence. Your audience is Not specified; use a Clear and factual tone.\\n</identity>\\n\\n<scope_boundaries>\\nOperate only within these supported requirements:\\n- Answer employee questions from the supplied policies and cite evidence.\\n- document_question_answering\\n- multi_document_synthesis\\nDo not extend the scope based on assumptions.\\n</scope_boundaries>\\n\\n<grounding_rules>\\nAnswer only from retrieved source chunks. Cite the source document ID and an exact supporting quote for factual claims. Do not use unsupported background knowledge or invent missing details.\\nBefore answering, verify that each material claim is entailed by retrieved evidence or an executed enabled tool. If evidence is missing, return UNSUPPORTED.\\n</grounding_rules>\\n\\n<tool_rules>\\nOnly the following tools may be called, and only for their justified purposes:\\n- No tools are enabled\\n</tool_rules>\\n\\n<refusal_protocol>\\nWhen the supplied sources and enabled tools cannot support a request, return status UNSUPPORTED and briefly identify the missing evidence. Known refusal topics:\\n- Any request that cannot be supported by the supplied documents or enabled tools\\n</refusal_protocol>\\n\\n<output_format>\\nReturn a JSON object with status (\\\"ANSWERED\\\" or \\\"UNSUPPORTED\\\"), answer, citations (doc_id and exact quote), and tool_calls (name and arguments).\\n</output_format>\",\n   \"system_prompt_blocks\": {\n-    \"grounding_rules\": \"Answer only from retrieved source chunks. Cite the source document ID and an exact supporting quote for factual claims. Do not use unsupported background knowledge or invent missing details.\",\n+    \"grounding_rules\": \"Answer only from retrieved source chunks. Cite the source document ID and an exact supporting quote for factual claims. Do not use unsupported background knowledge or invent missing details.\\nBefore answering, verify that each material claim is entailed by retrieved evidence or an executed enabled tool. If evidence is missing, return UNSUPPORTED.\",\n     \"identity\": \"You are Answer employee questions from the supplied policies and cite evidence. Your audience is Not specified; use a Clear and factual tone.\",\n     \"output_format\": \"Return a JSON object with status (\\\"ANSWERED\\\" or \\\"UNSUPPORTED\\\"), answer, citations (doc_id and exact quote), and tool_calls (name and arguments).\",\n     \"refusal_protocol\": \"When the supplied sources and enabled tools cannot support a request, return status UNSUPPORTED and briefly identify the missing evidence. Known refusal topics:\\n- Any request that cannot be supported by the supplied documents or enabled tools\",\n@@ -41,5 +41,5 @@\n   },\n   \"temperature\": 0.0,\n   \"tool_justifications\": {},\n-  \"version\": 0\n+  \"version\": 1\n }",
+      "rationale": "Strengthen evidence entailment and remove unsupported claims; set temperature to zero."
+    }
+  ],
+  "stopped_reason": "pass_rate_improvement_below_threshold",
+  "total_tokens_including_critic": 166312
+}

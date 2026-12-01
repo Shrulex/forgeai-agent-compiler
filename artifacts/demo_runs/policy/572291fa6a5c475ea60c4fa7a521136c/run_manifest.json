@@ -1,0 +1,34 @@
+{
+  "run_id": "572291fa6a5c475ea60c4fa7a521136c",
+  "demo_id": "policy",
+  "source_corpus": "examples/demo_policy",
+  "prepared_evaluation_cases": 24,
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "fallback_provider": null,
+  "started_at_utc": "2026-12-01T16:04:33.828479+00:00",
+  "finished_at_utc": "2026-12-01T16:52:40.030864+00:00",
+  "agent_versions": [
+    "agent_v0.json",
+    "agent_v1.json"
+  ],
+  "runtime_status": "completed",
+  "best_agent_version": 0,
+  "baseline_pass_rate": 0.20833333333333334,
+  "best_pass_rate": 0.20833333333333334,
+  "optimizer_rounds": 1,
+  "stopped_reason": "pass_rate_improvement_below_threshold",
+  "total_tokens": 166312,
+  "llm_usage": {
+    "requests": 193,
+    "prompt_tokens": 126415,
+    "completion_tokens": 39897,
+    "total_tokens": 166312
+  },
+  "database_path": "forgeai_runs.sqlite3",
+  "artifacts": {
+    "iteration_logs": "iteration_logs.json",
+    "agent_best": "agent_best.json",
+    "final_report": "final_report.md"
+  }
+}
