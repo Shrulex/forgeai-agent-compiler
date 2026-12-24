@@ -1,0 +1,6 @@
+{
+  "run_id": "fff84baa44324affbd9e3f3148111496",
+  "error_type": "LLMAPIError",
+  "error": "groq returned HTTP 400; check the provider request and credentials",
+  "timestamp_utc": "2026-12-24T06:07:13.886587+00:00"
+}
